@@ -29,7 +29,7 @@
     try {
       var current = normalise(window.localStorage.getItem(KEY));
       if (current) return current;
-      var legacy = ['hh_compliance_active', 't4c-cookie-consent', 'mmhfsp_cookie_consent', 'ludo-cookie-consent'];
+      var legacy = ['hh_compliance_active', 't4c-cookie-consent', 'ludo-cookie-consent'];
       for (var i = 0; i < legacy.length; i++) {
         var migrated = normalise(window.localStorage.getItem(legacy[i]));
         if (migrated) return migrated;

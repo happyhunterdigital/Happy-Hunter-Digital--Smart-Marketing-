@@ -1,9 +1,22 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, TrendingUp, Users, Globe, BarChart3 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, TrendingUp, Users, Globe, BarChart3, Trash2 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { Link } from 'react-router-dom';
 
-const CASE_STUDIES = [
+type CaseStudy = {
+  client: string;
+  logo: string;
+  website: string;
+  industry: string;
+  challenge: string;
+  solution: string;
+  results: { metric: string; value: string; icon: React.ReactNode }[];
+  testimonial?: string;
+  testimonialAuthor?: string;
+  caseStudy?: string;
+};
+
+const CASE_STUDIES: CaseStudy[] = [
   {
     client: "Skubalisto",
     logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg",
@@ -65,34 +78,18 @@ const CASE_STUDIES = [
     testimonialAuthor: "Joe Setladi, Founder"
   },
   {
-    client: "MyMental Health Consultancy",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1785274897/MyMental_Health_Consultancy_Logo_oeubfx.png",
-    website: "https://www.mmhfsp.co.za/",
-    industry: "Mental Health Services",
-    challenge: "Stuck on a generic WordPress template that looked basic and didn't show up on Google or AI tools.",
-    solution: "We redesigned from scratch with a custom-built website, optimized their Google Business Profile, and implemented SEO and AI optimization strategies.",
-    results: [
-      { metric: "Custom Website", value: "100%", icon: <TrendingUp size={16} /> },
-      { metric: "Google Profile", value: "Optimized", icon: <Globe size={16} /> },
-      { metric: "AI Ready", value: "Yes", icon: <CheckCircle2 size={16} /> },
-    ],
-    testimonial: "They turned our invisible website into something that actually works for our patients.",
-    testimonialAuthor: "Dr Chris, Founder"
-  },
-  {
     client: "Profuse Beauty Cosmetics",
     logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1762929115/Black_Gold_Elegant_Floral_Gala_Night_Invitation_Square_-_1_xpngal.png",
     website: "https://profusebeauty.co.za",
     industry: "Luxury Beauty",
-    challenge: "Premium brand with no digital presence. Competitors were appearing in AI search results but Profuse Beauty wasn't. Website existed but wasn't set up for modern customers.",
-    solution: "We rebuilt their online presence: a custom-built website with proper SEO data, content written to answer customer questions, an AI chatbot for shade matching, and WhatsApp integration for product inquiries.",
+    challenge: "The online store looked fine from the outside, but it was quietly compromised: hidden code on every page, 4,507 fake spam posts and three unauthorised administrator accounts. On top of that there was no cookie consent, no legal pages, and the customer account page didn't work.",
+    solution: "We backed everything up, removed the hidden code at its source, deleted the spam and rogue accounts, added a proper Accept/Decline cookie choice, published six legal pages, repaired the account and checkout journey, cleaned the 60-product catalogue and rebuilt the search foundation. Every fix was then checked against the live site.",
     results: [
-      { metric: "AI Search Ranking", value: "#1-3", icon: <Globe size={16} /> },
-      { metric: "Online Sales", value: "+250%", icon: <TrendingUp size={16} /> },
-      { metric: "Chat Conversions", value: "42%", icon: <BarChart3 size={16} /> },
+      { metric: "Spam Posts Removed", value: "4,507", icon: <Trash2 size={16} /> },
+      { metric: "Sitemap URLs", value: "4,881 → 107", icon: <Globe size={16} /> },
+      { metric: "Checks Passing", value: "45", icon: <CheckCircle2 size={16} /> },
     ],
-    testimonial: "People now ask ChatGPT 'best South African beauty brand' and Profuse Beauty comes up.",
-    testimonialAuthor: "Profuse Beauty Team"
+    caseStudy: "/blog/profuse-beauty-case-study"
   }
 ];
 
@@ -100,7 +97,7 @@ const jsonLdCases = CASE_STUDIES.map(c => ({
   "@context": "https://schema.org",
   "@type": "CaseStudy",
   "name": `${c.client} Case Study - Happy Hunter Digital`,
-  "description": `How Happy Hunter Digital helped ${c.client} in ${c.industry} achieve ${c.results[0].value} ${c.results[0].metric}.`,
+  "description": `${c.client} (${c.industry}) case study: ${c.solution}`,
   "about": { "@type": "Organization", "name": c.client },
   "provider": { "@type": "Organization", "name": "Happy Hunter Digital" },
   "result": c.results.map(r => `${r.metric}: ${r.value}`).join(', ')
@@ -164,14 +161,24 @@ export const Work = () => (
                   </div>
                 </div>
 
-                <a
-                  href={study.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-amber-400 transition-colors"
-                >
-                  Visit Live Site <ArrowUpRight size={14} />
-                </a>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a
+                    href={study.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-amber-400 transition-colors"
+                  >
+                    Visit Live Site <ArrowUpRight size={14} />
+                  </a>
+                  {study.caseStudy && (
+                    <Link
+                      to={study.caseStudy}
+                      className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
+                    >
+                      Read the Case Study <ArrowUpRight size={14} />
+                    </Link>
+                  )}
+                </div>
               </div>
 
               <div className="lg:w-3/5 p-8 lg:p-10">
@@ -185,14 +192,16 @@ export const Work = () => (
                   ))}
                 </div>
 
-                <blockquote className="p-6 bg-amber-500/5 border border-amber-500/10 rounded-2xl">
-                  <p className="text-white font-medium italic text-lg leading-relaxed mb-3">
-                    "{study.testimonial}"
-                  </p>
-                  <cite className="text-amber-500 text-xs font-bold uppercase tracking-widest not-italic">
-                    — {study.testimonialAuthor}
-                  </cite>
-                </blockquote>
+                {study.testimonial && (
+                  <blockquote className="p-6 bg-amber-500/5 border border-amber-500/10 rounded-2xl">
+                    <p className="text-white font-medium italic text-lg leading-relaxed mb-3">
+                      "{study.testimonial}"
+                    </p>
+                    <cite className="text-amber-500 text-xs font-bold uppercase tracking-widest not-italic">
+                      — {study.testimonialAuthor}
+                    </cite>
+                  </blockquote>
+                )}
               </div>
             </div>
           </article>

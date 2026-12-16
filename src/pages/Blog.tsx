@@ -6,6 +6,16 @@ import { PageMeta } from '../components/PageMeta';
 
 export const blogPosts = [
   {
+    id: "profuse-beauty-case-study",
+    category: "Case Study",
+    title: "A Store That Was Working Against Its Owners: The Profuse Beauty Story",
+    excerpt: "Hidden code on every page, 4,507 spam posts and a customer account page that didn't work. What we found on Profuse Beauty's online store, what we repaired, and how it stands now.",
+    query: "My website looks fine but something feels wrong. How do I know if it is broken or has been broken into?",
+    date: "Dec 2026",
+    readTime: "10 min read",
+    icon: <ShieldCheck size={24} className="text-yellow-500" />
+  },
+  {
     id: "web-development-engineering",
     category: "Web Development & Engineering",
     title: "Web Development & Engineering: Your Owned, AI-Ready Growth Asset",
