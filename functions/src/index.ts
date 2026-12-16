@@ -10,6 +10,7 @@ import * as crypto from "crypto";
 import { relayToCrm } from "./services/crmRelay";
 import { handleFlowMessage } from "./services/whatsappFlow";
 import { resolveKgmid } from "./services/kgmidService";
+import { getPostHogMetrics, getSentryMetrics, getGAMetrics } from "./endpoints/analyticsEndpoint";
 
 admin.initializeApp();
 const db = getFirestore();
@@ -1154,4 +1155,12 @@ export const sendFromCrm = onRequest({
     res.status(502).json({ ok: false, error: detail });
   }
 });
+
+// ============================================================================
+// 9. ANALYTICS PROXIES (PostHog, Sentry, GA4)
+// ============================================================================
+export const analyticsPostHog = getPostHogMetrics;
+export const analyticsSentry = getSentryMetrics;
+export const analyticsGA = getGAMetrics;
+
 

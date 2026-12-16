@@ -2,18 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { collection, query, orderBy, getDocs, limit } from 'firebase/firestore';
 import { db, auth } from '../../firebaseConfig';
 import { signInWithRedirect, GoogleAuthProvider, onAuthStateChanged, signOut, getRedirectResult } from 'firebase/auth';
-import { Terminal, Search, ShieldCheck, LogOut, MessageCircle, Globe, Layers } from 'lucide-react';
+import { Terminal, Search, ShieldCheck, LogOut, MessageCircle, Globe, Layers, Activity } from 'lucide-react';
 import { WhatsAppView } from './WhatsAppView';
 import { WebView } from './WebView';
 import { WorkspaceView } from './WorkspaceView';
 import { LeadDossier } from './LeadDossier';
+import { AnalyticsDashboard } from './AnalyticsDashboard';
 
 export const Admin: React.FC = () => {
   const [user, setUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeView, setActiveView] = useState<'whatsapp' | 'web' | 'workspace'>('whatsapp');
+  const [activeView, setActiveView] = useState<'whatsapp' | 'web' | 'workspace' | 'analytics'>('whatsapp');
   const [leads, setLeads] = useState<any[]>([]);
   const [prospects, setProspects] = useState<any[]>([]);
   const [workspaceTasks, setWorkspaceTasks] = useState<any[]>([]);
@@ -157,6 +158,9 @@ export const Admin: React.FC = () => {
             <button onClick={() => setActiveView('workspace')} className={`flex items-center gap-2 px-6 py-2 text-sm font-bold uppercase tracking-widest rounded-lg transition-colors ${activeView === 'workspace' ? 'bg-yellow-500 text-black' : 'text-gray-500 hover:text-white'}`}>
               <Layers size={16} /> Project Health
             </button>
+            <button onClick={() => setActiveView('analytics')} className={`flex items-center gap-2 px-6 py-2 text-sm font-bold uppercase tracking-widest rounded-lg transition-colors ${activeView === 'analytics' ? 'bg-yellow-500 text-black' : 'text-gray-500 hover:text-white'}`}>
+              <Activity size={16} /> Analytics
+            </button>
           </div>
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
@@ -171,6 +175,7 @@ export const Admin: React.FC = () => {
       {activeView === 'whatsapp' && <WhatsAppView metrics={metrics} loading={loading} filteredProspects={filteredProspects} />}
       {activeView === 'web' && <WebView loading={loading} filteredLeads={filteredLeads} setSelectedLead={setSelectedLead} />}
       {activeView === 'workspace' && <WorkspaceView workspaceTasks={workspaceTasks} />}
+      {activeView === 'analytics' && <AnalyticsDashboard />}
       {selectedLead && activeView === 'web' && <LeadDossier selectedLead={selectedLead} setSelectedLead={setSelectedLead} />}
     </div>
   );
