@@ -34,14 +34,14 @@ export const SeoVsAiComparison: React.FC = () => {
           <div className="rounded-xl border border-line bg-graphite overflow-hidden">
             <div className="grid grid-cols-3 border-b border-line">
               <div className="p-4 text-[10px] font-black uppercase tracking-widest text-ash">What Changed</div>
-              <div className="p-4 text-[10px] font-black uppercase tracking-widest text-ash text-center">Old Approach</div>
+              <div className="p-4 text-[10px] font-black uppercase tracking-widest text-center bg-red-500/[0.08] text-red-400">Old Approach</div>
               <div className="p-4 text-[10px] font-black uppercase tracking-widest text-signal text-center bg-signal/[0.06]">AI-First Approach</div>
             </div>
             {COMPARISONS.map((row, i) => (
               <div key={i} className="grid grid-cols-3 border-b border-line last:border-b-0 transition-colors hover:bg-white/[0.02]">
                 <div className="p-4 text-sm font-bold text-paper flex items-center">{row.aspect}</div>
-                <div className="p-4 text-sm text-ash flex items-center gap-2">
-                  <XIcon size={14} className="text-ash shrink-0" />
+                <div className="p-4 text-sm text-ash flex items-center gap-2 bg-red-500/[0.08]">
+                  <XIcon size={14} className="text-red-500 shrink-0" />
                   <span>{row.traditional}</span>
                 </div>
                 <div className="p-4 text-sm text-ash flex items-center gap-2 bg-signal/[0.06]">
