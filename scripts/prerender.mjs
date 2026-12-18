@@ -172,6 +172,16 @@ async function main() {
     const page = await browser.newPage();
     await page.setUserAgent('HappyHunterDigital-Prerenderer/1.0 (+build-time static rendering)');
 
+    // reCAPTCHA (loaded by App Check) injects its badge, iframe and scripts into
+    // the DOM. Baked into the prerendered HTML they collide with the live widget
+    // ("reCAPTCHA placeholder element must be empty"), so block them during the
+    // prerender: the saved page keeps only what React rendered.
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+      if (/recaptcha/i.test(req.url())) req.abort();
+      else req.continue();
+    });
+
     // Process every route except "/" first — the local server needs the
     // original dist/index.html intact as the SPA fallback until then.
     const nonRoot = routePaths.filter((p) => p !== '/');
