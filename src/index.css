@@ -3,6 +3,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted web fonts (latin subset, downloaded from Google Fonts once).
+   Inter ships as a variable font covering 100-900. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/caveat-700.woff2') format('woff2');
+}
+
+
 @layer base {
   html {
     scroll-behavior: smooth;
