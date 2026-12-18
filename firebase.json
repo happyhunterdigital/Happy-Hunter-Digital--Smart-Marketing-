@@ -8,10 +8,31 @@
       "**/node_modules/**"
     ],
     "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
+      { "source": "/", "destination": "/index.html" },
+      { "source": "/work", "destination": "/index.html" },
+      { "source": "/audit", "destination": "/index.html" },
+      { "source": "/services", "destination": "/index.html" },
+      { "source": "/services/**", "destination": "/index.html" },
+      { "source": "/earned-media", "destination": "/index.html" },
+      { "source": "/founders", "destination": "/index.html" },
+      { "source": "/faq", "destination": "/index.html" },
+      { "source": "/smart-news", "destination": "/index.html" },
+      { "source": "/smart-news/**", "destination": "/index.html" },
+      { "source": "/blog/**", "destination": "/index.html" },
+      { "source": "/summit-2026", "destination": "/index.html" },
+      { "source": "/architecture", "destination": "/index.html" },
+      { "source": "/portal", "destination": "/index.html" },
+      { "source": "/portal/**", "destination": "/index.html" },
+      { "source": "/promo", "destination": "/index.html" },
+      { "source": "/hq-command", "destination": "/index.html" },
+      { "source": "/hq-command/**", "destination": "/index.html" },
+      { "source": "/workspace", "destination": "/index.html" },
+      { "source": "/workspace/**", "destination": "/index.html" },
+      { "source": "/live", "destination": "/index.html" },
+      { "source": "/privacy-policy", "destination": "/index.html" },
+      { "source": "/pretoria", "destination": "/index.html" },
+      { "source": "/the-ai-megaphone", "destination": "/index.html" },
+      { "source": "/view/guide", "destination": "/index.html" }
     ],
     "headers": [
       {

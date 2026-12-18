@@ -278,12 +278,14 @@ export const Chatbot: React.FC = () => {
                 <input
                   value={contactName}
                   onChange={e => setContactName(e.target.value)}
+                  aria-label="Your name"
                   placeholder="Your name"
                   className="w-full px-4 py-3.5 rounded-2xl bg-gray-900 border border-gray-800 text-white text-sm placeholder:text-gray-600 focus:border-yellow-500 outline-none transition-colors"
                 />
                 <input
                   value={contactWa}
                   onChange={e => setContactWa(e.target.value)}
+                  aria-label="WhatsApp number"
                   placeholder="WhatsApp number (e.g. 060 101 6673)"
                   inputMode="tel"
                   className="w-full px-4 py-3.5 rounded-2xl bg-gray-900 border border-gray-800 text-white text-sm placeholder:text-gray-600 focus:border-yellow-500 outline-none transition-colors"
@@ -335,6 +337,7 @@ export const Chatbot: React.FC = () => {
               <input
                 value={input}
                 onChange={e => setInput(e.target.value)}
+                aria-label="Type your question"
                 placeholder="Type your question…"
                 className="flex-1 bg-black text-white text-sm px-4 py-3 rounded-2xl border border-gray-800 focus:border-yellow-500 outline-none disabled:opacity-50 min-w-0"
                 disabled={loading}

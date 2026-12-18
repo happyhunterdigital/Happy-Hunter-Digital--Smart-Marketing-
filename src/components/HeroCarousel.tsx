@@ -83,9 +83,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           <div className="absolute inset-0 max-w-7xl mx-auto px-12 flex flex-col justify-center z-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full">
               <div className="lg:col-span-7 flex flex-col justify-center text-white pr-4">
-                <h1 className="text-4xl lg:text-5xl font-black uppercase tracking-tight leading-none text-[#f3f4f6] mb-4 max-w-xl text-balance">
+                <h2 className="text-4xl lg:text-5xl font-black uppercase tracking-tight leading-none text-[#f3f4f6] mb-4 max-w-xl text-balance">
                   {slide.title}
-                </h1>
+                </h2>
                 <p className="text-base text-[#9ca3af] font-normal leading-relaxed mb-8 max-w-lg">
                   {slide.description}
                 </p>
