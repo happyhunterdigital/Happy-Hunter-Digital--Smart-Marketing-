@@ -31,6 +31,14 @@ export const ArticleRevenue = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 uppercase tracking-tighter text-white leading-none">
             The Revenue Brain: <span className="text-yellow-500">Agentic Lead Automation</span>
           </h1>
+
+          <img
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615952/blogrevenue-brain_stnhbq.jpg"
+            alt="Automated chatbot handling a customer enquiry"
+            className="w-full max-w-4xl mx-auto mb-8 rounded-2xl border border-white/10 aspect-video object-cover"
+            width={1280}
+            height={720}
+          />
           <p className="text-xl text-gray-400 italic font-medium leading-relaxed max-w-3xl mx-auto">
             Uncoupling Your Revenue From Linear Human Effort
           </p>
