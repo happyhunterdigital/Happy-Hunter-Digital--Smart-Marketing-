@@ -26,24 +26,24 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-deep-950 text-gray-100 antialiased;
+    @apply bg-ink text-paper antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   ::selection {
-    @apply bg-amber-500/30 text-white;
+    @apply bg-signal/30 text-paper;
   }
-  
+
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-deep-950;
+    @apply bg-ink;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-white/10 rounded-full;
+    @apply bg-line rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-white/20;
+    @apply bg-line-strong;
   }
 }
 

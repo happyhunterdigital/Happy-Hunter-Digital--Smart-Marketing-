@@ -98,6 +98,18 @@ export const blogPosts = [
   }
 ];
 
+const POST_IMAGES: Record<string, string> = {
+  'profuse-beauty-case-study': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615047/blogprofuse-beauty-case-studySalon_owner_looking_at_smartphone_elqvad.jpg',
+  'web-development-engineering': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615211/blogweb-development-engineering_Business_owner_reviewing_website__293bde0f_opvgqe.jpg',
+  'playbook': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615310/smart-newsplaybook_v3ckj7.jpg',
+  'local-search-2026': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615411/bloglocal-search-2026_c5oyn6.jpg',
+  'beyond-the-blue-link': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615531/blogbeyond-the-blue-link_npjgpw.jpg',
+  'entity-architect': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615632/blogentity-architect_wepxjt.jpg',
+  'ai-megaphone': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615779/blogai-megaphone_fsex97.jpg',
+  'revenue-brain': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615952/blogrevenue-brain_stnhbq.jpg',
+  'synthesis': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797616120/blogsynthesis_xrymto.jpg',
+};
+
 export const Blog = () => {
   return (
     <div className="container mx-auto px-6 py-12 animate-fade-in min-h-screen">
@@ -106,68 +118,74 @@ export const Blog = () => {
         description="Practical guides on getting found online, AI search visibility, and growing a South African small business — no jargon."
         path="/smart-news"
       />
-      <div className="max-w-4xl mx-auto mb-20 text-center">
-        <span className="text-yellow-500 font-black uppercase tracking-[0.3em] text-[10px] mb-4 block">
+      <div className="max-w-2xl mb-12 md:mb-16">
+        <span className="inline-flex items-center rounded-md bg-signal/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-signal">
           Smart News
         </span>
-        <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6 text-white leading-none">
-          Smart <span className="text-yellow-500">News</span>
+        <h1 className="mt-5 text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-paper leading-none">
+          Smart <span className="border-b-4 border-signal">News</span>
         </h1>
-        <p className="text-gray-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base md:text-lg leading-relaxed text-ash">
           Practical guides on getting found online and growing your business — no jargon, just what actually works.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-7xl">
         {blogPosts.map((post) => (
-          <Link 
-            key={post.id} 
-            to={post.isPlaybook ? `/smart-news/playbook` : `/blog/${post.id}`} 
-            className="group flex flex-col bg-[#0a0a0a] border border-gray-800 rounded-3xl p-8 hover:border-yellow-500/50 transition-all shadow-lg hover:shadow-yellow-500/10"
+          <Link
+            key={post.id}
+            to={post.isPlaybook ? `/smart-news/playbook` : `/blog/${post.id}`}
+            className="group flex flex-col bg-graphite border border-line rounded-xl overflow-hidden transition-colors hover:border-line-strong"
           >
-            <div className="flex justify-between items-start mb-6">
-              <div className="bg-black w-14 h-14 rounded-2xl flex items-center justify-center border border-gray-800 group-hover:scale-110 transition-transform">
-                {post.icon}
-              </div>
-              <span className="text-[9px] font-black uppercase tracking-widest text-gray-500 bg-gray-900 px-3 py-1 rounded-full border border-gray-800">
-                {post.category}
-              </span>
+            <div className="aspect-video bg-ink border-b border-line overflow-hidden">
+              {POST_IMAGES[post.id] && (
+                <img
+                  src={POST_IMAGES[post.id]}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              )}
             </div>
-            
-            <p className="text-[10px] font-bold text-yellow-500 mb-3 uppercase tracking-wider">
-              Query: "{post.query}"
-            </p>
-            
-            <h2 className="text-2xl font-bold text-white mb-4 leading-tight group-hover:text-yellow-500 transition-colors">
-              {post.title}
-            </h2>
-            
-            <p className="text-gray-400 text-sm leading-relaxed mb-8 flex-grow">
-              {post.excerpt}
-            </p>
-            
-            <div className="flex items-center justify-between pt-6 border-t border-gray-800/50 mt-auto">
-              <span className="text-xs text-gray-600 font-medium">
-                {post.date} • {post.readTime}
-              </span>
-              <span className="text-yellow-500 flex items-center gap-1 text-xs font-bold uppercase tracking-widest group-hover:translate-x-2 transition-transform">
-                Read Protocol <ArrowRight size={14} />
-              </span>
+
+            <div className="flex flex-col flex-grow p-6">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="rounded-md bg-signal/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-signal">
+                  {post.category}
+                </span>
+                <span className="text-[9px] font-bold uppercase tracking-widest text-ash">
+                  {post.date} · {post.readTime}
+                </span>
+              </div>
+
+              <h2 className="text-lg md:text-xl font-black uppercase leading-snug tracking-tight text-paper transition-colors group-hover:text-signal">
+                {post.title}
+              </h2>
+
+              <p className="mt-3 text-sm leading-relaxed text-ash flex-grow">
+                {post.excerpt}
+              </p>
+
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-5">
+                <span className="text-[10px] italic text-ash line-clamp-1">“{post.query}”</span>
+                <span className="flex shrink-0 items-center gap-1 text-[10px] font-black uppercase tracking-widest text-signal">
+                  {post.category === 'Case Study' ? 'Read Case Study' : 'Read Guide'} <ArrowRight size={12} />
+                </span>
+              </div>
             </div>
           </Link>
         ))}
       </div>
 
-      <div className="max-w-4xl mx-auto mt-24 bg-gradient-to-br from-[#111827] to-[#0a0a0a] border-2 border-yellow-500/50 rounded-3xl p-10 md:p-16 text-center shadow-[0_0_50px_rgba(234,179,8,0.15)] relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 bg-yellow-500"></div>
-        <BrainCircuit size={48} className="text-yellow-500 mx-auto mb-6" />
-        <h2 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter mb-4">
-          The State of AI Visibility <br/><span className="text-yellow-500">for Gauteng SMEs 2026</span>
+      <div className="max-w-7xl mt-16 md:mt-24 bg-signal rounded-xl p-8 md:p-14">
+        <BrainCircuit size={40} className="text-ink mb-6" />
+        <h2 className="text-3xl md:text-5xl font-black text-ink uppercase tracking-tight mb-4">
+          The State of AI Visibility <br />for Gauteng SMEs 2026
         </h2>
-        <p className="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+        <p className="text-ink/80 max-w-2xl leading-relaxed mb-8">
           Our latest localized data report reveals the exact financial impact of the "Ghost Effect." We analyzed 500+ local businesses to prove why Answer Engine Optimization (AEO) is no longer optional.
         </p>
-        <Link to="/audit" className="inline-block bg-yellow-500 text-black px-10 py-4 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-white transition-all">
+        <Link to="/audit" className="inline-block bg-ink text-signal px-10 py-4 rounded-lg font-black uppercase tracking-widest text-xs hover:bg-graphite transition-colors">
           Request the Data Report
         </Link>
       </div>

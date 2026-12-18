@@ -104,7 +104,7 @@ const jsonLdCases = CASE_STUDIES.map(c => ({
 }));
 
 export const Work = () => (
-  <div className="min-h-screen bg-[#050505]">
+  <div className="min-h-screen bg-ink">
     <PageMeta
       title="Our Work & Client Results | Happy Hunter Digital"
       description="Real results for real South African businesses. See how we helped Skubalisto, IntegratedWellth, Khongoloti Academy, and more get found online and grow revenue."
@@ -112,51 +112,51 @@ export const Work = () => (
       jsonLd={jsonLdCases}
     />
 
-    <div className="container mx-auto px-6 pt-32 pb-20">
-      <div className="max-w-4xl mx-auto mb-20 text-center">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-[0.2em] mb-6">
+    <div className="container mx-auto px-6 py-16">
+      <div className="max-w-2xl mb-12 md:mb-16">
+        <span className="inline-flex items-center rounded-md bg-signal/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-signal">
           Portfolio
         </span>
-        <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6 text-white leading-none">
-          Verified <span className="text-amber-500 italic">Results</span>
+        <h1 className="mt-5 text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-paper leading-none">
+          Verified <span className="border-b-4 border-signal">Results</span>
         </h1>
-          <p className="text-gray-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base md:text-lg leading-relaxed text-ash">
           Every project follows the same process: find what's broken, fix it, and prove it works with real results.
-          </p>
+        </p>
       </div>
 
-      <div className="grid gap-16 max-w-6xl mx-auto">
+      <div className="grid gap-6 max-w-6xl">
         {CASE_STUDIES.map((study, i) => (
           <article
             key={i}
-            className="bg-white/[0.02] border border-white/5 rounded-3xl overflow-hidden hover:border-amber-500/20 transition-all duration-500 group"
+            className="bg-graphite border border-line rounded-xl overflow-hidden transition-colors hover:border-line-strong"
             itemScope
             itemType="https://schema.org/CaseStudy"
           >
             <div className="flex flex-col lg:flex-row">
-              <div className="lg:w-2/5 p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/5">
+              <div className="lg:w-2/5 p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-line">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <img
                       src={study.logo}
                       alt={`${study.client} logo`}
-                      className="h-14 w-auto object-contain rounded-xl bg-white/5 p-2"
+                      className="h-14 w-auto object-contain rounded-lg bg-ink border border-line p-2"
                       loading="lazy"
                     />
                     <div>
-                      <h2 className="text-2xl font-black text-white" itemProp="name">{study.client}</h2>
-                      <p className="text-amber-500 font-bold uppercase tracking-widest text-[10px] mt-1">{study.industry}</p>
+                      <h2 className="text-2xl font-black text-paper" itemProp="name">{study.client}</h2>
+                      <p className="text-signal font-bold uppercase tracking-widest text-[10px] mt-1">{study.industry}</p>
                     </div>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     <div>
-                      <p className="text-red-400 font-black uppercase text-[10px] tracking-widest mb-1">Challenge</p>
-                      <p className="text-gray-400 text-sm leading-relaxed" itemProp="description">{study.challenge}</p>
+                      <p className="text-ash font-black uppercase text-[10px] tracking-widest mb-1">Challenge</p>
+                      <p className="text-ash text-sm leading-relaxed" itemProp="description">{study.challenge}</p>
                     </div>
                     <div>
-                      <p className="text-amber-400 font-black uppercase text-[10px] tracking-widest mb-1">Solution</p>
-                      <p className="text-gray-300 text-sm leading-relaxed">{study.solution}</p>
+                      <p className="text-signal font-black uppercase text-[10px] tracking-widest mb-1">Solution</p>
+                      <p className="text-paper text-sm leading-relaxed">{study.solution}</p>
                     </div>
                   </div>
                 </div>
@@ -166,14 +166,14 @@ export const Work = () => (
                     href={study.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-amber-400 transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-ash hover:text-paper transition-colors"
                   >
                     Visit Live Site <ArrowUpRight size={14} />
                   </a>
                   {study.caseStudy && (
                     <Link
                       to={study.caseStudy}
-                      className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-amber-400 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-signal hover:text-paper transition-colors"
                     >
                       Read the Case Study <ArrowUpRight size={14} />
                     </Link>
@@ -182,22 +182,22 @@ export const Work = () => (
               </div>
 
               <div className="lg:w-3/5 p-8 lg:p-10">
-                <div className="grid grid-cols-3 gap-4 mb-8">
+                <div className="grid grid-cols-3 gap-3 mb-8">
                   {study.results.map((r, idx) => (
-                    <div key={idx} className="text-center p-4 bg-white/[0.02] rounded-2xl border border-white/5">
-                      <div className="flex justify-center mb-2 text-amber-500/60">{r.icon}</div>
-                      <p className="text-2xl font-black text-white" itemProp="result">{r.value}</p>
-                      <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-1">{r.metric}</p>
+                    <div key={idx} className="text-center p-4 bg-ink rounded-lg border border-line">
+                      <div className="flex justify-center mb-2 text-signal">{r.icon}</div>
+                      <p className="text-xl md:text-2xl font-black text-paper" itemProp="result">{r.value}</p>
+                      <p className="text-[10px] text-ash uppercase tracking-wider mt-1">{r.metric}</p>
                     </div>
                   ))}
                 </div>
 
                 {study.testimonial && (
-                  <blockquote className="p-6 bg-amber-500/5 border border-amber-500/10 rounded-2xl">
-                    <p className="text-white font-medium italic text-lg leading-relaxed mb-3">
+                  <blockquote className="p-6 bg-ink border border-line rounded-lg">
+                    <p className="text-paper font-medium italic text-lg leading-relaxed mb-3">
                       "{study.testimonial}"
                     </p>
-                    <cite className="text-amber-500 text-xs font-bold uppercase tracking-widest not-italic">
+                    <cite className="text-signal text-xs font-bold uppercase tracking-widest not-italic">
                       — {study.testimonialAuthor}
                     </cite>
                   </blockquote>
@@ -208,16 +208,16 @@ export const Work = () => (
         ))}
       </div>
 
-      <div className="mt-24 p-12 bg-white/[0.02] border border-amber-500/20 rounded-3xl text-center max-w-4xl mx-auto">
-        <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-4">
-          Your Business <span className="text-amber-500">Next?</span>
+      <div className="mt-16 md:mt-24 p-8 md:p-14 bg-signal rounded-xl max-w-4xl">
+        <h2 className="text-3xl md:text-4xl font-black text-ink uppercase tracking-tight mb-4">
+          Your Business <span className="underline decoration-4 underline-offset-4">Next?</span>
         </h2>
-        <p className="text-gray-400 mb-8 max-w-xl mx-auto">
+        <p className="text-ink/80 mb-8 max-w-xl">
           Get a free AI Visibility Audit. We'll show you exactly what's stopping ChatGPT, Gemini, and Google AI from recommending your business.
         </p>
         <Link
           to="/audit"
-          className="inline-flex items-center gap-2 px-8 py-4 bg-amber-500 text-black font-black uppercase tracking-widest text-sm rounded-xl hover:bg-amber-400 transition-all hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 px-8 py-4 bg-ink text-signal font-black uppercase tracking-widest text-sm rounded-lg hover:bg-graphite transition-colors"
         >
           Start Free Audit
         </Link>
