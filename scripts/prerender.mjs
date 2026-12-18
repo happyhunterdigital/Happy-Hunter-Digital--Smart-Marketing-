@@ -134,15 +134,21 @@ function writeRenderedHtml(routePath, html) {
 async function prerenderRoute(page, routePath, isRoot = false) {
   const url = `http://localhost:${PORT}${routePath}`;
   const timeout = isRoot ? 60000 : 30000;
-  await page.goto(url, { waitUntil: 'networkidle0', timeout });
+  // 'networkidle0' never fires on pages that keep a live Firestore listener
+  // open, so wait for the app to render instead of for the network to go quiet.
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout });
+  await page
+    .waitForFunction(
+      () => {
+        const main = document.querySelector('main');
+        return !!main && main.textContent.trim().length > 0;
+      },
+      { timeout: 15000 }
+    )
+    .catch(() => {});
 
-  // Give React an extra beat after networkidle to settle, especially on /.
-  if (isRoot) {
-    await new Promise((r) => setTimeout(r, 2000));
-  }
-  // react-helmet-async and framer-motion mount synchronously with React,
-  // but give a short grace period for any late-microtask head updates.
-  await new Promise((r) => setTimeout(r, 300));
+  // Give react-helmet-async and framer-motion a beat to settle, especially on /.
+  await new Promise((r) => setTimeout(r, isRoot ? 1500 : 600));
   return page.content();
 }
 
