@@ -2,7 +2,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { HoverIgniteGrid } from './HoverIgniteGrid';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const THABO_PORTRAIT =
@@ -31,10 +30,11 @@ export const HeroSection: React.FC = () => {
   }, [prefersReducedMotion]);
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-line bg-ink">
+    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden border-b border-line bg-ink lg:min-h-[640px]">
       {/* Hero media: the 16:9 video runs across the full hero container, looping
-          silently. `mix-blend-lighten` drops its black backdrop into the page canvas
-          with no hard edges. Falls back to the poster frame for reduced motion. */}
+          silently at full brightness. `mix-blend-lighten` drops its black backdrop
+          into the page canvas with no hard edges. Falls back to the poster frame
+          for reduced motion. */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         {prefersReducedMotion ? (
           <img
@@ -59,67 +59,62 @@ export const HeroSection: React.FC = () => {
             <source src={HERO_VIDEO_MP4} type="video/mp4" />
           </video>
         )}
-        {/* Keep the headline legible without hiding the neon artwork on the right. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+        {/* A soft scrim under the copy only: the artwork stays at full brightness
+            on the right, and the text reads as if printed onto the same scene. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/45 to-transparent lg:via-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/25 lg:hidden" />
       </div>
 
-      <div className="container mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-3 rounded-full border border-line bg-graphite py-1.5 pl-1.5 pr-4">
-              <img
-                src={THABO_PORTRAIT}
-                alt="Thabo Leslie Motsumi"
-                width={24}
-                height={24}
-                className="h-6 w-6 rounded-full object-cover"
-              />
-              <span className="flex items-center gap-2 text-xs font-medium text-ash">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                Thabo typically replies in 8 min
-              </span>
-            </div>
-
-            <h1 className="mt-8 max-w-3xl text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-[0.95] tracking-tight text-paper">
-              Can Customers Find Your Business on{' '}
-              <span className="border-b-4 border-signal">Google, ChatGPT, and WhatsApp?</span>
-            </h1>
-
-            <p className="mt-8 max-w-2xl text-base md:text-lg leading-relaxed text-ash">
-              We are an AI-first web development and marketing engineering team. We help South
-              African businesses show up everywhere their customers are searching — Google search,
-              AI chatbots like ChatGPT and Gemini, Google Maps, and WhatsApp. Based in Pretoria,
-              serving SMEs across Johannesburg and South Africa.
-            </p>
-
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <Link
-                to="/audit"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-7 py-4 text-sm font-black uppercase tracking-widest text-ink transition-colors hover:bg-signal-hover"
-              >
-                Get Your Free Online Health Check
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                to="/blog/profuse-beauty-case-study"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-graphite px-7 py-4 text-sm font-bold uppercase tracking-widest text-paper transition-colors hover:border-line-strong"
-              >
-                Read the Case Study
-              </Link>
-            </div>
-
-            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-medium uppercase tracking-widest text-ash">
-              <span>POPIA &amp; GDPR Compliant</span>
-              <span className="h-3 w-px bg-line" aria-hidden="true" />
-              <span>Built for SA SMEs</span>
-              <span className="h-3 w-px bg-line" aria-hidden="true" />
-              <span>Pretoria, South Africa</span>
-            </div>
+      <div className="container mx-auto max-w-6xl px-6 py-16 md:py-20">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-3 rounded-full border border-line bg-graphite/80 py-1.5 pl-1.5 pr-4 backdrop-blur-sm">
+            <img
+              src={THABO_PORTRAIT}
+              alt="Thabo Leslie Motsumi"
+              width={24}
+              height={24}
+              className="h-6 w-6 rounded-full object-cover"
+            />
+            <span className="flex items-center gap-2 text-xs font-medium text-ash">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              Thabo typically replies in 8 min
+            </span>
           </div>
 
-          <div className="lg:col-span-5">
-            <HoverIgniteGrid />
+          <h1 className="mt-8 text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-[0.95] tracking-tight text-paper [text-shadow:0_2px_28px_rgba(9,9,11,0.9)]">
+            Can Customers Find Your Business on{' '}
+            <span className="border-b-4 border-signal">Google, ChatGPT, and WhatsApp?</span>
+          </h1>
+
+          <p className="mt-8 max-w-2xl text-base md:text-lg leading-relaxed text-paper/75 [text-shadow:0_1px_12px_rgba(9,9,11,1),0_0_36px_rgba(9,9,11,0.95)]">
+            We are an AI-first web development and marketing engineering team. We help South
+            African businesses show up everywhere their customers are searching — Google search,
+            AI chatbots like ChatGPT and Gemini, Google Maps, and WhatsApp. Based in Pretoria,
+            serving SMEs across Johannesburg and South Africa.
+          </p>
+
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Link
+              to="/audit"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-7 py-4 text-sm font-black uppercase tracking-widest text-ink transition-colors hover:bg-signal-hover"
+            >
+              Get Your Free Online Health Check
+              <ArrowRight size={18} />
+            </Link>
+            <Link
+              to="/blog/profuse-beauty-case-study"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-graphite/80 px-7 py-4 text-sm font-bold uppercase tracking-widest text-paper backdrop-blur-sm transition-colors hover:border-line-strong"
+            >
+              Read the Case Study
+            </Link>
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-medium uppercase tracking-widest text-ash">
+            <span>POPIA &amp; GDPR Compliant</span>
+            <span className="h-3 w-px bg-line" aria-hidden="true" />
+            <span>Built for SA SMEs</span>
+            <span className="h-3 w-px bg-line" aria-hidden="true" />
+            <span>Pretoria, South Africa</span>
           </div>
         </div>
       </div>
