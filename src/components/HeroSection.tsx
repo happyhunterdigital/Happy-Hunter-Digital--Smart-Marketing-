@@ -9,8 +9,11 @@ const THABO_PORTRAIT =
   'https://res.cloudinary.com/dka0498ns/image/upload/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png';
 
 // `q_auto` lets Cloudinary compress the 6.4 MB master down to ~1.4 MB for every device.
-const HERO_VIDEO =
+// WebM (VP9) first for Chromium/Firefox builds without H.264; MP4 covers Safari and iOS.
+const HERO_VIDEO_MP4 =
   'https://res.cloudinary.com/dka0498ns/video/upload/q_auto/v1797667721/happyhunterdigital_Modifying_3D_hero_icon_animations_m7pynj.mp4';
+const HERO_VIDEO_WEBM =
+  'https://res.cloudinary.com/dka0498ns/video/upload/q_auto,f_webm/v1797667721/happyhunterdigital_Modifying_3D_hero_icon_animations_m7pynj.webm';
 const HERO_POSTER =
   'https://res.cloudinary.com/dka0498ns/video/upload/v1797667721/happyhunterdigital_Modifying_3D_hero_icon_animations_m7pynj.jpg';
 
@@ -29,15 +32,19 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section className="relative isolate overflow-hidden border-b border-line bg-ink">
-      {/* Hero media: looping, silent, decorative. Falls back to the poster frame
-          for visitors who ask for reduced motion. */}
+      {/* Hero media: the 16:9 video runs across the full hero container, looping
+          silently. `mix-blend-lighten` drops its black backdrop into the page canvas
+          with no hard edges. Falls back to the poster frame for reduced motion. */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         {prefersReducedMotion ? (
-          <img src={HERO_POSTER} alt="" className="h-full w-full object-cover" />
+          <img
+            src={HERO_POSTER}
+            alt=""
+            className="h-full w-full object-cover mix-blend-lighten"
+          />
         ) : (
           <video
             ref={videoRef}
-            src={HERO_VIDEO}
             poster={HERO_POSTER}
             autoPlay
             loop
@@ -46,12 +53,15 @@ export const HeroSection: React.FC = () => {
             preload="metadata"
             disablePictureInPicture
             tabIndex={-1}
-            className="h-full w-full object-cover"
-          />
+            className="h-full w-full object-cover mix-blend-lighten"
+          >
+            <source src={HERO_VIDEO_WEBM} type="video/webm" />
+            <source src={HERO_VIDEO_MP4} type="video/mp4" />
+          </video>
         )}
-        <div className="absolute inset-0 bg-ink/55" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/50" />
+        {/* Keep the headline legible without hiding the neon artwork on the right. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
       </div>
 
       <div className="container mx-auto max-w-6xl px-6 py-16 md:py-24">
