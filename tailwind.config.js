@@ -52,6 +52,10 @@ export default {
         'glow-lg': '0 0 60px rgba(251, 191, 36, 0.2)',
         'glass': '0 8px 32px rgba(0, 0, 0, 0.3)',
       },
+      dropShadow: {
+        'glow': '0 0 12px #EAB308',
+        'glow-soft': '0 0 6px rgba(234, 179, 8, 0.55)',
+      },
       animation: {
         'marquee': 'marquee 30s linear infinite',
         'draw': 'draw 1s ease-out forwards',
