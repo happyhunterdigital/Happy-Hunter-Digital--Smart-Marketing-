@@ -9,8 +9,8 @@ export const Home = () => {
   return (
     <div className="min-h-screen bg-ink">
       <PageMeta
-        title="Happy Hunter Digital | Web Development & Marketing Engineering for SA Businesses"
-        description="Web development and marketing engineering for SA SMEs. We engineer AI-ready websites, get you found on Google and AI, and turn WhatsApp into a sales channel. Pretoria + Johannesburg."
+        title="Happy Hunter Digital | Websites, Google and WhatsApp Marketing for SA Businesses"
+        description="Web development and marketing for South African small businesses. We build AI-ready websites, help you get found on Google and in AI answers, and turn WhatsApp into a sales channel. Based in Pretoria, working nationwide."
         path="/"
       />
       <HeroSection />

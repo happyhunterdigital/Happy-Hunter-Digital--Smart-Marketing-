@@ -8,7 +8,7 @@ import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://www.happyhunterdigital.com';
 const DEFAULT_IMAGE =
-  'https://res.cloudinary.com/dka0498ns/image/upload/v1772005724/The_Architecture_of_Digital_Authority_Integrating_Trust_Anchors_AI-Powered_Answer_Engines_and_Agentic_Revenue_Ecosystems_in_2026_i4tgjt.png';
+  'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762527/happyhunterdigital_Elevate_your_brand_with_Smart_Marketing_e4tmd2.png';
 
 interface PageMetaProps {
   title: string;

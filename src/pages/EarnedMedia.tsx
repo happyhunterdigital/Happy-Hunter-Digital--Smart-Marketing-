@@ -5,7 +5,7 @@ import { PageMeta } from '../components/PageMeta';
 const CASE_STUDIES = [
   {
     client: "Skubalisto",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg",
+    logo: "https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg",
     website: "https://skubalisto.com",
     industry: "Art & Muralism",
     vulnerability: "Global physical fame but a 'Ghost' online. Technical blocks prevented Knowledge Graph generation.",
@@ -15,17 +15,17 @@ const CASE_STUDIES = [
   },
   {
     client: "Integrated Wellth Solutions",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1765747667/Integrated_Wellth_Solutions_Logo_bodmyc1_iiervl.png",
+    logo: "https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1765747667/Integrated_Wellth_Solutions_Logo_bodmyc1_iiervl.png",
     website: "https://www.integratedwellth.co.za",
     industry: "Financial Intelligence",
     vulnerability: "High traffic resulting in zero sales due to generic, ambiguous template-based positioning.",
     protocol: "Rebranded as a 'Financial Intelligence Unit'. Deployed automated inbound triage for high-LTV qualification.",
     outcome: "300% increase in qualified inquiries. AI acts as a 24/7 receptionist, ensuring the founder only speaks to pre-convinced leads.",
-    metrics: ["Lead Filtering Triage", "Agentic Revenue System"]
+    metrics: ["Lead Filtering Triage", "AI Lead Automation"]
   },
   {
     client: "Khongoloti Academy",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1762927791/logo_Khongoloti_1_e4k887.png",
+    logo: "https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1762927791/logo_Khongoloti_1_e4k887.png",
     website: "https://khongoloti.co.za",
     industry: "B2B Education",
     vulnerability: "Fragmented messaging causing high-friction user journeys from inquiry to certification.",

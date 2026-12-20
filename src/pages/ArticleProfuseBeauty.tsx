@@ -19,6 +19,10 @@ import {
 } from 'lucide-react';
 
 const ARTICLE_URL = 'https://www.happyhunterdigital.com/blog/profuse-beauty-case-study';
+const COOKIE_SHOT =
+  'https://res.cloudinary.com/dkyg07qvv/image/upload/f_auto,q_auto,c_limit,w_1200/v1797768970/ProfuseBeauty_Cookie_banner_placement_zhs3hq.png';
+const COOKIE_SHOT_OG =
+  'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797768970/ProfuseBeauty_Cookie_banner_placement_zhs3hq.png';
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -89,6 +93,7 @@ export const ArticleProfuseBeauty = () => {
         title="Profuse Beauty Case Study: Rebuilding a Compromised Online Store | Happy Hunter Digital"
         description="How we cleaned up Profuse Beauty's online store: hidden code removed, 4,507 spam posts deleted, cookie consent added, legal pages published, the customer journey repaired and the search foundation rebuilt."
         path="/blog/profuse-beauty-case-study"
+        image={COOKIE_SHOT_OG}
         jsonLd={articleSchema}
       />
 
@@ -98,10 +103,10 @@ export const ArticleProfuseBeauty = () => {
         </div>
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
           <Link
-            to="/smart-news"
+            to="/blog"
             className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors"
           >
-            <ArrowLeft size={16} /> Back to Smart News
+            <ArrowLeft size={16} /> Back to Blog
           </Link>
 
           <div className="flex justify-center mb-6">
@@ -342,6 +347,22 @@ export const ArticleProfuseBeauty = () => {
             redirects and the checkout flow (without placing a real payment).
           </Step>
         </ul>
+
+        <figure className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]">
+          <img
+            src={COOKIE_SHOT}
+            alt="Profuse Beauty's cookie banner on the live store, offering Accept All and Decline before any optional analytics or marketing script loads"
+            width={1200}
+            height={630}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto"
+          />
+          <figcaption className="text-xs text-gray-500 leading-relaxed p-4 border-t border-white/5">
+            The live cookie banner on profusebeauty.co.za. Visitors get Accept All and Decline, and nothing optional
+            loads before they choose.
+          </figcaption>
+        </figure>
 
         <div className="p-6 md:p-8 rounded-2xl bg-[#111827] border border-white/10 my-10">
           <p className="text-white font-bold uppercase text-[10px] tracking-widest mb-3 text-amber-400">

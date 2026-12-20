@@ -1,14 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Database, Search } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
 
 export const ArticleBlueLink = () => {
   return (
     <div className="bg-[#050505] min-h-screen pb-20 animate-fade-in">
+      <PageMeta
+        title="Beyond the Blue Link: Why Page One Is Not Enough | Happy Hunter Digital"
+        description="Why ranking on page one is no longer enough in AI search, and how to structure your website so ChatGPT and Gemini can read and cite it."
+        path="/blog/beyond-the-blue-link"
+      />
       <header className="relative pt-40 pb-20 border-b border-gray-800 overflow-hidden bg-[#050505]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1772709343/google-business-profile-expert-presentation-midrand.jpg_zsrqbh.jpg"
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772709343/google-business-profile-expert-presentation-midrand.jpg_zsrqbh.jpg"
             alt="Beyond the Blue Link"
             className="w-full h-full object-cover object-top opacity-50 transition-all duration-1000"
           />
@@ -17,7 +23,7 @@ export const ArticleBlueLink = () => {
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
           <Link to="/intelligence" className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
-            <ArrowLeft size={16}/> Back to Intelligence Hub
+            <ArrowLeft size={16}/> Back to Blog
           </Link>
           
           <div className="flex justify-center mb-6">
@@ -69,7 +75,7 @@ export const ArticleBlueLink = () => {
         <div className="my-12 p-8 bg-[#0a0a0a] border border-gray-800 rounded-3xl shadow-2xl">
           <Database className="text-yellow-500 mb-4" size={32} />
           <h3 className="text-2xl font-black text-white uppercase tracking-tighter mb-4 font-sans">
-            The Solution: Entity Architecture
+            The Solution: A Clear Online Identity
           </h3>
           <p className="text-sm font-sans text-gray-400">
             To survive, you must abandon the concept of building a static website. Instead, you must architect a portfolio of AI-ready digital assets. This involves <strong>Retrieval-Augmented Generation (RAG)</strong> ready formatting. Your content must be structured to be easily digestible by machines, using clear headings, lists, and concise paragraphs that directly address the user's intent. If an LLM cannot ingest your data, you are handing market share directly to your competitors.

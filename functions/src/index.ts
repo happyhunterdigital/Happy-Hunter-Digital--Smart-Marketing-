@@ -10,6 +10,7 @@ import * as crypto from "crypto";
 import { relayToCrm } from "./services/crmRelay";
 import { handleFlowMessage } from "./services/whatsappFlow";
 import { resolveKgmid } from "./services/kgmidService";
+import { getPostHogMetrics, getSentryMetrics, getGAMetrics } from "./endpoints/analyticsEndpoint";
 
 admin.initializeApp();
 const db = getFirestore();
@@ -178,10 +179,10 @@ export const performAudit = onCall({
   const G_KEY = process.env.GEMINI_API_KEY;
   const P_KEY = process.env.PLACES_API_KEY;
   const safeBizName = String(businessName || "").trim().slice(0, 200);
-  const tableCity = String(city || location || "").trim().slice(0, 200);
+  const tableCity = String(city || location || "South Africa").trim().slice(0, 200);
   const safeEmail = String(clientEmail || "").trim().toLowerCase();
 
-  if (!safeBizName || !tableCity || !safeEmail) throw new HttpsError("invalid-argument", "Missing required fields.");
+  if (!safeBizName || !safeEmail) throw new HttpsError("invalid-argument", "Missing required fields.");
   if (!EMAIL_REGEX.test(safeEmail) || safeEmail.length > 254) throw new HttpsError("invalid-argument", "Invalid email format.");
   if (!G_KEY || !P_KEY) throw new HttpsError("failed-precondition", "AI Core Offline.");
 
@@ -1154,4 +1155,12 @@ export const sendFromCrm = onRequest({
     res.status(502).json({ ok: false, error: detail });
   }
 });
+
+// ============================================================================
+// 9. ANALYTICS PROXIES (PostHog, Sentry, GA4)
+// ============================================================================
+export const analyticsPostHog = getPostHogMetrics;
+export const analyticsSentry = getSentryMetrics;
+export const analyticsGA = getGAMetrics;
+
 

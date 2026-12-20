@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 type CaseStudy = {
   client: string;
-  logo: string;
+  logo?: string;
   website: string;
   industry: string;
   challenge: string;
@@ -19,7 +19,7 @@ type CaseStudy = {
 const CASE_STUDIES: CaseStudy[] = [
   {
     client: "Skubalisto",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg",
+    logo: "https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg",
     website: "https://skubalisto.com",
     industry: "Art & Muralism",
     challenge: "Famous on the streets but invisible online. No structured data meant AI tools like ChatGPT couldn't find or recommend them.",
@@ -34,7 +34,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "IntegratedWellth Solutions",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1765747667/Integrated_Wellth_Solutions_Logo_bodmyc1_iiervl.png",
+    logo: "https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1765747667/Integrated_Wellth_Solutions_Logo_bodmyc1_iiervl.png",
     website: "https://www.integratedwellth.co.za",
     industry: "Financial Intelligence",
     challenge: "High traffic but zero sales. Visitors couldn't understand what the company actually does.",
@@ -49,7 +49,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Khongoloti Academy",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1762927791/logo_Khongoloti_1_e4k887.png",
+    logo: "https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1762927791/logo_Khongoloti_1_e4k887.png",
     website: "https://khongoloti.co.za",
     industry: "B2B Education",
     challenge: "Confusing messaging caused potential students to drop off. Google Business Profile was under-optimized.",
@@ -64,7 +64,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Ludo League South Africa",
-    logo: "https://res.cloudinary.com/dkyg07qvv/image/upload/v1776949471/The_Ludo_League_Logo_p2pzvn.jpg",
+    logo: "https://res.cloudinary.com/dkyg07qvv/image/upload/f_auto,q_auto,c_limit,w_1600/v1776949471/The_Ludo_League_Logo_p2pzvn.jpg",
     website: "https://ludoleague.co.za",
     industry: "Gaming & Entertainment",
     challenge: "No digital presence at all. Needed a complete online system built from scratch.",
@@ -79,7 +79,6 @@ const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Profuse Beauty Cosmetics",
-    logo: "https://res.cloudinary.com/dka0498ns/image/upload/v1762929115/Black_Gold_Elegant_Floral_Gala_Night_Invitation_Square_-_1_xpngal.png",
     website: "https://profusebeauty.co.za",
     industry: "Luxury Beauty",
     challenge: "The online store looked fine from the outside, but it was quietly compromised: hidden code on every page, 4,507 fake spam posts and three unauthorised administrator accounts. On top of that there was no cookie consent, no legal pages, and the customer account page didn't work.",
@@ -137,12 +136,21 @@ export const Work = () => (
               <div className="lg:w-2/5 p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-line">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <img
-                      src={study.logo}
-                      alt={`${study.client} logo`}
-                      className="h-14 w-auto object-contain rounded-lg bg-ink border border-line p-2"
-                      loading="lazy"
-                    />
+                    {study.logo ? (
+                      <img
+                        src={study.logo}
+                        alt={`${study.client} logo`}
+                        className="h-14 w-auto object-contain rounded-lg bg-ink border border-line p-2"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div
+                        className="h-14 w-14 shrink-0 rounded-lg bg-signal/10 border border-signal/20 flex items-center justify-center text-signal font-black text-lg"
+                        aria-hidden="true"
+                      >
+                        {study.client.split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
                     <div>
                       <h2 className="text-2xl font-black text-paper" itemProp="name">{study.client}</h2>
                       <p className="text-signal font-bold uppercase tracking-widest text-[10px] mt-1">{study.industry}</p>

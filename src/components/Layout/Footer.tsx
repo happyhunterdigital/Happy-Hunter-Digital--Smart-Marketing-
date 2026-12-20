@@ -25,19 +25,12 @@ export const Footer: React.FC<FooterProps> = ({ isLandingPage }) => {
       <div className="container mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-5">
           <div className="flex items-center gap-3">
-            <img
-              src="https://res.cloudinary.com/dka0498ns/image/upload/v1765280886/Happy_Hunter_-Smart_Marketing-_Logo._Digital_Marketing_uupsop.jpg"
-              className="w-10 h-10 rounded-lg border border-line object-cover"
-              alt="Happy Hunter Digital logo"
-            />
+            <img src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg" width={40} height={40} loading="lazy" decoding="async" className="w-10 h-10 object-contain" alt="Happy Hunter Digital logo" />
             <span className="font-bold text-lg tracking-tight">
               <span className="text-paper">happyhunter</span><span className="text-signal">digital</span>
             </span>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-ash">
-            AI-first digital marketing engineering based in Pretoria, South Africa. We help South
-            African businesses get found on Google, chats like ChatGPT, and WhatsApp.
-          </p>
+          <p className="max-w-xs text-sm leading-relaxed text-ash">Web development and marketing engineering for South African businesses. We help you get found on Google and AI search, and turn WhatsApp into a sales channel. Based in Pretoria, working nationwide.</p>
         </div>
 
         <div className="space-y-5">
@@ -51,17 +44,21 @@ export const Footer: React.FC<FooterProps> = ({ isLandingPage }) => {
         <div className="space-y-5">
           <h3 className="border-b border-line pb-4 text-[11px] font-black uppercase tracking-[0.3em] text-ash">Location</h3>
           <p className="text-xs leading-relaxed text-paper">
-            574 Fred Messenger Avenue, Andeon<br />Pretoria West, Pretoria<br />South Africa
+            574 Fred Messenger Avenue, Andeon<br />Pretoria West, Pretoria, 0183<br />South Africa
+            <br /><span className="text-ash">Serving clients across South Africa.</span>
           </p>
         </div>
 
         <div className="space-y-5">
           <h3 className="border-b border-line pb-4 text-[11px] font-black uppercase tracking-[0.3em] text-ash">Quick Links</h3>
           <div className="flex flex-col gap-3 text-xs font-bold uppercase tracking-widest">
-            <Link to="/work" className="text-paper transition-colors hover:text-signal">Our Work</Link>
             <Link to="/services" className="text-paper transition-colors hover:text-signal">Services</Link>
+            <Link to="/pricing" className="text-paper transition-colors hover:text-signal">Pricing</Link>
+            <Link to="/work" className="text-paper transition-colors hover:text-signal">Our Work</Link>
+            <Link to="/blog" className="text-paper transition-colors hover:text-signal">Blog</Link>
             <Link to="/faq" className="text-paper transition-colors hover:text-signal">FAQ</Link>
-            <Link to="/founders" className="text-paper transition-colors hover:text-signal">About</Link>
+            <Link to="/about" className="text-paper transition-colors hover:text-signal">About</Link>
+            <Link to="/contact" className="text-paper transition-colors hover:text-signal">Contact</Link>
           </div>
         </div>
 
@@ -85,9 +82,13 @@ export const Footer: React.FC<FooterProps> = ({ isLandingPage }) => {
       </div>
 
       <div className="container mx-auto mt-16 flex flex-col items-center justify-between gap-6 border-t border-line pt-8 md:flex-row">
-        <p className="text-[9px] font-black uppercase tracking-[0.5em] text-ash">&copy; 2026 Happy Hunter Digital</p>
+        <div className="flex flex-col md:flex-row items-center gap-4">
+          <p className="text-[9px] font-black uppercase tracking-[0.5em] text-ash">&copy; 2026 Happy Hunter Digital</p>
+          <p className="text-[10px] font-medium tracking-wide text-ash">Reg. no. 2025957365 · Not VAT registered</p>
+        </div>
         <div className="flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-ash">
           <Link to="/privacy-policy" className="transition-colors hover:text-signal">Privacy Policy</Link>
+          <Link to="/terms" className="transition-colors hover:text-signal">Terms</Link>
           <button
             type="button"
             onClick={() => document.dispatchEvent(new Event('hh:open-consent'))}

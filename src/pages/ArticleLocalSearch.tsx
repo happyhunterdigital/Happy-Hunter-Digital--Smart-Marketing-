@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Target, ShieldCheck, Video, Flame, Sparkles } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
 
 export const ArticleLocalSearch = () => {
   const [hoveredRow, setHoveredRow] = useState<number | null>(null);
@@ -31,14 +32,19 @@ export const ArticleLocalSearch = () => {
 
   return (
     <div className="bg-[#0a0a0f] min-h-screen pb-20 animate-fade-in pt-32">
+      <PageMeta
+        title="Local Search in 2026: Entity Alignment & Real Video | Happy Hunter Digital"
+        description="How Google's local results now weigh consistent business information and real owner-shot video, and what a local business should do about it."
+        path="/blog/local-search-2026"
+      />
       <header className="relative pb-16 border-b border-gray-900 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(251,191,36,0.08)_0%,transparent_50%)]"></div>
         </div>
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
-          <Link to="/smart-news" className="inline-flex text-gray-400 hover:text-amber-400 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
-            <ArrowLeft size={16}/> Back to Smart News
+          <Link to="/blog" className="inline-flex text-gray-400 hover:text-amber-400 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
+            <ArrowLeft size={16}/> Back to Blog
           </Link>
           
           <div className="flex justify-center mb-6">

@@ -35,7 +35,7 @@ export const EventPopup = () => {
       <div className="relative w-full max-w-lg bg-[#0a0a0a] border border-yellow-500/40 rounded-3xl shadow-[0_0_60px_rgba(234,179,8,0.2)] overflow-hidden">
         
         {/* Cinematic Background */}
-        <div className="absolute inset-0 opacity-20 bg-[url('https://res.cloudinary.com/dka0498ns/image/upload/v1762926940/Gemini_Generated_Image_wayxwqwayxwqwayx_mt1bop.png')] bg-cover bg-center"></div>
+        <div className="absolute inset-0 opacity-20 bg-[url('https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1762926940/Gemini_Generated_Image_wayxwqwayxwqwayx_mt1bop.png')] bg-cover bg-center"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/90 to-transparent"></div>
         
         {/* Close Button */}

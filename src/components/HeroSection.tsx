@@ -1,11 +1,14 @@
 // src/components/HeroSection.tsx
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const THABO_PORTRAIT =
-  'https://res.cloudinary.com/dka0498ns/image/upload/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png';
+  'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_96/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png';
+
+const WHATSAPP_URL =
+  'https://wa.me/27601016673?text=Hi%20Thabo%2C%20I%27d%20like%20to%20talk%20about%20my%20business.';
 
 // `q_auto` lets Cloudinary compress the 6.4 MB master down to ~1.4 MB for every device.
 // WebM (VP9) first for Chromium/Firefox builds without H.264; MP4 covers Safari and iOS.
@@ -19,6 +22,12 @@ const HERO_POSTER =
 export const HeroSection: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const [slowConnection, setSlowConnection] = useState(false);
+
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    setSlowConnection(Boolean(conn?.saveData) || /(^|-)2g$/.test(conn?.effectiveType || ''));
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -54,7 +63,7 @@ export const HeroSection: React.FC = () => {
           into the page canvas with no hard edges. Falls back to the poster frame
           for reduced motion. */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        {prefersReducedMotion ? (
+        {prefersReducedMotion || slowConnection ? (
           <img
             src={HERO_POSTER}
             alt=""
@@ -101,15 +110,13 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <h1 className="mt-6 sm:mt-8 text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-[0.95] tracking-tight text-paper [text-shadow:0_2px_28px_rgba(9,9,11,0.9)]">
-            Can Customers Find Your Business on{' '}
-            <span className="border-b-4 border-signal">Google, ChatGPT, and WhatsApp?</span>
+            Get Found on{' '}
+            <span className="border-b-4 border-signal">Google, ChatGPT, and WhatsApp</span>
           </h1>
 
           <p className="mt-6 sm:mt-8 max-w-2xl text-[15px] leading-relaxed sm:text-base md:text-lg text-paper/75 [text-shadow:0_1px_12px_rgba(9,9,11,1),0_0_36px_rgba(9,9,11,0.95)]">
-            We are an AI-first web development and marketing engineering team. We help South
-            African businesses show up everywhere their customers are searching — Google search,
-            AI chatbots like ChatGPT and Gemini, Google Maps, and WhatsApp. Based in Pretoria,
-            serving SMEs across Johannesburg and South Africa.
+            Websites and marketing that get South African businesses found and booked. Based in
+            Pretoria, working nationwide.
           </p>
 
           <div className="mt-8 sm:mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -117,16 +124,26 @@ export const HeroSection: React.FC = () => {
               to="/audit"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-signal px-6 py-3.5 text-sm font-black uppercase tracking-widest text-ink transition-colors hover:bg-signal-hover sm:px-7 sm:py-4"
             >
-              Get Your Free Online Health Check
+              Get my free report
               <ArrowRight size={18} />
             </Link>
-            <Link
-              to="/blog/profuse-beauty-case-study"
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-graphite/80 px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-paper backdrop-blur-sm transition-colors hover:border-line-strong sm:px-7 sm:py-4"
             >
-              Read the Case Study
-            </Link>
+              <MessageCircle size={18} className="text-emerald-400" />
+              Chat on WhatsApp
+            </a>
           </div>
+          <p className="mt-4 text-xs font-medium text-ash">No jargon. No contract. Reply within minutes.</p>
+          <Link
+            to="/blog/profuse-beauty-case-study"
+            className="mt-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-paper/70 hover:text-signal transition-colors"
+          >
+            Or read the Profuse Beauty case study <ArrowRight size={13} />
+          </Link>
 
           <div className="mt-8 sm:mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium uppercase tracking-widest text-ash sm:gap-x-8 sm:gap-y-3">
             <span>POPIA &amp; GDPR Compliant</span>

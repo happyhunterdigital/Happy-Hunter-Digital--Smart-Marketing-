@@ -8,8 +8,8 @@ const COMPARISONS: { aspect: string; traditional: string; aiReady: string; metri
   { aspect: "Technical Setup", traditional: "Basic HTML website", aiReady: "Structured data code for AI" },
   { aspect: "Lead Capture", traditional: "Contact form (hours wait)", aiReady: "24/7 chatbot + WhatsApp replies" },
   { aspect: "Local Search", traditional: "Just a Google listing", aiReady: "Correct info everywhere online" },
-  { aspect: "Conversion Rate", traditional: "1-3% website average", aiReady: "with instant replies", metric: "8-15%" },
-  { aspect: "Time to First Lead", traditional: "3-6 months SEO ramp", aiReady: "with setup fixes", metric: "2-4 weeks" },
+  { aspect: "Conversion Rate", traditional: "Low, slow follow-up", aiReady: "Higher when replies are instant" },
+  { aspect: "Time to First Lead", traditional: "Months of SEO ramp", aiReady: "Weeks once the basics are fixed" },
   { aspect: "Competitive Edge", traditional: "Same template as everyone", aiReady: "Complete, consistent presence" },
 ];
 
@@ -54,6 +54,10 @@ export const SeoVsAiComparison: React.FC = () => {
               </div>
             ))}
           </div>
+
+          <p className="text-ash text-xs text-center mt-6">
+            Client results vary by business, market and how much work is done. Ask us for the evidence behind any number we quote.
+          </p>
 
           <div className="mt-12">
             <Link

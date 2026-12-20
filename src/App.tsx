@@ -1,6 +1,7 @@
 // src/App.tsx
 import { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { getConsent } from './lib/consent';
 
 // Layout & UI Components
 import { Header } from './components/Layout/Header';
@@ -36,6 +37,9 @@ import { SummitPoster } from './pages/SummitPoster';
 import { MegaphoneLanding } from './pages/MegaphoneLanding';
 import { LiveSummit } from './pages/LiveSummit';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { Terms } from './pages/Terms';
+import { Contact } from './pages/Contact';
+import { Pricing } from './pages/Pricing';
 import ViewGuide from './pages/ViewGuide';
 import { Workspace } from './pages/Workspace/Workspace';
 import { PlaybookAnchor } from './pages/Playbook/PlaybookAnchor';
@@ -47,6 +51,7 @@ import { PretoriaLanding } from './pages/PretoriaLanding';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [consentBannerVisible, setConsentBannerVisible] = useState(getConsent() === null);
   const location = useLocation();
 
   useEffect(() => {
@@ -63,8 +68,8 @@ function App() {
       </a>
       <AIEntityEngine />
       <OrganizationSchema />
-      <CookieConsent />
-      <ExitIntentModal />
+      <CookieConsent onVisibilityChange={setConsentBannerVisible} />
+      {!consentBannerVisible && <ExitIntentModal />}
       
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} isLandingPage={isLandingPage} />
 
@@ -77,10 +82,15 @@ function App() {
           <Route path="/audit" element={<AiAudit />} />
           <Route path="/services" element={<CoreServices />} />
           <Route path="/services/:category" element={<CoreServices />} />
+          <Route path="/pricing" element={<Pricing />} />
           <Route path="/earned-media" element={<EarnedMedia />} />
-          <Route path="/founders" element={<Founders />} />
+          <Route path="/about" element={<Founders />} />
+          <Route path="/founders" element={<Navigate to="/about" replace />} />
           <Route path="/faq" element={<FAQ />} />
-          <Route path="/smart-news" element={<Blog />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/smart-news" element={<Navigate to="/blog" replace />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/blog/ai-megaphone" element={<ArticleMegaphone />} />
           <Route path="/blog/revenue-brain" element={<ArticleRevenue />} />
           <Route path="/blog/synthesis" element={<ArticleSynthesis />} />
@@ -94,6 +104,11 @@ function App() {
           <Route path="/smart-news/playbook/chapter-2" element={<PlaybookChapter2 />} />
           <Route path="/smart-news/playbook/chapter-3" element={<PlaybookChapter3 />} />
           <Route path="/smart-news/playbook/chapter-4" element={<PlaybookChapter4 />} />
+          <Route path="/blog/playbook" element={<PlaybookAnchor />} />
+          <Route path="/blog/playbook/chapter-1" element={<PlaybookChapter1 />} />
+          <Route path="/blog/playbook/chapter-2" element={<PlaybookChapter2 />} />
+          <Route path="/blog/playbook/chapter-3" element={<PlaybookChapter3 />} />
+          <Route path="/blog/playbook/chapter-4" element={<PlaybookChapter4 />} />
           <Route path="/summit-2026" element={<SummitPage />} />
           <Route path="/architecture" element={<Architecture />} />
           <Route path="/portal" element={<ClientPortal />} />
@@ -107,7 +122,7 @@ function App() {
       </main>
 
       <Footer isLandingPage={isLandingPage} />
-      {!isLandingPage && (
+      {!isLandingPage && !consentBannerVisible && (
         <>
           <Chatbot />
         </>

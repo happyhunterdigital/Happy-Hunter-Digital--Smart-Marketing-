@@ -2,12 +2,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { PageMeta } from '../../components/PageMeta';
 
 export const PlaybookChapter4 = () => {
   return (
     <div className="bg-[#050505] min-h-screen pt-32 pb-20 animate-fade-in font-sans">
+      <PageMeta
+        title="Playbook Chapter 4: Ethics & Trust | Happy Hunter Digital"
+        description="Why honest claims, real proof and clear privacy choices matter more than ever when AI answers decide who gets the customer."
+        path="/blog/playbook/chapter-4"
+      />
+      <h1 className="sr-only">2026 AI Marketing Playbook, Chapter 4: Ethics and Trust</h1>
       <div className="container mx-auto px-6 max-w-3xl">
-        <Link to="/smart-news/playbook" className="inline-flex text-gray-500 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
+        <Link to="/blog/playbook" className="inline-flex text-gray-500 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
           <ArrowLeft size={16}/> Back to Playbook Menu
         </Link>
 
@@ -17,7 +24,7 @@ export const PlaybookChapter4 = () => {
           
           <div className="mb-10 rounded-[2rem] overflow-hidden border border-gray-800 shadow-2xl relative group">
             <img 
-              src="https://res.cloudinary.com/dka0498ns/image/upload/v1774978467/happyhunterdigital_Ethics_Trust_ca0kkc.png" 
+              src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1774978467/happyhunterdigital_Ethics_Trust_ca0kkc.png" 
               alt="AI Lead Magnets" 
               className="w-full h-64 md:h-80 object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 grayscale group-hover:grayscale-0" 
             />
@@ -57,7 +64,7 @@ export const PlaybookChapter4 = () => {
           
           <div className="mb-10 rounded-[2rem] overflow-hidden border border-gray-800 shadow-2xl relative group">
             <img 
-              src="https://res.cloudinary.com/dka0498ns/image/upload/v1774978467/happyhunterdigital_Ethics_Trust_ca0kkc.png" 
+              src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1774978467/happyhunterdigital_Ethics_Trust_ca0kkc.png" 
               alt="Ethics & Trust" 
               className="w-full h-64 md:h-80 object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 grayscale group-hover:grayscale-0" 
             />
@@ -99,7 +106,7 @@ export const PlaybookChapter4 = () => {
         </div>
 
         <div className="flex justify-between items-center pt-8">
-          <Link to="/smart-news/playbook/chapter-3" className="text-gray-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-2">
+          <Link to="/blog/playbook/chapter-3" className="text-gray-500 hover:text-white text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-2">
             <ArrowLeft size={16}/> Previous
           </Link>
         </div>

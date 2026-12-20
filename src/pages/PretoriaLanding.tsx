@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, ShieldCheck, Cpu, Search, CheckCircle2, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
+import { MapPin, Cpu, CheckCircle2, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
 
 export const PretoriaLanding: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "AI Marketing Engineering Pretoria | Entity Authority & AI Visibility | Happy Hunter Digital";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", "AI-first digital marketing engineering based in Pretoria, South Africa. Happy Hunter Digital helps Pretoria SMEs build structured, algorithm-visible online identities — so Google, Google Business Profile, and AI search tools like ChatGPT and Gemini can actually find and recommend you.");
-    }
     const schemas = [
       {
         "@context": "https://schema.org",
@@ -111,21 +107,26 @@ export const PretoriaLanding: React.FC = () => {
 
   return (
     <div className="bg-[#050505] text-white min-h-screen font-sans selection:bg-yellow-500 selection:text-black">
+      <PageMeta
+        title="Digital Marketing in Pretoria | Happy Hunter Digital"
+        description="Local marketing for Pretoria businesses: websites, Google Business Profile, SEO and AI visibility, WhatsApp and chatbots. Serving Centurion, Hatfield, Menlyn, Brooklyn and the wider Tshwane metro."
+        path="/pretoria"
+      />
       <header className="relative pt-40 pb-20 border-b border-gray-900 bg-[#0a0a0a] text-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1783543561/Happyhunterdigital_Pretoria_Service_AreA_nonglc.jpg"
-            alt="Pretoria Service Area"
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/f_auto,q_auto,c_limit,w_1600/v1783543561/Happyhunterdigital_Pretoria_Service_AreA_nonglc.jpg"
+            alt="Happy Hunter Digital serving businesses in Pretoria and Tshwane"
             className="w-full h-full object-cover opacity-80 transition-opacity duration-1000"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent"></div>
         </div>
         <div className="relative z-10 container mx-auto px-6 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 text-[10px] font-black uppercase tracking-[0.3em] mb-6">
-            <MapPin size={12} /> Local Entity Nodes Active
+            <MapPin size={12} /> Serving Pretoria &amp; Tshwane
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-white leading-none mb-6">
-            Digital Marketing for Pretoria SMEs — <span className="text-yellow-500 italic">Stop Being a Ghost</span> to Algorithms
+            Digital Marketing for Pretoria Businesses That Want <span className="text-yellow-500 italic">More Customers</span>
           </h1>
         </div>
       </header>

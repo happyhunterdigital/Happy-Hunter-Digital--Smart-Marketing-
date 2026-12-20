@@ -19,7 +19,7 @@ export const blogPosts = [
     id: "web-development-engineering",
     category: "Web Development & Engineering",
     title: "Web Development & Engineering: Your Owned, AI-Ready Growth Asset",
-    excerpt: "Rented ads cost $5.26 per click while 83% of AI citations come from outside top 10. How engineered SSR sites with JSON-LD get cited by ChatGPT and convert 15.9%.",
+    excerpt: "Rented ads keep getting more expensive while AI citations often come from outside the top 10 results. How engineered sites with structured data get cited by ChatGPT and convert better.",
     query: "Why does my business website not bring customers from Google or ChatGPT?",
     date: "Sep 2026",
     readTime: "12 min read",
@@ -48,7 +48,7 @@ export const blogPosts = [
   },
   {
     id: "beyond-the-blue-link",
-    category: "Entity Architecture",
+    category: "Getting Found Online",
     title: "Beyond the Blue Link: Why Ranking on Page One is Obsolete in 2026",
     excerpt: "Static websites are liabilities. We reframe your website as an 'AI-ready digital asset' and discuss the necessity of RAG-ready formatting for LLM ingestion to prevent invisibility.",
     query: "How do I build a website that works with AI search engines like ChatGPT?",
@@ -60,7 +60,7 @@ export const blogPosts = [
     id: "entity-architect",
     category: "Trust Synchronization",
     title: "Your Google Business Profile is NOT Enough: The Critical Step to Becoming an AI-Verified Entity",
-    excerpt: "87% of SMEs are invisible without verified status. Focus on the actionable steps of claiming and verifying a GBP. Frame Trust Synchronization as the foundational layer of becoming an entity.",
+    excerpt: "Many small businesses stay invisible to AI search without a verified Google Business Profile. Here are the practical steps to claim, verify and strengthen yours.",
     query: "I'm a local business in Pretoria. How do I make sure people can find me online?",
     date: "Mar 2026",
     readTime: "4 min read",
@@ -70,7 +70,7 @@ export const blogPosts = [
     id: "ai-megaphone",
     category: "AI Visibility (AEO)",
     title: "Confused AI = Invisible Business: Dominating Zero-Click Search Strategies for 2026",
-    excerpt: "Traditional SEO is dead. Modern Generative Engine Optimization (GEO) focuses on being recommended in conversational answers. AI-referred traffic is growing exponentially (+527%).",
+    excerpt: "Traditional search rewarded keywords. AI answers reward clear, structured content. Here is how to write so ChatGPT, Gemini and Perplexity recommend you in their answers.",
     query: "Why isn't my business showing up in Google's AI Overviews?",
     date: "Feb 2026",
     readTime: "6 min read",
@@ -78,7 +78,7 @@ export const blogPosts = [
   },
   {
     id: "revenue-brain",
-    category: "Agentic Revenue",
+    category: "AI Automation",
     title: "The Revenue Brain: Automating Lead Qualification with Agentic AI for South African SMEs",
     excerpt: "Intelligent AI Receptionists that qualify leads 24/7. See how a Sandton financial advisor converted after-hours inquiries into booked consultations, increasing qualified leads by 25%.",
     query: "Can AI automate my sales process and book appointments for me?",
@@ -114,16 +114,16 @@ export const Blog = () => {
   return (
     <div className="container mx-auto px-6 py-12 animate-fade-in min-h-screen">
       <PageMeta
-        title="Smart News | Happy Hunter Digital"
-        description="Practical guides on getting found online, AI search visibility, and growing a South African small business — no jargon."
-        path="/smart-news"
+        title="Blog | Practical Guides for South African Businesses | Happy Hunter Digital"
+        description="Plain-language guides on getting found online, AI search visibility, and growing a South African small business."
+        path="/blog"
       />
       <div className="max-w-2xl mb-12 md:mb-16">
         <span className="inline-flex items-center rounded-md bg-signal/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-signal">
-          Smart News
+          Blog
         </span>
         <h1 className="mt-5 text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-paper leading-none">
-          Smart <span className="border-b-4 border-signal">News</span>
+          Insights &amp; <span className="border-b-4 border-signal">Guides</span>
         </h1>
         <p className="text-base md:text-lg leading-relaxed text-ash">
           Practical guides on getting found online and growing your business — no jargon, just what actually works.
@@ -134,7 +134,7 @@ export const Blog = () => {
         {blogPosts.map((post) => (
           <Link
             key={post.id}
-            to={post.isPlaybook ? `/smart-news/playbook` : `/blog/${post.id}`}
+            to={post.isPlaybook ? `/blog/playbook` : `/blog/${post.id}`}
             className="group flex flex-col bg-graphite border border-line rounded-xl overflow-hidden transition-colors hover:border-line-strong"
           >
             <div className="aspect-video bg-ink border-b border-line overflow-hidden">
@@ -183,10 +183,10 @@ export const Blog = () => {
           The State of AI Visibility <br />for Gauteng SMEs 2026
         </h2>
         <p className="text-ink/80 max-w-2xl leading-relaxed mb-8">
-          Our latest localized data report reveals the exact financial impact of the "Ghost Effect." We analyzed 500+ local businesses to prove why Answer Engine Optimization (AEO) is no longer optional.
+          Our latest local report looks at the real cost of being invisible online. We used what we see across the businesses we work with to show why showing up in AI answers is no longer optional.
         </p>
         <Link to="/audit" className="inline-block bg-ink text-signal px-10 py-4 rounded-lg font-black uppercase tracking-widest text-xs hover:bg-graphite transition-colors">
-          Request the Data Report
+          Check your business free
         </Link>
       </div>
     </div>

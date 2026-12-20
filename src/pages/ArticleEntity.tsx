@@ -1,14 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck, Search } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
 
 export const ArticleEntity = () => {
   return (
     <div className="bg-[#050505] min-h-screen pb-20 animate-fade-in">
+      <PageMeta
+        title="Your Google Business Profile Is Not Enough | Happy Hunter Digital"
+        description="Why a Google Business Profile alone is not enough to become an AI-verified entity, and the steps that actually help AI search trust your business."
+        path="/blog/entity-architect"
+      />
       <header className="relative pt-40 pb-20 border-b border-gray-800 overflow-hidden bg-[#0a0a0a]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1762761706/Happy_Hunter_work_space_jovfrh.png"
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1762761706/Happy_Hunter_work_space_jovfrh.png"
             alt="Trust Synchronization"
             className="w-full h-full object-cover opacity-20 grayscale hover:grayscale-0 transition-all duration-1000"
           />
@@ -17,7 +23,7 @@ export const ArticleEntity = () => {
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
           <Link to="/intelligence" className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
-            <ArrowLeft size={16}/> Back to Intelligence Hub
+            <ArrowLeft size={16}/> Back to Blog
           </Link>
 
           <div className="flex justify-center mb-6">
@@ -50,7 +56,7 @@ export const ArticleEntity = () => {
           The final and most crucial step in the transformation from ghost to entity is <strong>Trust Synchronization</strong>. While many businesses have a Google Business Profile (GBP), simply having one is not enough. The act of continuous, algorithmic verification is what officially stamps the business as a real-world entity.
         </p>
         <p>
-          Without this step, a business remains a collection of anonymous code on a server in the eyes of Google's AI. Our research indicates that 87% of SMEs are invisible to AI Search without verified entity status.
+          Without this step, a business remains a collection of anonymous code on a server in the eyes of Google's AI. In our experience, many small businesses stay invisible to AI search until their entity is verified.
         </p>
 
         <h2 className="text-3xl font-black text-white uppercase tracking-tighter mt-12 mb-6 font-sans">

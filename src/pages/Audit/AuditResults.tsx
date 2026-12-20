@@ -31,7 +31,10 @@ export const AuditResults: React.FC<AuditResultsProps> = ({ result, onReset }) =
   const isHijacked = result.telemetry.mapsStatus.includes('HIJACKED');
 
   return (
-    <div className="max-w-4xl animate-fade-in">
+    <div className="max-w-4xl mx-auto animate-fade-in">
+      <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-paper mb-6 text-center">
+        Your Health Check <span className="text-signal">Results</span>
+      </h1>
       <div className="bg-graphite border border-line rounded-xl overflow-hidden">
         <div className="p-8 md:p-12 text-center relative overflow-hidden bg-ink border-b border-line">
           <div className={`absolute top-0 left-0 w-full h-1 ${isGood ? 'bg-emerald-500' : isGhost ? 'bg-line-strong' : 'bg-signal'}`}></div>
@@ -127,10 +130,20 @@ export const AuditResults: React.FC<AuditResultsProps> = ({ result, onReset }) =
         </div>
 
         <div className="p-8 md:p-12 border-t border-line text-center bg-ink">
-          <button onClick={onReset}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-signal rounded-lg font-black uppercase text-ink hover:bg-signal-hover transition-colors">
-            <RotateCcw size={18} /> Run Another Check
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onClick={onReset}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-signal rounded-lg font-black uppercase text-ink hover:bg-signal-hover transition-colors">
+              <RotateCcw size={18} /> Run Another Check
+            </button>
+            <a
+              href="https://wa.me/27601016673?text=Hi%20Thabo%2C%20I%20just%20ran%20the%20free%20health%20check%20and%20have%20a%20question."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-line rounded-lg font-black uppercase text-paper hover:border-line-strong hover:text-signal transition-colors"
+            >
+              Talk about this report
+            </a>
+          </div>
           <p className="text-ash text-xs mt-4">Your report and your 2026 AI Marketing Playbook are on their way — check your inbox and WhatsApp.</p>
         </div>
       </div>
