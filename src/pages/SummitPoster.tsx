@@ -52,7 +52,7 @@ export const SummitPoster = () => {
         {/* TOP: THE HERO IMAGE - COMPLETELY CLEAR OF TEXT */}
         <div className="h-[40%] relative overflow-hidden">
           <img 
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1762761706/Happy_Hunter_work_space_jovfrh.png" 
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1762761706/Happy_Hunter_work_space_jovfrh.png" 
             alt="Workspace" 
             className="w-full h-full object-cover grayscale opacity-80"
             crossOrigin="anonymous"
@@ -61,7 +61,7 @@ export const SummitPoster = () => {
           
           {/* Logo Pushed to Margin */}
           <div className="absolute top-8 left-8 flex items-center gap-3">
-             <img src="https://res.cloudinary.com/dka0498ns/image/upload/v1765280886/Happy_Hunter_-Smart_Marketing-_Logo._Digital_Marketing_uupsop.jpg" className="w-10 h-10 rounded-full border-2 border-yellow-500" alt="Logo" crossOrigin="anonymous" />
+             <img src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg" className="w-10 h-10 object-contain" alt="Happy Hunter Digital logo" crossOrigin="anonymous" />
              <span className="font-handwriting text-2xl text-white pt-1">happyhunterdigital</span>
           </div>
         </div>

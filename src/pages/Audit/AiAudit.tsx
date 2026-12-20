@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AuditForm } from './AuditForm';
+import { AuditForm, COUNTRY_CODES } from './AuditForm';
 import { AuditResults } from './AuditResults';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../../firebaseConfig';
@@ -42,29 +42,31 @@ export const AiAudit: React.FC = () => {
   const [result, setResult] = useState<AuditData | null>(null);
   const [error, setError] = useState('');
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/[^0-9]/g, '').slice(0, 15);
-    setForm({ ...form, wa: val });
-    if (val) {
-      const fullNumber = form.countryCode + val.replace(/^0+/, '');
-      const phoneRegex = /^\+[1-9]\d{8,14}$/;
-      setPhoneError(!phoneRegex.test(fullNumber) ? 'Invalid phone format.' : '');
-    } else {
-      setPhoneError('');
+  const validatePhone = (countryCode: string, raw: string) => {
+    const national = raw.replace(/^0+/, '');
+    if (!national) return '';
+    const country = COUNTRY_CODES.find((c) => c.code === countryCode);
+    if (country && national.length !== country.digits) {
+      return `Enter ${country.digits} digits for ${country.name} (without the leading 0).`;
     }
+    return /^[1-9]\d{5,14}$/.test(national) ? '' : 'Invalid phone format.';
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/[^0-9]/g, '').slice(0, 12);
+    setForm({ ...form, wa: val });
+    setPhoneError(validatePhone(form.countryCode, val));
   };
 
   const handleCountryCodeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setForm({ ...form, countryCode: e.target.value });
-    if (form.wa) {
-      const fullNumber = e.target.value + form.wa.replace(/^0+/, '');
-      const phoneRegex = /^\+[1-9]\d{8,14}$/;
-      setPhoneError(!phoneRegex.test(fullNumber) ? 'Invalid phone format.' : '');
-    }
+    if (form.wa) setPhoneError(validatePhone(e.target.value, form.wa));
   };
 
   const runHealthCheck = async () => {
-    if (phoneError || !form.wa) return;
+    if (phoneError) return;
+
+    const fullWhatsapp = form.wa ? form.countryCode + form.wa.replace(/^0+/, '') : '';
 
     const currentCount = parseInt(localStorage.getItem('hhd_audit_count') || '0', 10);
     if (currentCount >= 3) {
@@ -83,15 +85,21 @@ export const AiAudit: React.FC = () => {
 
     try {
       const performAudit = httpsCallable(functions, 'performAudit');
-      const response = await performAudit({
-        businessName: form.biz,
-        city: form.loc,
-        websiteUrl: form.web || "",
-        clientEmail: form.mail,
-        whatsapp: form.countryCode + form.wa.replace(/^0+/, ''),
-        requesterName: form.name,
-        requesterDesignation: form.designation
-      });
+      const timeout = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('deadline-exceeded')), 120000)
+      );
+      const response = await Promise.race([
+        performAudit({
+          businessName: form.biz,
+          city: form.loc,
+          websiteUrl: form.web || "",
+          clientEmail: form.mail,
+          whatsapp: fullWhatsapp,
+          requesterName: form.name,
+          requesterDesignation: form.designation
+        }),
+        timeout,
+      ]);
       clearInterval(progressInterval);
       setScanProgress(100);
 
@@ -105,7 +113,7 @@ export const AiAudit: React.FC = () => {
       try {
         await submitPlaybookRequest({
           email: form.mail,
-          whatsapp: form.countryCode + form.wa.replace(/^0+/, '')
+          whatsapp: fullWhatsapp
         });
       } catch (playbookErr) {
         // Playbook delivery is best-effort — never fail the audit report over it.
@@ -126,8 +134,9 @@ export const AiAudit: React.FC = () => {
           setError('Please check your inputs and try again.');
         }
       }
-      else if (msg.includes('failed-precondition')) setError('Something went wrong on our end. Please try again.');
-      else setError('Something went wrong. Please try again.');
+      else if (msg.includes('failed-precondition')) setError('Something went wrong on our end. Please try again, or WhatsApp us and we will email your report within 24 hours.');
+      else if (msg.includes('deadline-exceeded')) setError('The check is taking longer than usual. Please try again, or WhatsApp us on +27 60 101 6673 and we will email your report within 24 hours.');
+      else setError('Something went wrong. Please try again, or WhatsApp us on +27 60 101 6673 and we will email your report within 24 hours.');
       setStep(1);
     } finally {
       setLoading(false);

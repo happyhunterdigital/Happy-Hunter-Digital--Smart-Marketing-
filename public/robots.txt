@@ -5,6 +5,11 @@ User-agent: *
 Allow: /
 Disallow: /hq-command
 Disallow: /admin
+Disallow: /portal
+Disallow: /workspace
+Disallow: /live
+Disallow: /promo
+Disallow: /view/
 Disallow: /*?*key=*
 
 # Explicitly allow major AI crawlers to ingest content for AEO

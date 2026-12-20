@@ -18,7 +18,9 @@ const SKIP_DIRS = new Set([
 ]);
 const SKIP_FILE = /(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lock|\.map$|\.min\.js$|\.lock$)/i;
 const TEXT_FILE = /\.(ts|tsx|js|jsx|mjs|cjs|html|htm|vue|svelte|astro|php|py|yml|yaml)$/i;
-const SERVER_PATH = /(^|[\\/])(server|api|worker|workers|backend|packages[\\/]telemetry)([\\/]|$)/i;
+// Server-side code is never delivered to the browser, so a vendor URL there is
+// not a client-side tracker. Firebase Cloud Functions live under functions/.
+const SERVER_PATH = /(^|[\\/])(server|api|worker|workers|backend|functions|cloudfunctions|packages[\\/]telemetry)([\\/]|$)/i;
 const CONSENT_HELPER = /(^|[\\/])(consent|cookie-consent|consent-analytics)\.(ts|tsx|js|jsx|mjs)$/i;
 
 const TRACKER_DOMAINS = [

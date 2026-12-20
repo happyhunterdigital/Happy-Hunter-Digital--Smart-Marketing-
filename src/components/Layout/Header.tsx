@@ -1,7 +1,7 @@
 // src/components/Layout/Header.tsx
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Search } from 'lucide-react';
+import { Menu, X, Search, MessageCircle } from 'lucide-react';
 
 interface HeaderProps {
   menuOpen: boolean;
@@ -10,10 +10,12 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/services' },
-  { label: 'Smart News', href: '/smart-news' },
-  { label: 'About', href: '/founders' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Work', href: '/work' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLandingPage }) => {
@@ -37,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLanding
             : 'bg-transparent'
         }`}
       >
-        <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-black h-8 overflow-hidden flex items-center relative z-20 shadow-md" role="marquee" aria-label="Latest updates">
+        <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-black h-8 overflow-hidden flex items-center relative z-20 shadow-md" aria-hidden="true">
            <div className="flex animate-marquee whitespace-nowrap items-center font-sans text-[10px] font-black uppercase tracking-[0.2em]">
              {[...Array(6)].map((_, i) => (
                <React.Fragment key={i}>
@@ -53,11 +55,13 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLanding
         </div>
 
         <div className={`container mx-auto px-6 flex items-center justify-between transition-all duration-500 ${scrolled ? 'py-3' : 'py-6'}`}>
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group" aria-label="Happy Hunter Digital home">
             <img 
-              src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1780205914/happyhunterdigital_logo_l61qn8.jpg" 
+              src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg" 
               alt="Happy Hunter Digital logo" 
-              className="w-10 h-10 rounded-xl object-cover border border-amber-500/20 group-hover:scale-105 transition-transform" 
+              width={40}
+              height={40}
+              className="w-10 h-10 object-contain group-hover:scale-105 transition-transform" 
             />
             <div className="hidden sm:block">
               <span className="text-white font-bold text-lg tracking-tight">happyhunter</span>
@@ -70,10 +74,11 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLanding
               <Link
                 key={item.href}
                 to={item.href}
+                aria-current={location.pathname === item.href ? 'page' : undefined}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                   location.pathname === item.href
                     ? 'text-amber-400 bg-amber-500/10'
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                    : 'text-gray-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {item.label}
@@ -82,15 +87,28 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLanding
           </nav>
 
           <div className="flex items-center gap-3">
+            <a
+              href="https://wa.me/27601016673?text=Hi%20Thabo%2C%20I%27d%20like%20to%20ask%20about%20your%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl border border-white/10 text-[#25D366] hover:bg-white/5 hover:border-[#25D366]/40 transition-colors"
+            >
+              <MessageCircle size={18} />
+            </a>
             <Link
               to="/audit"
               className="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-sm rounded-xl transition-all hover:scale-[1.02]"
             >
               <Search size={16} />
-              Free Online Business Health Check
+              <span className="hidden xl:inline">Free Online Business Health Check</span>
+              <span className="xl:hidden">Free Health Check</span>
             </Link>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
               className="lg:hidden p-2 rounded-xl bg-white/5 text-white hover:bg-white/10 transition-colors"
             >
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -100,6 +118,7 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLanding
       </header>
 
       <div
+        id="mobile-nav"
         className={`fixed inset-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-2xl transition-all duration-500 lg:hidden ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
@@ -130,8 +149,22 @@ export const Header: React.FC<HeaderProps> = ({ menuOpen, setMenuOpen, isLanding
               opacity: menuOpen ? 1 : 0
             }}
           >
-            Start Free Audit
+            Start Free Health Check
           </Link>
+          <a
+            href="https://wa.me/27601016673?text=Hi%20Thabo%2C%20I%27d%20like%20to%20ask%20about%20your%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            className="px-8 py-4 border border-white/20 text-white font-bold text-base rounded-2xl hover:border-amber-400 hover:text-amber-400 transition-colors"
+            style={{
+              transitionDelay: menuOpen ? '250ms' : '0ms',
+              transform: menuOpen ? 'translateY(0)' : 'translateY(20px)',
+              opacity: menuOpen ? 1 : 0
+            }}
+          >
+            WhatsApp us
+          </a>
         </nav>
       </div>
     </>

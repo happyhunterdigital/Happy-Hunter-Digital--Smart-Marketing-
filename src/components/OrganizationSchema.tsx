@@ -10,8 +10,8 @@ export const OrganizationSchema = () => (
         "name": "Happy Hunter Digital",
         "alternateName": ["Happy Hunter - Smart Marketing", "HHD"],
         "url": "https://www.happyhunterdigital.com",
-        "logo": "https://res.cloudinary.com/dka0498ns/image/upload/v1765280886/Happy_Hunter_-Smart_Marketing-_Logo._Digital_Marketing_uupsop.jpg",
-        "image": "https://res.cloudinary.com/dka0498ns/image/upload/v1772005724/The_Architecture_of_Digital_Authority_Integrating_Trust_Anchors_AI-Powered_Answer_Engines_and_Agentic_Revenue_Ecosystems_in_2026_i4tgjt.png",
+        "logo": "https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg",
+        "image": "https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762527/happyhunterdigital_Elevate_your_brand_with_Smart_Marketing_e4tmd2.png",
         "telephone": "+27601016673",
         "email": "motsumitl@happyhunterdigital.com",
         "priceRange": "R",
@@ -36,14 +36,14 @@ export const OrganizationSchema = () => (
         "founder": {
           "@type": "Person",
           "name": "Thabo Leslie Motsumi",
-          "url": "https://www.happyhunterdigital.com/founders",
+          "url": "https://www.happyhunterdigital.com/about",
           "jobTitle": "Founder",
           "sameAs": [
             "https://www.linkedin.com/in/thabomotsumi",
             "https://x.com/HappyHunter35"
           ]
         },
-        "description": "AI-first digital marketing engineering based in Pretoria and Johannesburg, South Africa. We engineer AI-ready websites, smart chat assistants, and WhatsApp sales tools so South African SMEs get found on Google and AI chatbots.",
+        "description": "Web development and marketing engineering for South African small businesses. We build AI-ready websites, improve Google and AI search visibility, manage Google Business Profiles, and set up WhatsApp and chatbot sales tools. Based in Pretoria, working nationwide.",
         "foundingDate": "2024",
         "servesCuisine": null,
          "hasOfferCatalog": {
@@ -77,7 +77,7 @@ export const OrganizationSchema = () => (
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://www.happyhunterdigital.com/smart-news?q={search_term_string}"
+            "urlTemplate": "https://www.happyhunterdigital.com/blog?q={search_term_string}"
           },
           "query-input": "required name=search_term_string"
         }

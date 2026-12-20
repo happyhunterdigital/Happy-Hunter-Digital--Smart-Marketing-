@@ -1,5 +1,6 @@
 // src/components/HeroCarousel.tsx
 import React, { useState, useEffect, useRef } from 'react';
+import { Pause, Play } from 'lucide-react';
 
 export interface HeroSlide {
   id: string;
@@ -9,6 +10,10 @@ export interface HeroSlide {
   onButtonClick: () => void;
   bgType: 'video' | 'image';
   bgUrl: string;
+  /** Optional MP4/H.264 fallback for browsers without WebM (older iOS Safari). */
+  videoMp4Url?: string;
+  /** Still image shown before the video loads, on slow connections and for reduced motion. */
+  poster?: string;
   overlayElement?: React.ReactNode;
 }
 
@@ -23,9 +28,26 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [slowConnection, setSlowConnection] = useState(false);
   const startTime = useRef<number>(Date.now());
 
   useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    setSlowConnection(Boolean(conn?.saveData) || /(^|-)2g$/.test(conn?.effectiveType || ''));
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduceMotion(query.matches);
+    const onChange = () => setReduceMotion(query.matches);
+    query.addEventListener?.('change', onChange);
+    return () => query.removeEventListener?.('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion || paused) return;
     setProgress(0);
     startTime.current = Date.now();
 
@@ -46,7 +68,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       clearInterval(intervalId);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [currentIndex, slides.length, autoPlaySpeed]);
+  }, [currentIndex, slides.length, autoPlaySpeed, reduceMotion, paused]);
 
   const handleSegmentClick = (index: number) => {
     setCurrentIndex(index);
@@ -63,17 +85,24 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         >
           {slide.bgType === 'video' ? (
             <video
-              src={slide.bgUrl}
-              autoPlay
+              poster={slide.poster}
+              autoPlay={!reduceMotion && !paused && !slowConnection}
               loop
               muted
               playsInline
+              preload={slowConnection ? 'none' : 'metadata'}
+              aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover"
-            />
+            >
+              <source src={slide.bgUrl} type="video/webm" />
+              {slide.videoMp4Url && <source src={slide.videoMp4Url} type="video/mp4" />}
+            </video>
           ) : (
             <img
               src={slide.bgUrl}
               alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
             />
           )}
@@ -83,9 +112,9 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           <div className="absolute inset-0 max-w-7xl mx-auto px-12 flex flex-col justify-center z-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full">
               <div className="lg:col-span-7 flex flex-col justify-center text-white pr-4">
-                <h1 className="text-4xl lg:text-5xl font-black uppercase tracking-tight leading-none text-[#f3f4f6] mb-4 max-w-xl text-balance">
+                <h2 className="text-4xl lg:text-5xl font-black uppercase tracking-tight leading-none text-[#f3f4f6] mb-4 max-w-xl text-balance">
                   {slide.title}
-                </h1>
+                </h2>
                 <p className="text-base text-[#9ca3af] font-normal leading-relaxed mb-8 max-w-lg">
                   {slide.description}
                 </p>
@@ -110,24 +139,36 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
       ))}
 
       <div className="absolute bottom-10 left-12 z-30 flex items-center gap-2 w-[280px]">
-        {slides.map((_, index) => (
-          <div
+        {slides.map((slide, index) => (
+          <button
             key={index}
+            type="button"
             onClick={() => handleSegmentClick(index)}
-            className="h-1 flex-1 bg-[#ffffff33] rounded-full overflow-hidden cursor-pointer relative"
+            aria-label={`Show slide ${index + 1}: ${slide.title}`}
+            aria-current={index === currentIndex}
+            className="h-1 flex-1 bg-[#ffffff33] rounded-full overflow-hidden cursor-pointer relative focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             {index === currentIndex && (
-              <div
-                className="h-full bg-amber-500 rounded-full transition-all ease-linear duration-100"
+              <span
+                className="block h-full bg-amber-500 rounded-full transition-all ease-linear duration-100"
                 style={{ width: `${progress}%` }}
               />
             )}
             {index < currentIndex && (
-              <div className="h-full w-full bg-amber-500 rounded-full" />
+              <span className="block h-full w-full bg-amber-500 rounded-full" />
             )}
-          </div>
+          </button>
         ))}
       </div>
+
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+        className="absolute bottom-9 right-12 z-30 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/80 backdrop-blur hover:bg-white/10 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-amber-400"
+      >
+        {paused ? <Play size={14} /> : <Pause size={14} />}
+      </button>
     </div>
   );
 };

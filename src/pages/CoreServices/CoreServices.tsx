@@ -1,18 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { PageMeta } from '../../components/PageMeta';
-import {
-  MessageSquareCode,
-  Database,
-  BrainCircuit,
-  ShieldCheck,
-  Smartphone,
-  Bot,
-  ArrowRight,
-  Check,
-  ChevronDown,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 
 export interface ServicePackage {
   name: string;
@@ -361,104 +350,104 @@ export const categories: Category[] = [
   {
     slug: "marketing-engineering",
     title: "Marketing Engineering",
-    metaDesc: "Marketing Engineering for SA SMEs: Smart Growth Engine that learns what buyers want, gets you recommended by Google and ChatGPT, and books qualified leads on autopilot.",
-    h1: "The Smart Growth Engine",
-    subheadline: "We don't sell campaigns. We engineer your autonomous growth infrastructure: customer truth, AI visibility, and WhatsApp pipeline working as one system.",
-    quickAnswer: "A 30 to 45-day build plus monthly autopilot: we learn what your buyers actually say, get you recommended by Google and AI, and book qualified calls into your calendar.",
+    metaDesc: "A complete growth system for your business: we learn what your customers actually ask, help Google and AI recommend you, and set up WhatsApp booking. Audit, build and monthly support.",
+    h1: "A Complete Growth System for Your Business",
+    subheadline: "We don't sell one-off campaigns. We connect your website, your Google and AI visibility, and your WhatsApp follow-up into one system that brings in enquiries.",
+    quickAnswer: "Start with an audit, then a 30 to 45-day build, then optional monthly support. We learn what your buyers actually ask, help Google and AI recommend you, and book qualified calls into your calendar.",
     iconName: "BrainCircuit",
     services: [
       {
         id: "ME-AUD-01",
         title: "Growth & Visibility Audit",
         price: "R3,950 once-off",
-        desc: "Step 1 Diagnosis. Complete review of why marketing is not working and where AI and Google recommendations are missing. Maps messaging gaps and LLM visibility baseline.",
-        specs: "Market signal review, top 10 commercial query test across ChatGPT, Perplexity, Gemini and AI Overviews, entity/schema check, action plan"
+        desc: "Step 1: Diagnosis. We review why your marketing is not working and where Google and AI recommendations are missing. You get a clear action plan.",
+        specs: "Market and competitor review, your business tested in ChatGPT, Perplexity, Gemini and Google AI Overviews, a check of your website's structured data, and an action plan"
       },
       {
         id: "ME-BUILD-01",
-        title: "Smart Growth Engine Setup",
+        title: "Growth System Build",
         price: "Custom Quote",
-        desc: "Step 2 Build. 30 to 45-day rollout: customer messaging from real sales language, AI search presence with schema and corpus, plus automated WhatsApp booking system.",
-        specs: "Growth-OS repo, what-the-market-says build, GEO entity hardening, founder content loop, WhatsApp concierge + CRM relay",
+        desc: "Step 2: Build. A 30 to 45-day rollout: messaging based on how you actually sell, a website and content Google and AI can understand, and WhatsApp booking connected to your CRM.",
+        specs: "Customer and market research, website and content improvements, structured data, a founder-led content plan, and WhatsApp booking with CRM handover",
         isPopular: true
       },
       {
         id: "ME-PILOT-01",
-        title: "Growth on Autopilot",
+        title: "Monthly Growth Support",
         price: "Custom Quote",
-        desc: "Step 3 Pilot. Monthly partnership where we keep the system running, review weekly lead reports, and update campaigns as your market moves.",
-        specs: "Monday Growth Cockpit, prompt-drift prevention, LLM citation monitoring, agent upkeep, monthly iteration"
+        desc: "Step 3: Support. A monthly partnership where we keep the system running, review your leads weekly, and update campaigns as your market changes.",
+        specs: "Weekly lead review, content and campaign updates, monitoring of how often AI tools mention you, and system upkeep"
       }
     ],
     faqs: [
       {
-        q: "Is Marketing Engineering just another word for marketing?",
-        a: "No. Traditional marketing runs campaigns. Marketing Engineering builds a system that learns what your buyers actually say, gets you recommended by Google and ChatGPT, and books qualified leads automatically. Full method in marketingEng.md."
+        q: "Is marketing engineering just another word for marketing?",
+        a: "No. Traditional marketing runs campaigns. We build a system that learns what your buyers actually say, helps Google and ChatGPT recommend you, and books qualified leads automatically."
       },
       {
         q: "What do I get in the 30 to 45 days?",
-        a: "Your Growth-OS memory, AI visibility foundation with schema, content loop from founder expertise, and WhatsApp concierge wired to your CRM. Then Growth on Autopilot keeps it tuned monthly."
+        a: "Clear messaging, a faster and better-structured website, content that answers real customer questions, and WhatsApp booking wired to your CRM. Optional monthly support keeps it tuned afterwards."
       },
       {
         q: "How is pricing worked out?",
-        a: "Start with the Growth and Visibility Audit at R3,950 once-off. Engine build and autopilot are custom quoted after the audit, so you only pay for what your pipeline actually needs."
+        a: "Start with the Growth and Visibility Audit at R3,950 once-off. The build and monthly support are quoted after the audit, so you only pay for what your business actually needs."
       }
     ]
   }
 ];
 
 const overview = {
-  eyebrow: "Web Development & Marketing Engineering",
+  eyebrow: "Services & Pricing",
   intro:
-    "Happy Hunter Digital is a web development and marketing engineering team for South African SMEs. Seven core services: Content & Social Media, Web Development & Engineering, SEO & AI Visibility, Google Business Profile Management, WhatsApp Marketing, AI Chatbots & Automation, and Marketing Engineering (Smart Growth Engine). Every service is marketing engineering toward one goal: making sure Google, AI assistants, and your next customer can find, trust, and choose your business.",
+    "We are a web development and marketing team for South African small businesses. We do seven things: content and social media, web development, SEO and AI visibility, Google Business Profile management, WhatsApp marketing, AI chatbots and automation, and marketing engineering. Everything works toward one goal: Google, AI assistants and your next customer can find, trust and choose you.",
   whyTogether:
-    "AI tools like ChatGPT, Gemini, and Google AI Overviews don't just look at your website. They check your Google Business Profile, your online reviews, and your overall consistency. If your business info is wrong or inconsistent anywhere, AI and search may ignore you. We fix everything at once.",
+    "ChatGPT, Gemini and Google AI Overviews don't only look at your website. They check your Google Business Profile, your reviews, and whether your details match everywhere. If your information is wrong or inconsistent, search and AI may ignore you. We fix it all in one place.",
   services: [
     {
       slug: "digital-marketing",
       title: "Content & Social Media",
       summary:
-        "We create content and social media posts that attract real customers — not just likes. We focus on real people who need what you offer.",
+        "Content and social media posts that attract real customers, not just likes. We focus on the people who actually need what you offer.",
     },
     {
       slug: "web-development",
       title: "Web Development & Engineering",
       summary:
-        "Web development and marketing engineering: fast, mobile-friendly websites that rank on Google and get recommended by ChatGPT and Gemini. Engineered to bring you customers, not just visitors.",
+        "Fast, mobile-friendly websites that rank on Google and are easy for ChatGPT and Gemini to understand. Built to bring you customers, not just visitors.",
     },
     {
       slug: "seo-ai-search",
       title: "SEO & AI Visibility",
       summary:
-        "SEO helps you rank on Google. AI visibility helps you get recommended by ChatGPT and Gemini. We do both — so you get found everywhere your customers look.",
+        "SEO helps you rank on Google. AI visibility helps you get recommended by ChatGPT and Gemini. We do both, so you get found everywhere your customers look.",
     },
     {
       slug: "google-business-profile",
       title: "Google Business Profile",
       summary:
-        "Your Google Business Profile is often the first thing customers check. We make sure it's complete, accurate, and shows up when local customers search for you.",
+        "Your Google Business Profile is often the first thing customers check. We make sure it is complete, accurate, and shows up when local customers search.",
     },
     {
       slug: "whatsapp-marketing",
       title: "WhatsApp Marketing",
       summary:
-        "We turn WhatsApp into an automated sales channel that responds instantly and qualifies leads, so you stay on even when your team isn't.",
+        "We turn WhatsApp into an automated sales channel that replies instantly and qualifies leads, so you stay on even when your team isn't.",
     },
     {
       slug: "automation-chatbots",
       title: "AI Chatbots & Automation",
       summary:
-        "We deploy AI chatbots that answer questions and book appointments 24/7, so you never miss an opportunity — even when you're not at your desk.",
+        "AI chatbots that answer questions and book appointments 24/7, so you never miss an opportunity, even when you're not at your desk.",
     },
     {
       slug: "marketing-engineering",
       title: "Marketing Engineering",
       summary:
-        "The Smart Growth Engine: learns what buyers actually want, gets you recommended by Google and ChatGPT, and books qualified leads on autopilot. See marketingEng.md.",
+        "A complete growth system: we learn what buyers actually want, help Google and ChatGPT recommend you, and book qualified leads on autopilot.",
     },
   ],
   closing:
-    "The result is a unified online presence where your website, your search visibility, your Google listing, and your customer messages all work together. Instead of being invisible to algorithms, your business becomes the answer your customers get.",
+    "The result is one consistent online presence: your website, search visibility, Google listing and customer messages working together. Instead of being invisible, your business becomes the answer your customers get.",
 };
 
 // Absolute, crawlable URLs — real anchors (not just router state) so search
@@ -502,70 +491,77 @@ function Reticle({ tone = "signal" }: { tone?: "signal" | "verify" }) {
   );
 }
 
-function channelCode(index: number) {
-  return `CH-0${index + 1}`;
-}
-
-const iconMap: Record<string, LucideIcon> = {
-  MessageSquareCode,
-  Database,
-  BrainCircuit,
-  ShieldCheck,
-  Smartphone,
-  Bot,
-};
-
 export function CoreServices() {
   const { category: activeSlug } = useParams<{ category?: string }>();
-  const activeCategory = categories.find((c) => c.slug === activeSlug) ?? categories[0];
-  const activeIndex = categories.findIndex((c) => c.slug === activeCategory.slug);
+  const activeCategory = activeSlug ? categories.find((c) => c.slug === activeSlug) : undefined;
+  const isIndex = !activeCategory;
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useEffect(() => {
     setOpenFaq(0);
-  }, [activeCategory.slug]);
+  }, [activeSlug]);
 
-  // Built from the same data rendered on the page, so pricing/answers shown to
-  // AI crawlers and search engines always match what a visitor actually sees.
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": activeCategory.title,
-    "description": activeCategory.metaDesc,
-    "provider": { "@type": "ProfessionalService", "name": "Happy Hunter Digital" },
-    "areaServed": [
-      { "@type": "City", "name": "Pretoria" },
-      { "@type": "City", "name": "Johannesburg" },
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": activeCategory.title,
-      "itemListElement": activeCategory.services.map((s) => ({
-        "@type": "Offer",
-        "itemOffered": { "@type": "Service", "name": s.title, "description": s.desc || activeCategory.metaDesc },
-        "price": s.price,
-        "priceCurrency": "ZAR",
-      })),
-    },
-  };
+  // Built from the same data rendered on the page, so pricing and answers shown
+  // to search engines and AI crawlers always match what a visitor sees.
+  const serviceSchema = activeCategory
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": activeCategory.title,
+        "description": activeCategory.metaDesc,
+        "provider": { "@type": "ProfessionalService", "name": "Happy Hunter Digital" },
+        "areaServed": [
+          { "@type": "City", "name": "Pretoria" },
+          { "@type": "City", "name": "Johannesburg" },
+          { "@type": "Country", "name": "South Africa" },
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": activeCategory.title,
+          "itemListElement": activeCategory.services.map((s) => ({
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": s.title, "description": s.desc || activeCategory.metaDesc },
+            "price": s.price,
+            "priceCurrency": "ZAR",
+            "url": serviceUrls[activeCategory.slug],
+          })),
+        },
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Happy Hunter Digital services",
+        "itemListElement": overview.services.map((s, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "name": s.title,
+          "url": serviceUrls[s.slug],
+        })),
+      };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": activeCategory.faqs.map((f) => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": { "@type": "Answer", "text": f.a },
-    })),
-  };
+  const faqSchema = activeCategory
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": activeCategory.faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a },
+        })),
+      }
+    : null;
 
   return (
     <div className="relative max-w-7xl mx-auto px-4 md:px-8 pb-24">
       <PageMeta
-        title={`${activeCategory.title} | Happy Hunter Digital`}
-        description={activeCategory.metaDesc}
-        path={activeSlug ? `/services/${activeSlug}` : '/services'}
-        jsonLd={[serviceSchema, faqSchema]}
+        title={isIndex ? 'Services & Pricing | Happy Hunter Digital' : `${activeCategory.title} | Happy Hunter Digital`}
+        description={
+          isIndex
+            ? 'Websites, SEO and AI visibility, Google Business Profile, WhatsApp marketing, chatbots and marketing engineering for South African businesses. See every service and starting price in one place.'
+            : activeCategory.metaDesc
+        }
+        path={isIndex ? '/services' : `/services/${activeCategory.slug}`}
+        jsonLd={faqSchema ? [serviceSchema, faqSchema] : [serviceSchema]}
       />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
@@ -586,221 +582,231 @@ export function CoreServices() {
         }
       `}</style>
 
-      {/* ============ OVERVIEW / SYSTEM MAP ============ */}
-      <section className="mb-20 pt-4">
-        <div className="max-w-3xl">
-          <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-[#4DE8C8] mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4DE8C8] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4DE8C8]" />
-            </span>
-            {overview.eyebrow.toUpperCase()}
+      {isIndex ? (
+        /* ============ SERVICES INDEX ============ */
+        <section className="pt-4" aria-labelledby="services-heading">
+          <div className="max-w-3xl">
+            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-[#4DE8C8] mb-4">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4DE8C8] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4DE8C8]" />
+              </span>
+              {overview.eyebrow.toUpperCase()}
+            </div>
+            <h1 id="services-heading" className="hh-display text-3xl md:text-5xl font-bold mb-5 leading-tight">
+              Seven services. One goal: get you found.
+            </h1>
+            <p className="text-white/70 mb-4 leading-relaxed">{overview.intro}</p>
+            <p className="text-white/60 mb-10 leading-relaxed">{overview.whyTogether}</p>
           </div>
-           <h2 className="hh-display text-3xl md:text-4xl font-bold mb-5 leading-tight">
-              Seven Services. One Goal: Get You Found.
-           </h2>
-          <p className="text-white/70 mb-4 leading-relaxed">{overview.intro}</p>
-          <p className="text-white/55 mb-10 leading-relaxed">{overview.whyTogether}</p>
-        </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-          {overview.services.map((s, i) => {
-            const isActive = s.slug === activeCategory.slug;
-            return (
-              <a
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+            {overview.services.map((s, i) => (
+              <Link
                 key={s.slug}
-                href={serviceUrls[s.slug]}
-                className={`group relative block rounded-lg border p-5 transition-colors duration-300 overflow-hidden ${
-                  isActive
-                    ? "border-yellow-500/60 bg-yellow-500/[0.06]"
-                    : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04]"
-                }`}
+                to={`/services/${s.slug}`}
+                className="group relative block rounded-lg border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300 overflow-hidden hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-yellow-500"
               >
                 <Reticle tone="signal" />
                 <div className="flex items-start justify-between mb-3">
-          <span className="hh-mono text-[10px] tracking-widest text-white/35">
-            SERVICE 0{i+1}
-          </span>
-                  <span className="hh-mono flex items-center gap-1.5 text-[10px] tracking-widest text-white/30 group-hover:text-[#4DE8C8] transition-colors">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white/30 group-hover:bg-[#4DE8C8] transition-colors" />
-                    ACTIVE
+                  <span className="hh-mono text-[10px] tracking-widest text-white/50">SERVICE 0{i + 1}</span>
+                  <span className="hh-mono flex items-center gap-1.5 text-[10px] tracking-widest text-white/50 group-hover:text-[#4DE8C8] transition-colors">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/40 group-hover:bg-[#4DE8C8] transition-colors" aria-hidden="true" />
+                    VIEW
                   </span>
                 </div>
-                <h3 className="hh-display font-semibold mb-1.5 text-[15px]">{s.title}</h3>
-                <p className="text-white/55 text-sm leading-relaxed mb-3">{s.summary}</p>
-                <span className="hh-mono inline-flex items-center gap-1.5 text-[11px] tracking-wide text-yellow-500/90 group-hover:gap-2.5 transition-all">
-                  VIEW SERVICE <ArrowRight className="w-3 h-3" />
+                <h2 className="hh-display font-semibold mb-1.5 text-base">{s.title}</h2>
+                <p className="text-white/60 text-sm leading-relaxed mb-3">{s.summary}</p>
+                <span className="hh-mono inline-flex items-center gap-1.5 text-[11px] tracking-wide text-yellow-500 group-hover:gap-2.5 transition-all">
+                  SEE PRICING <ArrowRight className="w-3 h-3" />
                 </span>
-              </a>
-            );
-          })}
-        </div>
-
-        <div className="max-w-3xl border-l-2 border-yellow-500/60 pl-5">
-          <p className="text-white/85 font-medium leading-relaxed">{overview.closing}</p>
-        </div>
-      </section>
-
-      {/* ============ CATEGORY NAV ============ */}
-      <nav className="mb-14 -mx-4 px-4 md:mx-0 md:px-0 overflow-x-auto">
-        <div className="flex gap-2 w-max md:w-auto md:flex-wrap">
-          {categories.map((cat, i) => {
-            const Icon = iconMap[cat.iconName] ?? Database;
-            const isActive = cat.slug === activeCategory.slug;
-            return (
-              <Link
-                key={cat.slug}
-                to={`/services/${cat.slug}`}
-                className={`group relative flex items-center gap-2 pl-3 pr-4 py-2.5 rounded-md border text-sm transition-all duration-300 whitespace-nowrap ${
-                  isActive
-                    ? "bg-yellow-500 text-black border-yellow-500 font-medium"
-                    : "border-white/12 text-white/65 hover:border-white/30 hover:text-white"
-                }`}
-              >
-                <span className={`hh-mono text-[10px] tracking-wider ${isActive ? "text-black/50" : "text-white/30"}`}>
-                  {channelCode(i)}
-                </span>
-                <Icon className="w-4 h-4" />
-                {cat.title}
               </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* ============ HERO ============ */}
-      <header className="relative mb-14 max-w-3xl">
-          <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-yellow-500/80 mb-4">
-            {channelCode(activeIndex)} // {activeCategory.title.toUpperCase()}
+            ))}
           </div>
-          <h1 className="hh-display text-3xl md:text-5xl font-bold mb-5 leading-[1.08]">
-            {activeCategory.h1}
-          </h1>
-          {activeCategory.subheadline && (
-            <p className="text-lg text-white/70 mb-5 leading-relaxed">{activeCategory.subheadline}</p>
-          )}
-          <div className="relative flex gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
-            <span className="hh-mono shrink-0 text-[#4DE8C8] text-sm mt-0.5">GOOD TO KNOW</span>
-            <p className="text-white/70 text-sm leading-relaxed">{activeCategory.quickAnswer}</p>
+
+          <div className="max-w-3xl border-l-2 border-yellow-500/60 pl-5 mb-12">
+            <p className="text-white/85 font-medium leading-relaxed">{overview.closing}</p>
           </div>
-      </header>
 
-      {/* ============ SERVICES GRID ============ */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-        {activeCategory.services.map((service) => (
-          <div
-            key={service.id}
-            className={`group relative rounded-xl border p-6 flex flex-col overflow-hidden ${
-              service.isPopular
-                ? "border-yellow-500/70 bg-yellow-500/[0.05]"
-                : "border-white/10 bg-white/[0.02] hover:border-white/20"
-            } transition-colors duration-300`}
-          >
-            <Reticle tone={service.isPopular ? "signal" : "verify"} />
-
-            {service.isPopular && (
-              <span className="hh-mono absolute -top-px -right-px rounded-bl-lg rounded-tr-xl bg-yellow-500 text-black text-[10px] font-semibold tracking-wider px-3 py-1.5">
-                MOST POPULAR
-              </span>
-            )}
-
-            <span className="hh-mono text-[10px] tracking-widest text-white/30 mb-3">
-              {service.id}
-            </span>
-
-            <h3 className="hh-display text-lg font-semibold mb-2 leading-snug">{service.title}</h3>
-            <p className="hh-mono text-yellow-500 font-semibold mb-3 text-[15px]">{service.price}</p>
-
-            {service.desc && (
-              <p className="text-white/60 text-sm leading-relaxed mb-4">{service.desc}</p>
-            )}
-            {service.specs && (
-              <p className="hh-mono text-white/35 text-[11px] leading-relaxed mb-4 border-t border-white/10 pt-3">
-                {service.specs}
-              </p>
-            )}
-
-            {service.features && (
-              <ul className="space-y-2.5 mb-4">
-                {service.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-white/70">
-                    <Check className="w-4 h-4 text-[#4DE8C8] mt-0.5 shrink-0" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {service.packages && (
-              <div className="space-y-3 mb-4">
-                {service.packages.map((pkg, i) => (
-                  <div key={i} className="rounded-lg border border-white/10 p-3 hover:border-white/20 transition-colors">
-                    <div className="flex justify-between items-baseline mb-1">
-                      <span className="font-medium text-sm">{pkg.name}</span>
-                      <span className="hh-mono text-yellow-500 text-sm font-semibold">
-                        {pkg.price}
-                      </span>
-                    </div>
-                    <p className="text-white/50 text-xs leading-relaxed">{pkg.desc}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              to="/pricing"
+              className="inline-flex items-center justify-center gap-2 bg-yellow-500 text-black font-semibold rounded-md px-6 py-3 hover:bg-yellow-400 transition-colors"
+            >
+              See all prices <ArrowRight className="w-4 h-4" />
+            </Link>
             <Link
               to="/audit"
-              className="mt-auto inline-flex items-center justify-center gap-2 bg-yellow-500 text-black font-semibold rounded-md px-5 py-2.5 hover:bg-yellow-400 transition-colors"
+              className="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-semibold rounded-md px-6 py-3 hover:border-yellow-500 hover:text-yellow-500 transition-colors"
             >
-              {service.buttonText ?? "Get Started"}
-              <ArrowRight className="w-4 h-4" />
+              Free online business health check
             </Link>
           </div>
-        ))}
-      </div>
+        </section>
+      ) : (
+        /* ============ SERVICE DETAIL ============ */
+        <>
+          <nav aria-label="Breadcrumb" className="mb-8 pt-2 text-sm text-white/60">
+            <Link to="/services" className="hover:text-yellow-500 transition-colors">
+              All services
+            </Link>
+            <span className="mx-2 text-white/40" aria-hidden="true">/</span>
+            <span className="text-white/80">{activeCategory.title}</span>
+          </nav>
 
-      {/* ============ FAQ ============ */}
-      <section className="max-w-3xl">
-        <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-white/35 mb-4">
-          FAQ // {channelCode(activeIndex)}
-        </div>
-        <h2 className="hh-display text-2xl font-bold mb-6">Frequently Asked Questions</h2>
-        <div className="space-y-3">
-          {activeCategory.faqs.map((faq, i) => {
-            const isOpen = openFaq === i;
-            return (
-              <div
-                key={i}
-                className={`rounded-lg border transition-colors duration-300 ${
-                  isOpen ? "border-yellow-500/40 bg-yellow-500/[0.03]" : "border-white/10"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500/60 rounded-lg"
-                >
-                  <span className="font-semibold text-[15px]">{faq.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-white/50 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+          <header className="relative mb-14 max-w-3xl">
+            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-yellow-500/80 mb-4">
+              {activeCategory.title.toUpperCase()}
+            </div>
+            <h1 className="hh-display text-3xl md:text-5xl font-bold mb-5 leading-[1.08]">
+              {activeCategory.h1}
+            </h1>
+            {activeCategory.subheadline && (
+              <p className="text-lg text-white/70 mb-5 leading-relaxed">{activeCategory.subheadline}</p>
+            )}
+            <div className="relative flex flex-col sm:flex-row gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+              <span className="hh-mono shrink-0 text-[#4DE8C8] text-xs sm:text-sm mt-0.5">GOOD TO KNOW</span>
+              <p className="text-white/70 text-sm leading-relaxed">{activeCategory.quickAnswer}</p>
+            </div>
+          </header>
+
+          <section aria-labelledby="pricing-heading" className="mb-20">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+              <h2 id="pricing-heading" className="hh-display text-2xl font-bold">Pricing & packages</h2>
+              <Link to="/pricing" className="text-xs font-bold uppercase tracking-widest text-yellow-500 hover:text-white transition-colors">
+                All pricing
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {activeCategory.services.map((service) => (
                 <div
-                  className={`grid transition-all duration-300 ease-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
+                  key={service.id}
+                  className={`group relative rounded-xl border p-6 flex flex-col overflow-hidden ${
+                    service.isPopular
+                      ? "border-yellow-500/70 bg-yellow-500/[0.05]"
+                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                  } transition-colors duration-300`}
                 >
-                  <div className="overflow-hidden">
-                    <p className="text-white/60 text-sm leading-relaxed px-5 pb-4">{faq.a}</p>
-                  </div>
+                  <Reticle tone={service.isPopular ? "signal" : "verify"} />
+
+                  {service.isPopular && (
+                    <span className="hh-mono absolute -top-px -right-px rounded-bl-lg rounded-tr-xl bg-yellow-500 text-black text-[10px] font-semibold tracking-wider px-3 py-1.5">
+                      MOST POPULAR
+                    </span>
+                  )}
+
+                  <h3 className="hh-display text-lg font-semibold mb-2 leading-snug">{service.title}</h3>
+                  <p className="hh-mono text-yellow-500 font-semibold mb-3 text-[15px]">{service.price}</p>
+
+                  {service.desc && (
+                    <p className="text-white/60 text-sm leading-relaxed mb-4">{service.desc}</p>
+                  )}
+                  {service.specs && (
+                    <p className="text-white/50 text-xs leading-relaxed mb-4 border-t border-white/10 pt-3">
+                      {service.specs}
+                    </p>
+                  )}
+
+                  {service.features && (
+                    <ul className="space-y-2.5 mb-4">
+                      {service.features.map((f, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm text-white/70">
+                          <Check className="w-4 h-4 text-[#4DE8C8] mt-0.5 shrink-0" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {service.packages && (
+                    <div className="space-y-3 mb-4">
+                      {service.packages.map((pkg, i) => (
+                        <div key={i} className="rounded-lg border border-white/10 p-3 hover:border-white/20 transition-colors">
+                          <div className="flex justify-between items-baseline gap-2 mb-1">
+                            <span className="font-medium text-sm">{pkg.name}</span>
+                            <span className="hh-mono text-yellow-500 text-sm font-semibold whitespace-nowrap">
+                              {pkg.price}
+                            </span>
+                          </div>
+                          <p className="text-white/50 text-xs leading-relaxed">{pkg.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <Link
+                    to="/audit"
+                    className="mt-auto inline-flex items-center justify-center gap-2 bg-yellow-500 text-black font-semibold rounded-md px-5 py-2.5 hover:bg-yellow-400 transition-colors"
+                  >
+                    {service.buttonText ?? "Get started"}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              ))}
+            </div>
+          </section>
+
+          <section className="max-w-3xl mb-16" aria-labelledby="faq-heading">
+            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-white/50 mb-4">
+              FAQ
+            </div>
+            <h2 id="faq-heading" className="hh-display text-2xl font-bold mb-6">Frequently asked questions</h2>
+            <div className="space-y-3">
+              {activeCategory.faqs.map((faq, i) => {
+                const isOpen = openFaq === i;
+                return (
+                  <div
+                    key={i}
+                    className={`rounded-lg border transition-colors duration-300 ${
+                      isOpen ? "border-yellow-500/40 bg-yellow-500/[0.03]" : "border-white/10"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500/60 rounded-lg"
+                    >
+                      <span className="font-semibold text-[15px]">{faq.q}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 text-white/60 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    <div
+                      className={`grid transition-all duration-300 ease-out ${
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="text-white/60 text-sm leading-relaxed px-5 pb-4">{faq.a}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <aside className="border-t border-white/10 pt-10">
+            <h2 className="hh-display text-xl font-bold mb-5">Other services</h2>
+            <div className="flex flex-wrap gap-2">
+              {categories
+                .filter((c) => c.slug !== activeCategory.slug)
+                .map((c) => (
+                  <Link
+                    key={c.slug}
+                    to={`/services/${c.slug}`}
+                    className="rounded-md border border-white/15 px-4 py-2 text-sm text-white/70 hover:border-yellow-500 hover:text-white transition-colors"
+                  >
+                    {c.title}
+                  </Link>
+                ))}
+            </div>
+          </aside>
+        </>
+      )}
     </div>
   );
 }

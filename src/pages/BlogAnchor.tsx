@@ -9,7 +9,7 @@ export const BlogAnchor = () => (
     <header className="relative pt-40 pb-24 border-b border-gray-800 overflow-hidden bg-[#0a0a0a]">
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://res.cloudinary.com/dka0498ns/image/upload/v1772005724/The_Architecture_of_Digital_Authority_Integrating_Trust_Anchors_AI-Powered_Answer_Engines_and_Agentic_Revenue_Ecosystems_in_2026_i4tgjt.png" 
+          src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772005724/The_Architecture_of_Digital_Authority_Integrating_Trust_Anchors_AI-Powered_Answer_Engines_and_Agentic_Revenue_Ecosystems_in_2026_i4tgjt.png" 
           alt="The Architecture of Digital Authority" 
           className="w-full h-full object-cover opacity-20 grayscale hover:grayscale-0 transition-all duration-1000"
         />

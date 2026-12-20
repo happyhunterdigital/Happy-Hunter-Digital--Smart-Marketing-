@@ -19,9 +19,9 @@ export const PortalDashboard: React.FC<DashboardProps> = ({ user, isAdmin, dataL
   const latestAudit = clientAudits.length > 0 ? clientAudits[0] : null;
   const score = latestAudit?.score || 0;
   
-  let nextPhase = { title: "Phase 1: Entity Architecture", desc: "You need a foundational Digital Passport.", link: "/services" };
+  let nextPhase = { title: "Phase 1: Your Online Foundation", desc: "You need a foundational Digital Passport.", link: "/services" };
   if (score >= 70) {
-    nextPhase = { title: "Phase 3: Agentic Revenue", desc: "Your entity is secure. Ready to automate lead capture?", link: "/services" };
+    nextPhase = { title: "Phase 3: Automation", desc: "Your entity is secure. Ready to automate lead capture?", link: "/services" };
   } else if (score >= 40) {
     nextPhase = { title: "Phase 2: Governance", desc: "Your entity exists but lacks authority. Implement AEO Retainers.", link: "/services" };
   }

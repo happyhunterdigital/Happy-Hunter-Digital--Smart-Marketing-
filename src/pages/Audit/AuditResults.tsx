@@ -29,6 +29,9 @@ export const AuditResults: React.FC<AuditResultsProps> = ({ result, onReset }) =
 
   return (
     <div className="max-w-4xl mx-auto animate-fade-in">
+      <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-white mb-6 text-center">
+        Your Health Check <span className="text-yellow-500">Results</span>
+      </h1>
       <div className="bg-black border border-gray-800 rounded-[2rem] overflow-hidden shadow-2xl">
         <div className={`p-8 md:p-12 text-center relative overflow-hidden ${isGhost ? 'bg-gray-900' : isHijacked ? 'bg-red-950/30' : 'bg-gray-900/50'}`}>
           <div className={`absolute top-0 left-0 w-full h-1 ${isGood ? 'bg-green-500' : isGhost ? 'bg-gray-600' : 'bg-yellow-500'}`}></div>
@@ -124,11 +127,21 @@ export const AuditResults: React.FC<AuditResultsProps> = ({ result, onReset }) =
         </div>
 
         <div className="p-8 md:p-12 border-t border-gray-900 text-center">
-          <button onClick={onReset} 
-            className="inline-flex items-center gap-3 px-8 py-4 bg-yellow-500 rounded-xl font-black uppercase text-black hover:bg-white transition-all">
-            <RotateCcw size={18} /> Run Another Check
-          </button>
-          <p className="text-gray-600 text-xs font-mono mt-4">Your report and your 2026 AI Marketing Playbook are on their way — check your inbox and WhatsApp.</p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onClick={onReset} 
+              className="inline-flex items-center gap-3 px-8 py-4 bg-yellow-500 rounded-xl font-black uppercase text-black hover:bg-white transition-all">
+              <RotateCcw size={18} /> Run Another Check
+            </button>
+            <a
+              href="https://wa.me/27601016673?text=Hi%20Thabo%2C%20I%20just%20ran%20the%20free%20health%20check%20and%20have%20a%20question."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-white/20 rounded-xl font-black uppercase text-white hover:border-yellow-500 hover:text-yellow-500 transition-all"
+            >
+              Talk about this report
+            </a>
+          </div>
+          <p className="text-gray-400 text-xs font-mono mt-4">Your report and your 2026 AI Marketing Playbook are on their way — check your inbox and WhatsApp.</p>
         </div>
       </div>
     </div>

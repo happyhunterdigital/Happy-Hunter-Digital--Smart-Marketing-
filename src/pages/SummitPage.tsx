@@ -16,7 +16,7 @@ export const SummitPage = () => {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png" 
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png" 
             alt="Thabo Speaking" 
             className="w-full h-full object-cover opacity-30 grayscale"
           />
@@ -25,7 +25,7 @@ export const SummitPage = () => {
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto mt-10">
           <div className="flex justify-center mb-6">
-            <img src="https://res.cloudinary.com/dka0498ns/image/upload/v1765747667/Integrated_Wellth_Solutions_Logo_bodmyc1_iiervl.png" alt="IntegratedWellth" className="h-16 object-contain filter brightness-0 invert opacity-80" />
+            <img src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1765747667/Integrated_Wellth_Solutions_Logo_bodmyc1_iiervl.png" alt="IntegratedWellth" className="h-16 object-contain filter brightness-0 invert opacity-80" />
           </div>
           <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none mb-6">
             The Digital <br/><span className="text-yellow-500">Bridge</span>

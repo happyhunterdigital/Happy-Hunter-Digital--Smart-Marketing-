@@ -14,7 +14,7 @@ const articleSchema = {
     'Rented ads are collapsing under CPC inflation. Happy Hunter Digital explains why an engineered, AI-ready website is the owned asset that gets cited by Google and ChatGPT and converts pipeline.',
   author: {
     '@type': 'Person',
-    '@id': 'https://www.happyhunterdigital.com/founders#thabo',
+    '@id': 'https://www.happyhunterdigital.com/about#thabo',
     name: 'Thabo Leslie Motsumi',
     jobTitle: 'Growth Strategist & Founder, Happy Hunter Digital',
     sameAs: ['https://www.linkedin.com/in/thabomotsumi', 'https://x.com/HappyHunter35'],
@@ -89,7 +89,7 @@ export const ArticleWebDevelopment = () => {
       <header className="relative pt-40 pb-20 border-b border-gray-800 overflow-hidden bg-[#0a0a0a]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1772005724/The_Architecture_of_Digital_Authority_Integrating_Trust_Anchors_AI-Powered_Answer_Engines_and_Agentic_Revenue_Ecosystems_in_2026_i4tgjt.png"
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772005724/The_Architecture_of_Digital_Authority_Integrating_Trust_Anchors_AI-Powered_Answer_Engines_and_Agentic_Revenue_Ecosystems_in_2026_i4tgjt.png"
             alt="Web Development and Engineering by Happy Hunter Digital"
             className="w-full h-full object-cover opacity-20 grayscale hover:grayscale-0 transition-all duration-1000"
           />
@@ -97,8 +97,8 @@ export const ArticleWebDevelopment = () => {
         </div>
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
-          <Link to="/smart-news" className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
-            <ArrowLeft size={16} /> Back to Smart News
+          <Link to="/blog" className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
+            <ArrowLeft size={16} /> Back to Blog
           </Link>
 
           <div className="flex justify-center mb-6">

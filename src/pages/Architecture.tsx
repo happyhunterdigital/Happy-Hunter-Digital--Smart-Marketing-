@@ -16,7 +16,7 @@ const ARCHITECTURE_FAQS = [
     category: "Getting Found by AI",
     questions: [
       { q: "What's the difference between SEO and AI visibility?", a: "SEO helps you rank higher in Google search results with links. AI visibility helps you get recommended by ChatGPT, Gemini, and Google's AI Overviews when people ask questions. We do both so you get found everywhere.", },
-      { q: "Why did my website traffic drop recently?", a: "People aren't just clicking links anymore — they're asking questions in AI chatbots. Up to 40% of searches now end in an AI tool answering directly. We shift your strategy so you're the answer, not just a link.", },
+      { q: "Why did my website traffic drop recently?", a: "People aren't just clicking links anymore — they're asking questions in AI chatbots. More and more searches now end with an AI tool answering directly. We shift your strategy so you're the answer, not just a link.", },
       { q: "How do you make my content show up in AI answers?", a: "We write your content in a question-and-answer format that AI tools can easily find and quote. We make sure your business information is structured so that when someone asks 'who's the best [your service] in [your area]', your business is the answer AI gives." }
     ]
   },

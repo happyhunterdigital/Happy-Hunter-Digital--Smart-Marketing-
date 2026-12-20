@@ -179,10 +179,10 @@ export const performAudit = onCall({
   const G_KEY = process.env.GEMINI_API_KEY;
   const P_KEY = process.env.PLACES_API_KEY;
   const safeBizName = String(businessName || "").trim().slice(0, 200);
-  const tableCity = String(city || location || "").trim().slice(0, 200);
+  const tableCity = String(city || location || "South Africa").trim().slice(0, 200);
   const safeEmail = String(clientEmail || "").trim().toLowerCase();
 
-  if (!safeBizName || !tableCity || !safeEmail) throw new HttpsError("invalid-argument", "Missing required fields.");
+  if (!safeBizName || !safeEmail) throw new HttpsError("invalid-argument", "Missing required fields.");
   if (!EMAIL_REGEX.test(safeEmail) || safeEmail.length > 254) throw new HttpsError("invalid-argument", "Invalid email format.");
   if (!G_KEY || !P_KEY) throw new HttpsError("failed-precondition", "AI Core Offline.");
 

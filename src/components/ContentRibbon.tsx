@@ -7,7 +7,7 @@ export const ContentRibbon: React.FC = () => {
     { text: "Web Development & Engineering (AI-Optimized Websites)", icon: <Database size={14} /> },
     { text: "AI Visibility (Recommended by ChatGPT & Gemini)", icon: <Globe size={14} /> },
     { text: "Trust Synchronization (Google Maps Verification)", icon: <ShieldCheck size={14} /> },
-    { text: "Agentic Revenue (24/7 AI Lead Automation)", icon: <Zap size={14} /> },
+    { text: "AI Lead Automation (24/7)", icon: <Zap size={14} /> },
   ];
 
   // Repeat items to create a seamless infinite scroll effect

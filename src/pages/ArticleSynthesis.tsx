@@ -1,14 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Globe, Search } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
 
 export const ArticleSynthesis = () => {
   return (
     <div className="bg-[#050505] min-h-screen pb-20 animate-fade-in">
+      <PageMeta
+        title="Synthesis: A 2026 Go-to-Market Strategy for Small Business | Happy Hunter Digital"
+        description="How a trustworthy online presence, AI-friendly content and automated follow-up work together as one simple growth system."
+        path="/blog/synthesis"
+      />
       <header className="relative pt-40 pb-20 border-b border-gray-800 overflow-hidden bg-[#0a0a0a]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1772008921/Yellow_and_Orange_Simple_Page_Border_Double-Sided_Poster_A3_Landscape_lylnxz.png"
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772008921/Yellow_and_Orange_Simple_Page_Border_Double-Sided_Poster_A3_Landscape_lylnxz.png"
             alt="Synthesis Go To Market"
             className="w-full h-full object-cover opacity-20 grayscale hover:grayscale-0 transition-all duration-1000"
           />
@@ -17,7 +23,7 @@ export const ArticleSynthesis = () => {
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
           <Link to="/intelligence" className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
-            <ArrowLeft size={16}/> Back to Intelligence Hub
+            <ArrowLeft size={16}/> Back to Blog
           </Link>
 
           <div className="flex justify-center mb-6">

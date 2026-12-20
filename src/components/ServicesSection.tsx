@@ -15,9 +15,9 @@ export const ServicesSection: React.FC = () => {
       title: 'The 2026 Digital Marketing Playbook',
       description: 'Your competitors are already using these strategies. Are you? The complete guide to showing up on Google, ChatGPT, and WhatsApp for South African businesses.',
       buttonText: 'Read the Playbook',
-      onButtonClick: () => navigate('/smart-news/playbook'),
+      onButtonClick: () => navigate('/blog/playbook'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1774976519/happyhunterdigital_Email_Marketing_zqxmk4.png'
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1774976519/happyhunterdigital_Email_Marketing_zqxmk4.png'
     },
     {
       id: 'local-search-2026',
@@ -26,7 +26,7 @@ export const ServicesSection: React.FC = () => {
       buttonText: 'Read the Local Search Guide',
       onButtonClick: () => navigate('/blog/local-search-2026'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg',
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1770623694/IMG-20260209-WA0025_zgpgf7.jpg',
     },
     {
       id: 'ai-megaphone',
@@ -35,7 +35,7 @@ export const ServicesSection: React.FC = () => {
       buttonText: 'Read the AI Guide',
       onButtonClick: () => navigate('/blog/ai-megaphone'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1772003988/happyhunterdigital_Answer_Engine_Optimization_poster_m3tp29.png',
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772003988/happyhunterdigital_Answer_Engine_Optimization_poster_m3tp29.png',
     },
     {
       id: 'beyond-the-blue-link',
@@ -44,7 +44,7 @@ export const ServicesSection: React.FC = () => {
       buttonText: 'Read the Strategy Guide',
       onButtonClick: () => navigate('/blog/beyond-the-blue-link'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1780147383/Beyond_the_Blue_Link_Why_Ranking_on_Page_One_is_Obsolete_in_2026_nyrxwv.jpg'
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1780147383/Beyond_the_Blue_Link_Why_Ranking_on_Page_One_is_Obsolete_in_2026_nyrxwv.jpg'
     },
     {
       id: 'entity-architect',
@@ -53,7 +53,7 @@ export const ServicesSection: React.FC = () => {
       buttonText: 'See How to Get Verified',
       onButtonClick: () => navigate('/blog/entity-architect'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1762761706/Happy_Hunter_work_space_jovfrh.png'
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1762761706/Happy_Hunter_work_space_jovfrh.png'
     },
     {
       id: 'revenue-brain',
@@ -62,7 +62,7 @@ export const ServicesSection: React.FC = () => {
       buttonText: 'Explore Automation',
       onButtonClick: () => navigate('/blog/revenue-brain'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1780147988/pomelli_photoshoot-4_na38o8.jpg',
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1780147988/pomelli_photoshoot-4_na38o8.jpg',
     },
     {
       id: 'synthesis',
@@ -71,7 +71,7 @@ export const ServicesSection: React.FC = () => {
       buttonText: 'Read the Full Guide',
       onButtonClick: () => navigate('/blog/synthesis'),
       bgType: 'image',
-      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/v1772008921/Yellow_and_Orange_Simple_Page_Border_Double-Sided_Poster_A3_Landscape_lylnxz.png'
+      bgUrl: 'https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772008921/Yellow_and_Orange_Simple_Page_Border_Double-Sided_Poster_A3_Landscape_lylnxz.png'
     }
   ];
 

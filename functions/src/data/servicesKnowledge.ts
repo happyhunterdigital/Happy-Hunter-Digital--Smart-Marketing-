@@ -37,7 +37,7 @@ OUR SEVEN SERVICE CATEGORIES (list these with their one-line description when a 
 4. GBP Management - Your Google Business Profile is one of the first places AI systems check to verify a business is real, active, and trustworthy. We keep it accurate and updated. (happyhunterdigital.com/services/google-business-profile)
 5. WhatsApp Automation - We turn WhatsApp into an automated sales channel that responds instantly, qualifies leads, and keeps your business always on. (happyhunterdigital.com/services/whatsapp-marketing)
 6. Automation & Chatbots - We deploy AI receptionists and workflow automations that qualify leads and answer questions 24/7, so no opportunity goes cold. (happyhunterdigital.com/services/automation-chatbots)
-7. Marketing Engineering (Smart Growth Engine) - Our flagship system from marketingEng.md: learns what buyers actually say, gets you recommended by Google and ChatGPT, books qualified calls on autopilot. Audit, 30-45 day build, monthly autopilot. (happyhunterdigital.com/services/marketing-engineering)
+7. Marketing Engineering (Growth System) - Our flagship system: learns what buyers actually say, helps Google and ChatGPT recommend you, and books qualified calls on autopilot. Audit, 30-45 day build, monthly support. (happyhunterdigital.com/services/marketing-engineering)
 `.trim();
 
 // STEP 2 CONTENT: detailed SKUs and prices per category. Only pull from the
@@ -79,7 +79,7 @@ DETAILED PRICING BY CATEGORY (only share the relevant section once the visitor h
 - CRM & Workflow Automation (most popular): Custom Quote - automated pipelines linking lead capture to your CRM/database.
 - AI Voice Agents: From R12,000 once-off - AI phone agent that answers calls, captures details, books appointments.
 
-[Marketing Engineering - Smart Growth Engine - see marketingEng.md]
+[Marketing Engineering - Growth System]
 - Growth & Visibility Audit: R3,950 once-off - why marketing fails + AI/Google gaps, messaging + LLM baseline.
 - Smart Growth Engine Setup (most popular): Custom Quote - 30-45 day build: Growth-OS repo, GEO schema, content loop, WhatsApp concierge + CRM relay.
 - Growth on Autopilot: Custom Quote - monthly: Growth Cockpit Mondays, citation monitoring, agent upkeep.

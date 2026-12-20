@@ -1,14 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Search, Cpu } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
 
 export const ArticleMegaphone = () => {
   return (
     <div className="bg-[#050505] min-h-screen pb-20 animate-fade-in">
+      <PageMeta
+        title="Confused AI = Invisible Business: AI Search Visibility | Happy Hunter Digital"
+        description="Why AI assistants miss some businesses and recommend others, and how clear, structured content helps ChatGPT, Gemini and Perplexity understand you."
+        path="/blog/ai-megaphone"
+      />
       <header className="relative pt-40 pb-20 border-b border-gray-800 overflow-hidden bg-[#0a0a0a]">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/dka0498ns/image/upload/v1772003988/happyhunterdigital_Answer_Engine_Optimization_poster_m3tp29.png"
+            src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_1600/v1772003988/happyhunterdigital_Answer_Engine_Optimization_poster_m3tp29.png"
             alt="The AI Megaphone"
             className="w-full h-full object-cover opacity-20 grayscale hover:grayscale-0 transition-all duration-1000"
           />
@@ -17,7 +23,7 @@ export const ArticleMegaphone = () => {
 
         <div className="relative z-10 container mx-auto px-6 max-w-4xl text-center">
           <Link to="/intelligence" className="inline-flex text-gray-400 hover:text-yellow-500 items-center gap-2 mb-10 uppercase text-[10px] font-black tracking-[0.2em] transition-colors">
-            <ArrowLeft size={16}/> Back to Intelligence Hub
+            <ArrowLeft size={16}/> Back to Blog
           </Link>
 
           <div className="flex justify-center mb-6">

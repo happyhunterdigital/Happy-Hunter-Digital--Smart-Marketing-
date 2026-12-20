@@ -15,14 +15,14 @@ export const Founders = () => (
     <PageMeta
       title="About Thabo Motsumi | Happy Hunter Digital"
       description="Meet Thabo Leslie Motsumi, founder of Happy Hunter Digital. A digital marketing strategist helping South African businesses get found by Google, AI, and new customers."
-      path="/founders"
+      path="/about"
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Thabo Leslie Motsumi",
         "jobTitle": "Growth Strategist",
         "worksFor": { "@type": "Organization", "name": "Happy Hunter Digital" },
-        "url": "https://www.happyhunterdigital.com/founders",
+        "url": "https://www.happyhunterdigital.com/about",
         "sameAs": [
           "https://www.linkedin.com/in/thabomotsumi",
           "https://x.com/HappyHunter35"
@@ -37,12 +37,12 @@ export const Founders = () => (
             <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter text-white mb-2 leading-[0.9]">
               Thabo Leslie <br/><span className="text-yellow-500">Motsumi</span>
             </h1>
-            <p className="text-gray-500 uppercase tracking-widest font-bold text-xs mt-4">Growth Strategist & Founder</p>
+            <p className="text-gray-500 uppercase tracking-widest font-bold text-xs mt-4">Founder, Happy Hunter Digital · Pretoria</p>
           </div>
 
           <div className="space-y-6 text-gray-300 leading-relaxed text-lg border-l-2 border-gray-800 pl-6">
             <p>
-              I founded <span className="font-handwriting text-2xl lowercase text-white">happyhunterdigital</span> because most digital marketing agencies in South Africa were failing their clients. They measured success by activity — how many posts they published, how many reports they sent — not by whether you actually got more customers.
+              Thabo started <span className="font-handwriting text-2xl lowercase text-white">happyhunterdigital</span> to help South African small businesses get found online without the jargon. He begins every project by looking: at the website, the Google listing, and what AI tools say about the business. Then he fixes what's costing customers.
             </p>
             <p>
               In 2026, the rules changed. ChatGPT, Gemini, and Google AI Overviews don't care about your Instagram posts. They care about whether your business information is correct, consistent, and easy for them to find and understand. That's what we focus on now.
@@ -59,8 +59,11 @@ export const Founders = () => (
             <a href="https://www.linkedin.com/in/thabomotsumi" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[#0a0a0a] border border-gray-800 rounded-xl hover:text-yellow-500 hover:border-yellow-500 transition-all font-bold text-sm uppercase tracking-wider">
               <Linkedin size={18} /> LinkedIn
             </a>
-            <a href="mailto:hello@happyhunterdigital.com" className="flex items-center gap-2 px-6 py-3 bg-[#0a0a0a] border border-gray-800 rounded-xl hover:text-yellow-500 hover:border-yellow-500 transition-all font-bold text-sm uppercase tracking-wider">
+            <a href="mailto:motsumitl@happyhunterdigital.com" className="flex items-center gap-2 px-6 py-3 bg-[#0a0a0a] border border-gray-800 rounded-xl hover:text-yellow-500 hover:border-yellow-500 transition-all font-bold text-sm uppercase tracking-wider">
               <Mail size={18} /> Email
+            </a>
+            <a href="https://wa.me/27601016673?text=Hi%20Thabo%2C%20I%27d%20like%20to%20talk%20about%20my%20business." target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[#25D366]/10 border border-[#25D366]/40 text-[#25D366] rounded-xl hover:bg-[#25D366] hover:text-black transition-all font-bold text-sm uppercase tracking-wider">
+              Chat to Thabo on WhatsApp
             </a>
           </div>
         </div>
@@ -68,8 +71,12 @@ export const Founders = () => (
         <div className="md:col-span-5 space-y-8">
           <div className="aspect-[3/4] bg-gray-900 border border-gray-800 rounded-[2rem] overflow-hidden relative shadow-2xl">
             <img 
-              src="https://res.cloudinary.com/dka0498ns/image/upload/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png"
-              alt="Thabo Leslie Motsumi - Founder of Happy Hunter Digital"
+              src="https://res.cloudinary.com/dka0498ns/image/upload/f_auto,q_auto,c_limit,w_800/v1766069617/Thabo_Leslie_Motsumi._AI_Google_my_Business_profile_optimization_Search_Everywhere_Optimation_SEO_Automation_and_Smart_digital_marketing._vncyse.png"
+              alt="Thabo Leslie Motsumi, founder of Happy Hunter Digital"
+              width={800}
+              height={1067}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
