@@ -215,13 +215,13 @@ export const Chatbot: React.FC = () => {
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? 'Close chatbot' : 'Open chatbot'}
-        className="fixed bottom-6 right-6 z-[150] bg-yellow-500 text-black p-0 rounded-full shadow-[0_0_20px_rgba(234,179,8,0.3)] hover:scale-110 transition-transform w-14 h-14 overflow-hidden"
+        className="fixed bottom-6 right-6 z-[150] bg-signal text-ink p-0 rounded-xl hover:bg-signal-hover transition-colors w-14 h-14 overflow-hidden flex items-center justify-center"
       >
         {open ? <X size={24} className="m-4" /> : <Bot size={26} className="m-4" />}
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-6 z-[150] w-[calc(100vw-3rem)] sm:w-80 md:w-96 bg-[#0a0a0a] border border-gray-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[640px] animate-fade-in">
+        <div className="fixed bottom-24 right-6 z-[150] w-[calc(100vw-3rem)] sm:w-80 md:w-96 bg-ink border border-line rounded-xl flex flex-col overflow-hidden max-h-[640px] animate-fade-in">
           <div className="bg-black px-5 py-4 border-b border-gray-800 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-full bg-yellow-500/15 flex items-center justify-center">
@@ -278,12 +278,14 @@ export const Chatbot: React.FC = () => {
                 <input
                   value={contactName}
                   onChange={e => setContactName(e.target.value)}
+                  aria-label="Your name"
                   placeholder="Your name"
                   className="w-full px-4 py-3.5 rounded-2xl bg-gray-900 border border-gray-800 text-white text-sm placeholder:text-gray-600 focus:border-yellow-500 outline-none transition-colors"
                 />
                 <input
                   value={contactWa}
                   onChange={e => setContactWa(e.target.value)}
+                  aria-label="WhatsApp number"
                   placeholder="WhatsApp number (e.g. 060 101 6673)"
                   inputMode="tel"
                   className="w-full px-4 py-3.5 rounded-2xl bg-gray-900 border border-gray-800 text-white text-sm placeholder:text-gray-600 focus:border-yellow-500 outline-none transition-colors"
@@ -335,6 +337,7 @@ export const Chatbot: React.FC = () => {
               <input
                 value={input}
                 onChange={e => setInput(e.target.value)}
+                aria-label="Type your question"
                 placeholder="Type your question…"
                 className="flex-1 bg-black text-white text-sm px-4 py-3 rounded-2xl border border-gray-800 focus:border-yellow-500 outline-none disabled:opacity-50 min-w-0"
                 disabled={loading}

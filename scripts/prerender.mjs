@@ -90,6 +90,41 @@ function startStaticServer() {
   });
 }
 
+// Prefer Puppeteer's bundled Chrome, but fall back to an installed Chrome or
+// Edge: Smart App Control (Windows) and locked-down CI images can refuse the
+// freshly downloaded binary, and a launch failure used to leave the static
+// server holding the process open forever.
+const LOCAL_BROWSER_CANDIDATES = process.platform === 'win32'
+  ? [
+      'C:/Program Files/Google/Chrome/Application/chrome.exe',
+      'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+      'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    ]
+  : ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+
+async function launchBrowser() {
+  const options = {
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
+  };
+  try {
+    return await puppeteer.launch(options);
+  } catch (err) {
+    console.warn(`[prerender] Bundled Chrome failed to launch (${err.message}); trying an installed browser.`);
+    for (const executablePath of LOCAL_BROWSER_CANDIDATES) {
+      if (!existsSync(executablePath)) continue;
+      try {
+        const browser = await puppeteer.launch({ ...options, executablePath });
+        console.log(`[prerender] Launched ${executablePath}`);
+        return browser;
+      } catch (e) {
+        console.warn(`[prerender] ${executablePath} failed: ${e.message}`);
+      }
+    }
+    throw err;
+  }
+}
+
 function writeRenderedHtml(routePath, html) {
   const outDir = routePath === '/' ? DIST : join(DIST, routePath);
   mkdirSync(outDir, { recursive: true });
@@ -99,15 +134,21 @@ function writeRenderedHtml(routePath, html) {
 async function prerenderRoute(page, routePath, isRoot = false) {
   const url = `http://localhost:${PORT}${routePath}`;
   const timeout = isRoot ? 60000 : 30000;
-  await page.goto(url, { waitUntil: 'networkidle0', timeout });
+  // 'networkidle0' never fires on pages that keep a live Firestore listener
+  // open, so wait for the app to render instead of for the network to go quiet.
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout });
+  await page
+    .waitForFunction(
+      () => {
+        const main = document.querySelector('main');
+        return !!main && main.textContent.trim().length > 0;
+      },
+      { timeout: 15000 }
+    )
+    .catch(() => {});
 
-  // Give React an extra beat after networkidle to settle, especially on /.
-  if (isRoot) {
-    await new Promise((r) => setTimeout(r, 2000));
-  }
-  // react-helmet-async and framer-motion mount synchronously with React,
-  // but give a short grace period for any late-microtask head updates.
-  await new Promise((r) => setTimeout(r, 300));
+  // Give react-helmet-async and framer-motion a beat to settle, especially on /.
+  await new Promise((r) => setTimeout(r, isRoot ? 1500 : 600));
   return page.content();
 }
 
@@ -121,17 +162,25 @@ async function main() {
   console.log(`[prerender] Found ${routePaths.length} routes in sitemap.xml`);
 
   const server = await startStaticServer();
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  });
+  let browser = null;
 
   const failures = [];
   const rendered = {};
 
   try {
+    browser = await launchBrowser();
     const page = await browser.newPage();
     await page.setUserAgent('HappyHunterDigital-Prerenderer/1.0 (+build-time static rendering)');
+
+    // reCAPTCHA (loaded by App Check) injects its badge, iframe and scripts into
+    // the DOM. Baked into the prerendered HTML they collide with the live widget
+    // ("reCAPTCHA placeholder element must be empty"), so block them during the
+    // prerender: the saved page keeps only what React rendered.
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+      if (/recaptcha/i.test(req.url())) req.abort();
+      else req.continue();
+    });
 
     // Process every route except "/" first — the local server needs the
     // original dist/index.html intact as the SPA fallback until then.
@@ -166,7 +215,8 @@ async function main() {
       }
     }
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
+    server.closeAllConnections?.();
     server.close();
   }
 

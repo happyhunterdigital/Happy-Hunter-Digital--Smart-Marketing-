@@ -57,6 +57,14 @@ export const ArticleLocalSearch = () => {
           <h1 className="text-4xl md:text-6xl font-black mb-6 uppercase tracking-tighter text-white leading-none text-balance">
             The Evolution of Local Search: <span className="gradient-text">Entity Alignment</span> & Authentic Video
           </h1>
+
+          <img
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615411/bloglocal-search-2026_c5oyn6.jpg"
+            alt="Local search results on a map"
+            className="w-full max-w-4xl mx-auto mb-8 rounded-2xl border border-white/10 aspect-video object-cover"
+            width={1280}
+            height={720}
+          />
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-3xl mx-auto">
             Local search is governed by dynamic Entity Authority, not static keywords. Discover why raw, owner-shot video has become the ultimate proof of life.
           </p>

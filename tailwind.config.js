@@ -5,6 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
+        'ink': '#09090B',
+        'graphite': '#141417',
+        'line': '#27272A',
+        'line-strong': '#3F3F46',
+        'signal': {
+          DEFAULT: '#FACC15',
+          hover: '#EAB308',
+        },
+        'paper': '#FAFAFA',
+        'ash': '#A1A1AA',
         'deep': {
           50: '#f7f7f8',
           100: '#eeeef0',

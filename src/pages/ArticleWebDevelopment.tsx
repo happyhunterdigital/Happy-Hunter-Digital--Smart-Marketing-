@@ -113,6 +113,14 @@ export const ArticleWebDevelopment = () => {
             Web Development & <span className="text-yellow-500">Engineering</span>: Your Owned Growth Asset
           </h1>
 
+          <img
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615211/blogweb-development-engineering_Business_owner_reviewing_website__293bde0f_opvgqe.jpg"
+            alt="Business owner reviewing a website"
+            className="w-full max-w-4xl mx-auto mb-8 rounded-2xl border border-white/10 aspect-video object-cover"
+            width={1280}
+            height={720}
+          />
+
           <div className="relative flex gap-3 rounded-lg border border-yellow-500/30 bg-yellow-500/[0.06] p-5 text-left mt-8">
             <span className="hh-mono shrink-0 text-yellow-500 text-sm mt-0.5 font-bold uppercase text-xs tracking-widest">Quick Answer</span>
             <p className="text-white/85 text-base leading-relaxed">

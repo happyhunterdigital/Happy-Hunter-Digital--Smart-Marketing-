@@ -121,6 +121,14 @@ export const ArticleProfuseBeauty = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 uppercase tracking-tighter text-white leading-none text-balance">
             A Store That Was <span className="text-yellow-500">Working Against</span> Its Owners
           </h1>
+
+          <img
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615047/blogprofuse-beauty-case-studySalon_owner_looking_at_smartphone_elqvad.jpg"
+            alt="Salon owner checking her online store on a smartphone"
+            className="w-full max-w-4xl mx-auto mb-8 rounded-2xl border border-white/10 aspect-video object-cover"
+            width={1280}
+            height={720}
+          />
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-3xl mx-auto">
             Profuse Beauty's online shop looked normal from the outside. Underneath, it was
             compromised, tracking visitors without permission and quietly pushing customers away.

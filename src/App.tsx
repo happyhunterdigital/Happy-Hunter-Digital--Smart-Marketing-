@@ -7,7 +7,6 @@ import { getConsent } from './lib/consent';
 import { Header } from './components/Layout/Header';
 import { Footer } from './components/Layout/Footer';
 import { Chatbot } from './components/Chatbot';
-import { WhatsAppButton } from './components/WhatsAppButton';
 import { CookieConsent } from './components/CookieConsent';
 import { ExitIntentModal } from './components/ExitIntentModal';
 import { AIEntityEngine } from './components/AIEntityEngine';
@@ -74,7 +73,7 @@ function App() {
       
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} isLandingPage={isLandingPage} />
 
-      <main id="main-content" className={!isLandingPage ? "pt-32 md:pt-40" : ""}>
+      <main id="main-content">
         <Routes>
           <Route path="/the-ai-megaphone" element={<MegaphoneLanding />} />
           <Route path="/view/guide" element={<ViewGuide />} />
@@ -126,7 +125,6 @@ function App() {
       {!isLandingPage && !consentBannerVisible && (
         <>
           <Chatbot />
-          <WhatsAppButton />
         </>
       )}
     </div>

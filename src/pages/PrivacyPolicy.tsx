@@ -12,7 +12,7 @@ export const PrivacyPolicy = () => {
     <div className="bg-[#050505] min-h-screen pb-20 animate-fade-in font-sans selection:bg-yellow-500 selection:text-black">
       <PageMeta
         title="Privacy Policy | Happy Hunter Digital"
-        description="What Happy Hunter Digital collects, why we collect it, which vendors we use, and how to exercise your rights under POPIA and GDPR."
+        description="How Happy Hunter Digital collects, uses and protects your data under POPIA, GDPR and CCPA."
         path="/privacy-policy"
       />
       <header className="relative pt-40 pb-20 border-b border-gray-800 bg-[#0a0a0a]">

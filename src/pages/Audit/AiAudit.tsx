@@ -144,7 +144,7 @@ export const AiAudit: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white py-20 px-4">
+    <div className="min-h-screen bg-ink text-paper py-16 px-4">
       <PageMeta
         title="Free Online Business Health Check | Happy Hunter Digital"
         description="See exactly why customers can't find your business online. A free check of your website, Google listing, and search visibility — no jargon, no hard sell."
@@ -152,16 +152,16 @@ export const AiAudit: React.FC = () => {
       />
       <div className="max-w-6xl mx-auto">
         {step !== 3 && (
-        <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">
-              Free Online Business <span className="text-yellow-500">Health Check</span>
+        <div className="max-w-2xl mb-12">
+            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 leading-none">
+              Free Online Business <span className="border-b-4 border-signal">Health Check</span>
             </h1>
-            <p className="text-gray-400 font-mono text-sm">Check if customers can find you on Google, ChatGPT, and WhatsApp. No jargon, no obligation.</p>
+            <p className="text-ash text-sm md:text-base">Check if customers can find you on Google, ChatGPT, and WhatsApp. No jargon, no obligation.</p>
           </div>
         )}
 
         {error && (
-          <div className="max-w-2xl mx-auto mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-xl text-red-400 text-sm font-mono">
+          <div className="max-w-2xl mb-6 p-4 bg-red-500/10 border border-red-500/40 rounded-lg text-red-400 text-sm">
             ⚠️ {error}
           </div>
         )}

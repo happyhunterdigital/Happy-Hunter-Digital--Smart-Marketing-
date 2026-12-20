@@ -35,6 +35,14 @@ export const PlaybookAnchor = () => {
           <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none mb-6">
             Your Competitors Are Already Using <span className="text-yellow-500 italic">These Strategies.</span> Are You?
           </h1>
+
+          <img
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615310/smart-newsplaybook_v3ckj7.jpg"
+            alt="Illustration for the 2026 Digital Marketing Playbook"
+            className="w-full max-w-4xl mx-auto mb-8 rounded-2xl border border-white/10 aspect-video object-cover"
+            width={1280}
+            height={720}
+          />
           
           <p className="text-xl text-gray-400 font-medium max-w-3xl mx-auto leading-relaxed">
             The complete playbook for AI-powered personalization, conversational commerce, and the trust-driven future of digital marketing written for brands who want to win.

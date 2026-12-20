@@ -9,72 +9,90 @@ interface FooterProps {
   isLandingPage: boolean;
 }
 
+const SOCIALS = [
+  { href: 'https://za.linkedin.com/in/thabomotsumi', label: 'LinkedIn', icon: <Linkedin size={18} /> },
+  { href: 'https://x.com/HappyHunter35', label: 'X (formerly Twitter)', icon: <XIcon /> },
+  { href: 'https://www.instagram.com/happyhunterdigital/', label: 'Instagram', icon: <Instagram size={18} /> },
+  { href: 'https://www.tiktok.com/@happyhunterdigital', label: 'TikTok', icon: <TikTokIcon /> },
+  { href: 'https://www.facebook.com/Happyhunterdigital/', label: 'Facebook', icon: <Facebook size={18} /> },
+];
+
 export const Footer: React.FC<FooterProps> = ({ isLandingPage }) => {
   if (isLandingPage) return null;
 
   return (
-    <footer className="py-24 border-t border-gray-900 bg-black text-left mt-20 px-6">
-      <div className="container mx-auto grid md:grid-cols-2 lg:grid-cols-5 gap-16">
-        <div className="space-y-6">
+    <footer className="border-t border-line bg-ink px-6 py-16 text-left">
+      <div className="container mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+        <div className="space-y-5">
           <div className="flex items-center gap-3">
-            <img src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg" width={48} height={48} loading="lazy" decoding="async" className="w-12 h-12 object-contain" alt="Happy Hunter Digital logo" />
-            <span className="font-handwriting text-3xl lowercase">
-              <span className="text-white">happy</span><span className="text-yellow-500">hunter</span><span className="text-gray-400">digital</span>
+            <img src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg" width={40} height={40} loading="lazy" decoding="async" className="w-10 h-10 object-contain" alt="Happy Hunter Digital logo" />
+            <span className="font-bold text-lg tracking-tight">
+              <span className="text-paper">happyhunter</span><span className="text-signal">digital</span>
             </span>
           </div>
-          <p className="text-gray-500 text-sm leading-relaxed max-w-xs">Web development and marketing engineering for South African businesses. We help you get found on Google and AI search, and turn WhatsApp into a sales channel. Based in Pretoria, working nationwide.</p>
+          <p className="max-w-xs text-sm leading-relaxed text-ash">Web development and marketing engineering for South African businesses. We help you get found on Google and AI search, and turn WhatsApp into a sales channel. Based in Pretoria, working nationwide.</p>
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-500 border-b border-gray-900 pb-4">Contact</h3>
-          <div className="space-y-4 text-xs font-medium">
-            <a href="mailto:motsumitl@happyhunterdigital.com" className="flex items-center gap-3 text-gray-300 hover:text-yellow-500 transition-all"><Mail size={16} className="text-yellow-500"/> motsumitl@happyhunterdigital.com</a>
-            <a href="https://wa.me/27601016673" className="flex items-center gap-3 text-gray-300 hover:text-yellow-500 transition-all"><Phone size={16} className="text-yellow-500"/> +27 (0) 60 101 6673</a>
+        <div className="space-y-5">
+          <h3 className="border-b border-line pb-4 text-[11px] font-black uppercase tracking-[0.3em] text-ash">Contact</h3>
+          <div className="space-y-3 text-xs font-medium">
+            <a href="mailto:motsumitl@happyhunterdigital.com" className="flex items-center gap-3 text-paper transition-colors hover:text-signal"><Mail size={16} className="text-signal" /> motsumitl@happyhunterdigital.com</a>
+            <a href="https://wa.me/27601016673" className="flex items-center gap-3 text-paper transition-colors hover:text-signal"><Phone size={16} className="text-signal" /> +27 (0) 60 101 6673</a>
           </div>
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-500 border-b border-gray-900 pb-4">Location</h3>
-          <p className="text-gray-400 text-[11px] leading-relaxed">574 Fred Messenger Avenue, Andeon<br />Pretoria West, Pretoria, 0183<br />South Africa<br /><span className="text-gray-500">Serving clients across South Africa.</span></p>
+        <div className="space-y-5">
+          <h3 className="border-b border-line pb-4 text-[11px] font-black uppercase tracking-[0.3em] text-ash">Location</h3>
+          <p className="text-xs leading-relaxed text-paper">
+            574 Fred Messenger Avenue, Andeon<br />Pretoria West, Pretoria, 0183<br />South Africa
+            <br /><span className="text-ash">Serving clients across South Africa.</span>
+          </p>
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-500 border-b border-gray-900 pb-4">Quick Links</h3>
-          <div className="flex flex-col gap-4 text-xs font-bold uppercase tracking-widest text-gray-400">
-            <Link to="/services" className="text-white hover:text-yellow-500 transition-colors">Services</Link>
-            <Link to="/pricing" className="text-white hover:text-yellow-500 transition-colors">Pricing</Link>
-            <Link to="/work" className="text-white hover:text-yellow-500 transition-colors">Our Work</Link>
-            <Link to="/blog" className="text-white hover:text-yellow-500 transition-colors">Blog</Link>
-            <Link to="/faq" className="text-white hover:text-yellow-500 transition-colors">FAQ</Link>
-            <Link to="/about" className="text-white hover:text-yellow-500 transition-colors">About</Link>
-            <Link to="/contact" className="text-white hover:text-yellow-500 transition-colors">Contact</Link>
+        <div className="space-y-5">
+          <h3 className="border-b border-line pb-4 text-[11px] font-black uppercase tracking-[0.3em] text-ash">Quick Links</h3>
+          <div className="flex flex-col gap-3 text-xs font-bold uppercase tracking-widest">
+            <Link to="/services" className="text-paper transition-colors hover:text-signal">Services</Link>
+            <Link to="/pricing" className="text-paper transition-colors hover:text-signal">Pricing</Link>
+            <Link to="/work" className="text-paper transition-colors hover:text-signal">Our Work</Link>
+            <Link to="/blog" className="text-paper transition-colors hover:text-signal">Blog</Link>
+            <Link to="/faq" className="text-paper transition-colors hover:text-signal">FAQ</Link>
+            <Link to="/about" className="text-paper transition-colors hover:text-signal">About</Link>
+            <Link to="/contact" className="text-paper transition-colors hover:text-signal">Contact</Link>
           </div>
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-gray-500 border-b border-gray-900 pb-4">Follow Us</h3>
-          <div className="flex flex-wrap gap-4">
-            <a href="https://za.linkedin.com/in/thabomotsumi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 bg-black rounded-xl text-gray-400 border border-gray-800 hover:text-yellow-500 hover:shadow-neural-glow transition-all"><Linkedin size={20}/></a>
-            <a href="https://x.com/HappyHunter35" target="_blank" rel="noopener noreferrer" aria-label="X (formerly Twitter)" className="p-3 bg-black rounded-xl text-gray-400 border border-gray-800 hover:text-yellow-500 hover:shadow-neural-glow transition-all"><XIcon/></a>
-            <a href="https://www.instagram.com/happyhunterdigital/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-3 bg-black rounded-xl text-gray-400 border border-gray-800 hover:text-yellow-500 hover:shadow-neural-glow transition-all"><Instagram size={20}/></a>
-            <a href="https://www.tiktok.com/@happyhunterdigital" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="p-3 bg-black rounded-xl text-gray-400 border border-gray-800 hover:text-yellow-500 hover:shadow-neural-glow transition-all"><TikTokIcon/></a>
-            <a href="https://www.facebook.com/Happyhunterdigital/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-3 bg-black rounded-xl text-gray-400 border border-gray-800 hover:text-yellow-500 hover:shadow-neural-glow transition-all"><Facebook size={20}/></a>
+        <div className="space-y-5">
+          <h3 className="border-b border-line pb-4 text-[11px] font-black uppercase tracking-[0.3em] text-ash">Follow Us</h3>
+          <div className="flex flex-wrap gap-3">
+            {SOCIALS.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-graphite text-ash transition-colors hover:border-line-strong hover:text-signal"
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto mt-24 border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 gap-6">
+      <div className="container mx-auto mt-16 flex flex-col items-center justify-between gap-6 border-t border-line pt-8 md:flex-row">
         <div className="flex flex-col md:flex-row items-center gap-4">
-          <p className="text-gray-400 text-[10px] font-bold uppercase tracking-[0.3em]">&copy; 2026 Happy Hunter Digital</p>
-          <p className="text-gray-500 text-[10px] font-medium tracking-wide">Reg. no. 2025957365 · Not VAT registered</p>
+          <p className="text-[9px] font-black uppercase tracking-[0.5em] text-ash">&copy; 2026 Happy Hunter Digital</p>
+          <p className="text-[10px] font-medium tracking-wide text-ash">Reg. no. 2025957365 · Not VAT registered</p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-6 text-[10px] font-bold uppercase tracking-widest">
-          <Link to="/privacy-policy" className="hover:text-yellow-500 transition-colors">Privacy Policy</Link>
-          <Link to="/terms" className="hover:text-yellow-500 transition-colors">Terms</Link>
+        <div className="flex items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-ash">
+          <Link to="/privacy-policy" className="transition-colors hover:text-signal">Privacy Policy</Link>
+          <Link to="/terms" className="transition-colors hover:text-signal">Terms</Link>
           <button
             type="button"
             onClick={() => document.dispatchEvent(new Event('hh:open-consent'))}
-            className="hover:text-yellow-500 transition-colors uppercase"
+            className="uppercase transition-colors hover:text-signal"
           >
             Cookie settings
           </button>

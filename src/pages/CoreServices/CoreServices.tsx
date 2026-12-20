@@ -462,34 +462,16 @@ const serviceUrls: Record<string, string> = {
   "marketing-engineering": "https://www.happyhunterdigital.com/services/marketing-engineering",
 };
 
-/** Four-corner targeting brackets — the page's signature motif.
- *  A "Hunter" locks onto a target; every clickable panel gets locked
- *  into view the same way, brackets tightening in on hover/focus. */
-function Reticle({ tone = "signal" }: { tone?: "signal" | "verify" }) {
-  const color = tone === "signal" ? "#F5C518" : "#4DE8C8";
-  const base =
-    "pointer-events-none absolute h-4 w-4 border-white/15 transition-all duration-300 ease-out group-hover:h-5 group-hover:w-5";
-  return (
-    <>
-      <span
-        className={`${base} left-0 top-0 border-l-2 border-t-2 group-hover:border-[var(--tone)]`}
-        style={{ ["--tone" as string]: color }}
-      />
-      <span
-        className={`${base} right-0 top-0 border-r-2 border-t-2 group-hover:border-[var(--tone)]`}
-        style={{ ["--tone" as string]: color }}
-      />
-      <span
-        className={`${base} left-0 bottom-0 border-l-2 border-b-2 group-hover:border-[var(--tone)]`}
-        style={{ ["--tone" as string]: color }}
-      />
-      <span
-        className={`${base} right-0 bottom-0 border-r-2 border-b-2 group-hover:border-[var(--tone)]`}
-        style={{ ["--tone" as string]: color }}
-      />
-    </>
-  );
-}
+/** Customer-outcome tags shown on each service card. */
+const OUTCOME_TAGS: Record<string, string> = {
+  "digital-marketing": "AUTHORITY & TRUST",
+  "web-development": "FAST & MOBILE-FIRST",
+  "seo-ai-search": "LOCAL DOMINANCE",
+  "google-business-profile": "MAP PACK VISIBILITY",
+  "whatsapp-marketing": "24/7 LEAD CAPTURE",
+  "automation-chatbots": "ALWAYS-ON SALES",
+  "marketing-engineering": "GROWTH ON AUTOPILOT",
+};
 
 export function CoreServices() {
   const { category: activeSlug } = useParams<{ category?: string }>();
@@ -552,7 +534,7 @@ export function CoreServices() {
     : null;
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 md:px-8 pb-24">
+    <div className="relative max-w-7xl mx-auto px-4 md:px-8 pt-10 pb-24">
       <PageMeta
         title={isIndex ? 'Services & Pricing | Happy Hunter Digital' : `${activeCategory.title} | Happy Hunter Digital`}
         description={
@@ -564,40 +546,26 @@ export function CoreServices() {
         jsonLd={faqSchema ? [serviceSchema, faqSchema] : [serviceSchema]}
       />
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
-        .hh-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .hh-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-        @keyframes hh-scan {
-          0% { transform: translateY(-100%); opacity: 0; }
-          15% { opacity: 1; }
-          85% { opacity: 1; }
-          100% { transform: translateY(100%); opacity: 0; }
-        }
-        .hh-scanline { animation: hh-scan 2.4s ease-in-out infinite; }
-        .hh-grid-bg {
-          background-image:
-            linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
-          background-size: 34px 34px;
-        }
+        .hh-display { font-family: 'Inter', system-ui, sans-serif; }
+        .hh-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       `}</style>
 
       {isIndex ? (
         /* ============ SERVICES INDEX ============ */
         <section className="pt-4" aria-labelledby="services-heading">
           <div className="max-w-3xl">
-            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-[#4DE8C8] mb-4">
+            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-signal mb-4">
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4DE8C8] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4DE8C8]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
               </span>
               {overview.eyebrow.toUpperCase()}
             </div>
             <h1 id="services-heading" className="hh-display text-3xl md:text-5xl font-bold mb-5 leading-tight">
               Seven services. One goal: get you found.
             </h1>
-            <p className="text-white/70 mb-4 leading-relaxed">{overview.intro}</p>
-            <p className="text-white/60 mb-10 leading-relaxed">{overview.whyTogether}</p>
+            <p className="text-ash mb-4 leading-relaxed">{overview.intro}</p>
+            <p className="text-ash mb-10 leading-relaxed">{overview.whyTogether}</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
@@ -605,39 +573,38 @@ export function CoreServices() {
               <Link
                 key={s.slug}
                 to={`/services/${s.slug}`}
-                className="group relative block rounded-lg border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300 overflow-hidden hover:bg-white/[0.04] focus-visible:ring-2 focus-visible:ring-yellow-500"
+                className="group relative block rounded-lg border border-line bg-graphite p-5 transition-colors duration-300 overflow-hidden hover:bg-graphite focus-visible:ring-2 focus-visible:ring-signal"
               >
-                <Reticle tone="signal" />
                 <div className="flex items-start justify-between mb-3">
-                  <span className="hh-mono text-[10px] tracking-widest text-white/50">SERVICE 0{i + 1}</span>
-                  <span className="hh-mono flex items-center gap-1.5 text-[10px] tracking-widest text-white/50 group-hover:text-[#4DE8C8] transition-colors">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white/40 group-hover:bg-[#4DE8C8] transition-colors" aria-hidden="true" />
-                    VIEW
+                  <span className="hh-mono text-[10px] tracking-widest text-ash">SERVICE 0{i + 1}</span>
+                  <span className="hh-mono flex items-center gap-1.5 text-[10px] tracking-widest text-ash group-hover:text-signal transition-colors">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ash group-hover:bg-signal transition-colors" aria-hidden="true" />
+                    {OUTCOME_TAGS[s.slug] ?? 'VERIFIED'}
                   </span>
                 </div>
                 <h2 className="hh-display font-semibold mb-1.5 text-base">{s.title}</h2>
-                <p className="text-white/60 text-sm leading-relaxed mb-3">{s.summary}</p>
-                <span className="hh-mono inline-flex items-center gap-1.5 text-[11px] tracking-wide text-yellow-500 group-hover:gap-2.5 transition-all">
+                <p className="text-ash text-sm leading-relaxed mb-3">{s.summary}</p>
+                <span className="hh-mono inline-flex items-center gap-1.5 text-[11px] tracking-wide text-signal group-hover:gap-2.5 transition-all">
                   SEE PRICING <ArrowRight className="w-3 h-3" />
                 </span>
               </Link>
             ))}
           </div>
 
-          <div className="max-w-3xl border-l-2 border-yellow-500/60 pl-5 mb-12">
-            <p className="text-white/85 font-medium leading-relaxed">{overview.closing}</p>
+          <div className="max-w-3xl border-l-2 border-signal pl-5 mb-12">
+            <p className="text-paper font-medium leading-relaxed">{overview.closing}</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/pricing"
-              className="inline-flex items-center justify-center gap-2 bg-yellow-500 text-black font-semibold rounded-md px-6 py-3 hover:bg-yellow-400 transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-signal text-ink font-semibold rounded-md px-6 py-3 hover:bg-signal-hover transition-colors"
             >
               See all prices <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/audit"
-              className="inline-flex items-center justify-center gap-2 border border-white/20 text-white font-semibold rounded-md px-6 py-3 hover:border-yellow-500 hover:text-yellow-500 transition-colors"
+              className="inline-flex items-center justify-center gap-2 border border-line-strong text-paper font-semibold rounded-md px-6 py-3 hover:border-signal hover:text-signal transition-colors"
             >
               Free online business health check
             </Link>
@@ -646,34 +613,34 @@ export function CoreServices() {
       ) : (
         /* ============ SERVICE DETAIL ============ */
         <>
-          <nav aria-label="Breadcrumb" className="mb-8 pt-2 text-sm text-white/60">
-            <Link to="/services" className="hover:text-yellow-500 transition-colors">
+          <nav aria-label="Breadcrumb" className="mb-8 pt-2 text-sm text-ash">
+            <Link to="/services" className="hover:text-signal transition-colors">
               All services
             </Link>
-            <span className="mx-2 text-white/40" aria-hidden="true">/</span>
-            <span className="text-white/80">{activeCategory.title}</span>
+            <span className="mx-2 text-ash" aria-hidden="true">/</span>
+            <span className="text-paper/80">{activeCategory.title}</span>
           </nav>
 
           <header className="relative mb-14 max-w-3xl">
-            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-yellow-500/80 mb-4">
+            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-signal mb-4">
               {activeCategory.title.toUpperCase()}
             </div>
             <h1 className="hh-display text-3xl md:text-5xl font-bold mb-5 leading-[1.08]">
               {activeCategory.h1}
             </h1>
             {activeCategory.subheadline && (
-              <p className="text-lg text-white/70 mb-5 leading-relaxed">{activeCategory.subheadline}</p>
+              <p className="text-lg text-ash mb-5 leading-relaxed">{activeCategory.subheadline}</p>
             )}
-            <div className="relative flex flex-col sm:flex-row gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
-              <span className="hh-mono shrink-0 text-[#4DE8C8] text-xs sm:text-sm mt-0.5">GOOD TO KNOW</span>
-              <p className="text-white/70 text-sm leading-relaxed">{activeCategory.quickAnswer}</p>
+            <div className="relative flex flex-col sm:flex-row gap-3 rounded-lg border border-line bg-graphite p-4">
+              <span className="hh-mono shrink-0 text-signal text-xs sm:text-sm mt-0.5">GOOD TO KNOW</span>
+              <p className="text-ash text-sm leading-relaxed">{activeCategory.quickAnswer}</p>
             </div>
           </header>
 
           <section aria-labelledby="pricing-heading" className="mb-20">
             <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
               <h2 id="pricing-heading" className="hh-display text-2xl font-bold">Pricing & packages</h2>
-              <Link to="/pricing" className="text-xs font-bold uppercase tracking-widest text-yellow-500 hover:text-white transition-colors">
+              <Link to="/pricing" className="text-xs font-bold uppercase tracking-widest text-signal hover:text-paper transition-colors">
                 All pricing
               </Link>
             </div>
@@ -683,26 +650,24 @@ export function CoreServices() {
                   key={service.id}
                   className={`group relative rounded-xl border p-6 flex flex-col overflow-hidden ${
                     service.isPopular
-                      ? "border-yellow-500/70 bg-yellow-500/[0.05]"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                      ? "border-line-strong bg-graphite"
+                      : "border-line bg-graphite hover:border-line-strong"
                   } transition-colors duration-300`}
                 >
-                  <Reticle tone={service.isPopular ? "signal" : "verify"} />
-
                   {service.isPopular && (
-                    <span className="hh-mono absolute -top-px -right-px rounded-bl-lg rounded-tr-xl bg-yellow-500 text-black text-[10px] font-semibold tracking-wider px-3 py-1.5">
+                    <span className="hh-mono absolute -top-px -right-px rounded-bl-lg rounded-tr-xl bg-signal text-ink text-[10px] font-semibold tracking-wider px-3 py-1.5">
                       MOST POPULAR
                     </span>
                   )}
 
                   <h3 className="hh-display text-lg font-semibold mb-2 leading-snug">{service.title}</h3>
-                  <p className="hh-mono text-yellow-500 font-semibold mb-3 text-[15px]">{service.price}</p>
+                  <p className="hh-mono text-signal font-semibold mb-3 text-[15px]">{service.price}</p>
 
                   {service.desc && (
-                    <p className="text-white/60 text-sm leading-relaxed mb-4">{service.desc}</p>
+                    <p className="text-ash text-sm leading-relaxed mb-4">{service.desc}</p>
                   )}
                   {service.specs && (
-                    <p className="text-white/50 text-xs leading-relaxed mb-4 border-t border-white/10 pt-3">
+                    <p className="text-ash text-xs leading-relaxed mb-4 border-t border-line pt-3">
                       {service.specs}
                     </p>
                   )}
@@ -710,8 +675,8 @@ export function CoreServices() {
                   {service.features && (
                     <ul className="space-y-2.5 mb-4">
                       {service.features.map((f, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-white/70">
-                          <Check className="w-4 h-4 text-[#4DE8C8] mt-0.5 shrink-0" />
+                        <li key={i} className="flex items-start gap-2 text-sm text-ash">
+                          <Check className="w-4 h-4 text-signal mt-0.5 shrink-0" />
                           {f}
                         </li>
                       ))}
@@ -721,14 +686,14 @@ export function CoreServices() {
                   {service.packages && (
                     <div className="space-y-3 mb-4">
                       {service.packages.map((pkg, i) => (
-                        <div key={i} className="rounded-lg border border-white/10 p-3 hover:border-white/20 transition-colors">
+                        <div key={i} className="rounded-lg border border-line p-3 hover:border-line-strong transition-colors">
                           <div className="flex justify-between items-baseline gap-2 mb-1">
                             <span className="font-medium text-sm">{pkg.name}</span>
-                            <span className="hh-mono text-yellow-500 text-sm font-semibold whitespace-nowrap">
+                            <span className="hh-mono text-signal text-sm font-semibold whitespace-nowrap">
                               {pkg.price}
                             </span>
                           </div>
-                          <p className="text-white/50 text-xs leading-relaxed">{pkg.desc}</p>
+                          <p className="text-ash text-xs leading-relaxed">{pkg.desc}</p>
                         </div>
                       ))}
                     </div>
@@ -736,7 +701,7 @@ export function CoreServices() {
 
                   <Link
                     to="/audit"
-                    className="mt-auto inline-flex items-center justify-center gap-2 bg-yellow-500 text-black font-semibold rounded-md px-5 py-2.5 hover:bg-yellow-400 transition-colors"
+                    className="mt-auto inline-flex items-center justify-center gap-2 bg-signal text-ink font-semibold rounded-md px-5 py-2.5 hover:bg-signal-hover transition-colors"
                   >
                     {service.buttonText ?? "Get started"}
                     <ArrowRight className="w-4 h-4" />
@@ -747,7 +712,7 @@ export function CoreServices() {
           </section>
 
           <section className="max-w-3xl mb-16" aria-labelledby="faq-heading">
-            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-white/50 mb-4">
+            <div className="hh-mono flex items-center gap-2 text-[11px] tracking-[0.25em] text-ash mb-4">
               FAQ
             </div>
             <h2 id="faq-heading" className="hh-display text-2xl font-bold mb-6">Frequently asked questions</h2>
@@ -758,18 +723,18 @@ export function CoreServices() {
                   <div
                     key={i}
                     className={`rounded-lg border transition-colors duration-300 ${
-                      isOpen ? "border-yellow-500/40 bg-yellow-500/[0.03]" : "border-white/10"
+                      isOpen ? "border-line-strong bg-signal/[0.03]" : "border-line"
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500/60 rounded-lg"
+                      className="w-full flex items-center justify-between gap-4 text-left px-5 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal/60 rounded-lg"
                     >
                       <span className="font-semibold text-[15px]">{faq.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 shrink-0 text-white/60 transition-transform duration-300 ${
+                        className={`w-4 h-4 shrink-0 text-ash transition-transform duration-300 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -780,7 +745,7 @@ export function CoreServices() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="text-white/60 text-sm leading-relaxed px-5 pb-4">{faq.a}</p>
+                        <p className="text-ash text-sm leading-relaxed px-5 pb-4">{faq.a}</p>
                       </div>
                     </div>
                   </div>
@@ -789,7 +754,7 @@ export function CoreServices() {
             </div>
           </section>
 
-          <aside className="border-t border-white/10 pt-10">
+          <aside className="border-t border-line pt-10">
             <h2 className="hh-display text-xl font-bold mb-5">Other services</h2>
             <div className="flex flex-wrap gap-2">
               {categories
@@ -798,7 +763,7 @@ export function CoreServices() {
                   <Link
                     key={c.slug}
                     to={`/services/${c.slug}`}
-                    className="rounded-md border border-white/15 px-4 py-2 text-sm text-white/70 hover:border-yellow-500 hover:text-white transition-colors"
+                    className="rounded-md border border-line px-4 py-2 text-sm text-ash hover:border-signal hover:text-paper transition-colors"
                   >
                     {c.title}
                   </Link>

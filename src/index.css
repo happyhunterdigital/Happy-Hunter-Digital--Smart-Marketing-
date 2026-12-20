@@ -3,34 +3,52 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted web fonts (latin subset, downloaded from Google Fonts once).
+   Inter ships as a variable font covering 100-900. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/caveat-700.woff2') format('woff2');
+}
+
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-deep-950 text-gray-100 antialiased;
+    @apply bg-ink text-paper antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   ::selection {
-    @apply bg-amber-500/30 text-white;
+    @apply bg-signal/30 text-paper;
   }
 
   :focus-visible {
     outline: 2px solid #f59e0b;
     outline-offset: 2px;
   }
-  
+
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-deep-950;
+    @apply bg-ink;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-white/10 rounded-full;
+    @apply bg-line rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-white/20;
+    @apply bg-line-strong;
   }
 }
 

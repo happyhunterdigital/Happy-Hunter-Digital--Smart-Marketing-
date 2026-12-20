@@ -37,6 +37,14 @@ export const ArticleMegaphone = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 uppercase tracking-tighter text-white leading-none">
             Confused AI = <span className="text-yellow-500">Invisible Business</span>
           </h1>
+
+          <img
+            src="https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615779/blogai-megaphone_fsex97.jpg"
+            alt="AI assistant answering a customer question"
+            className="w-full max-w-4xl mx-auto mb-8 rounded-2xl border border-white/10 aspect-video object-cover"
+            width={1280}
+            height={720}
+          />
           <p className="text-xl text-gray-400 italic font-medium leading-relaxed max-w-3xl mx-auto">
             Dominating Zero-Click Search Strategies for 2026
           </p>
