@@ -8,7 +8,7 @@ import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://www.happyhunterdigital.com';
 const DEFAULT_IMAGE =
-  'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762527/happyhunterdigital_Elevate_your_brand_with_Smart_Marketing_e4tmd2.png';
+  'https://res.cloudinary.com/dkyg07qvv/image/upload/f_jpg,q_auto,c_fill,w_1200,h_630/v1797762527/happyhunterdigital_Elevate_your_brand_with_Smart_Marketing_e4tmd2.png';
 
 interface PageMetaProps {
   title: string;

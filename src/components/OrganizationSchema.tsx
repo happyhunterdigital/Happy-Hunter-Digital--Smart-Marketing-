@@ -11,7 +11,7 @@ export const OrganizationSchema = () => (
         "alternateName": ["Happy Hunter - Smart Marketing", "HHD"],
         "url": "https://www.happyhunterdigital.com",
         "logo": "https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762891/happyhunterdigital_official_logo_xttrms.svg",
-        "image": "https://res.cloudinary.com/dkyg07qvv/image/upload/v1797762527/happyhunterdigital_Elevate_your_brand_with_Smart_Marketing_e4tmd2.png",
+        "image": "https://res.cloudinary.com/dkyg07qvv/image/upload/f_jpg,q_auto,c_fill,w_1200,h_630/v1797762527/happyhunterdigital_Elevate_your_brand_with_Smart_Marketing_e4tmd2.png",
         "telephone": "+27601016673",
         "email": "motsumitl@happyhunterdigital.com",
         "priceRange": "R",
