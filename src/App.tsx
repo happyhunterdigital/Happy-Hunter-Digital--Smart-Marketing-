@@ -30,6 +30,7 @@ import { ArticleBlueLink } from './pages/ArticleBlueLink';
 import { ArticleLocalSearch } from './pages/ArticleLocalSearch';
 import { ArticleWebDevelopment } from './pages/ArticleWebDevelopment';
 import { ArticleProfuseBeauty } from './pages/ArticleProfuseBeauty';
+import { Article2027Outlook } from './pages/Article2027Outlook';
 import { SummitPage } from './pages/SummitPage';
 import { Architecture } from './pages/Architecture';
 import { ClientPortal } from './pages/ClientPortal/ClientPortal';
@@ -99,6 +100,7 @@ function App() {
           <Route path="/blog/local-search-2026" element={<ArticleLocalSearch />} />
           <Route path="/blog/web-development-engineering" element={<ArticleWebDevelopment />} />
           <Route path="/blog/profuse-beauty-case-study" element={<ArticleProfuseBeauty />} />
+          <Route path="/blog/one-entity-six-engines-2027" element={<Article2027Outlook />} />
           <Route path="/smart-news/playbook" element={<PlaybookAnchor />} />
           <Route path="/smart-news/playbook/chapter-1" element={<PlaybookChapter1 />} />
           <Route path="/smart-news/playbook/chapter-2" element={<PlaybookChapter2 />} />

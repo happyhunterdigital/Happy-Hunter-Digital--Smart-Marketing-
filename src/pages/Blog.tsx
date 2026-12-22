@@ -3,8 +3,19 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ArrowRight, BrainCircuit, Globe, Target, Database, Search, ShieldCheck, Zap } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
+import { OutlookMark } from '../components/OutlookMark';
 
 export const blogPosts = [
+  {
+    id: "one-entity-six-engines-2027",
+    category: "2027 Outlook",
+    title: "One Entity, Six Engines: Where the Smart Marketing Platform Goes in 2027",
+    excerpt: "No single headline feature. A year of consolidation: one business identity, AI visibility you can measure, six engines running as one system, and a back office that closes its own loop.",
+    query: "What will change for AI marketing and small business visibility in 2027?",
+    date: "Dec 2026",
+    readTime: "9 min read",
+    icon: <OutlookMark size={24} className="text-yellow-500" />
+  },
   {
     id: "profuse-beauty-case-study",
     category: "Case Study",
@@ -99,6 +110,7 @@ export const blogPosts = [
 ];
 
 const POST_IMAGES: Record<string, string> = {
+  'one-entity-six-engines-2027': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797979106/happyhunterdigital-one-entity-six-engines-og-1200x630.jpg_rhhnya.png',
   'profuse-beauty-case-study': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615047/blogprofuse-beauty-case-studySalon_owner_looking_at_smartphone_elqvad.jpg',
   'web-development-engineering': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615211/blogweb-development-engineering_Business_owner_reviewing_website__293bde0f_opvgqe.jpg',
   'playbook': 'https://res.cloudinary.com/dkyg07qvv/image/upload/v1797615310/smart-newsplaybook_v3ckj7.jpg',
@@ -150,8 +162,11 @@ export const Blog = () => {
 
             <div className="flex flex-col flex-grow p-6">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="rounded-md bg-signal/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-signal">
-                  {post.category}
+                <span className="flex items-center gap-2">
+                  {post.icon}
+                  <span className="rounded-md bg-signal/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-signal">
+                    {post.category}
+                  </span>
                 </span>
                 <span className="text-[9px] font-bold uppercase tracking-widest text-ash">
                   {post.date} · {post.readTime}

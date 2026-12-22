@@ -15,10 +15,11 @@ interface PageMetaProps {
   description: string;
   path: string; // e.g. "/services" — no trailing slash except for "/"
   image?: string;
+  type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-export function PageMeta({ title, description, path, image = DEFAULT_IMAGE, jsonLd }: PageMetaProps) {
+export function PageMeta({ title, description, path, image = DEFAULT_IMAGE, type = 'website', jsonLd }: PageMetaProps) {
   const url = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
   const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -28,7 +29,7 @@ export function PageMeta({ title, description, path, image = DEFAULT_IMAGE, json
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
 
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={type} />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
