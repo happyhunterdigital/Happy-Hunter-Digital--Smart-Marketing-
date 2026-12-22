@@ -11,30 +11,26 @@ export const PretoriaLanding: React.FC = () => {
     if (metaDesc) {
       metaDesc.setAttribute("content", "AI-first digital marketing engineering based in Pretoria, South Africa. Happy Hunter Digital helps Pretoria SMEs build structured, algorithm-visible online identities — so Google, Google Business Profile, and AI search tools like ChatGPT and Gemini can actually find and recommend you.");
     }
+    let canonical: Element | null = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', 'https://www.happyhunterdigital.com/pretoria');
     const schemas = [
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Happy Hunter Digital - Pretoria Division",
-        "description": "Pretoria digital marketing engineering team specializing in local SEO, Google Business Profile optimization, schema markup, and entity resolution.",
-        "telephone": "+27601016673",
-        "email": "motsumitl@happyhunterdigital.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Pretoria",
-          "addressRegion": "Gauteng",
-          "postalCode": "0183",
-          "addressCountry": "ZA"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "-25.7255",
-          "longitude": "28.0688"
-        },
+        "@type": "Service",
+        "@id": "https://www.happyhunterdigital.com/pretoria#service",
+        "name": "Digital Marketing Engineering in Pretoria",
+        "serviceType": "Digital marketing engineering",
+        "description": "Local SEO, Google Business Profile optimisation, schema markup, AI-search visibility and lead automation for Pretoria SMEs.",
+        "provider": { "@id": "https://www.happyhunterdigital.com/#organization" },
         "areaServed": [
           "Centurion", "Hatfield", "Menlyn", "Brooklyn", "Sunnyside",
           "Waterkloof", "Arcadia", "Silverton", "Pretoria CBD", "Wonderboom", "Montana"
-        ]
+        ].map((name) => ({ "@type": "City", "name": name }))
       },
       {
         "@context": "https://schema.org",
@@ -190,6 +186,18 @@ export const PretoriaLanding: React.FC = () => {
               <span key={area} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-full text-gray-300">{area}</span>
             ))}
           </div>
+        </section>
+
+        <section className="space-y-4 border-t border-gray-800 pt-12">
+          <h2 className="text-3xl font-black uppercase tracking-tighter text-white">Visit or Contact Us</h2>
+          <p className="text-gray-300 text-sm leading-relaxed">
+            574 Fred Messenger Avenue, Andeon, Pretoria West, Pretoria, 0183 ·{" "}
+            <a href="tel:+27601016673" className="text-yellow-500 hover:underline">060 101 6673</a> ·{" "}
+            <a href="https://wa.me/27601016673" className="text-yellow-500 hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </p>
+          <a href="https://maps.google.com/?cid=3890741499083769509" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-yellow-500 hover:text-white transition-colors">
+            <MapPin size={14} /> Find us on Google Maps
+          </a>
         </section>
 
         <section className="space-y-4 border-t border-gray-800 pt-12">
