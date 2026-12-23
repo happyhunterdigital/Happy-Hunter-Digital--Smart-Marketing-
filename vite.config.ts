@@ -5,7 +5,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     sourcemap: false,
-    minify: 'esbuild', // Fast native Go-based minifier instead of slow Terser
+    // Vite 8 minifies with oxc by default; the old esbuild-specific options
+    // (minify: 'esbuild', esbuild.drop) are no longer supported.
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -22,11 +23,7 @@ export default defineConfig({
       }
     }
   },
-  // Replaces Terser drop_console with lightning-fast Esbuild stripping
-  esbuild: {
-    drop: ['console', 'debugger'],
-    legalComments: 'none'
-  },
+  // Vite 8 transforms and minifies with oxc; esbuild options are ignored.
   optimizeDeps: {
     include: ['firebase/app', 'firebase/firestore', 'firebase/auth'],
   }
