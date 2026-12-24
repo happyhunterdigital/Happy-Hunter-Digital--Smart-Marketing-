@@ -850,14 +850,16 @@ function buildOffPageChecks(evidence: AuditEvidence): AuditCheck[] {
       "gbp-found",
       "Google Business Profile found",
       "pass",
-      `Verified Google Maps listing "${gbp.name}".`
+      `Google Maps listing found: "${gbp.name || requested}"${gbp.address ? ` (${gbp.address})` : ""}.`
     ),
     check(
       "gbp-operational",
       "Profile operational",
       statusOk ? "pass" : "fail",
       statusOk
-        ? "The profile is marked operational."
+        ? (gbp.status === "OPERATIONAL"
+          ? "The profile is marked operational on Google Maps."
+          : "Listing is visible on Google Maps (operational status not exposed by this public lookup).")
         : `The profile is marked ${humanizeStatus(gbp.status)} on Google Maps.`,
       "FATAL",
       "Restore the profile to OPERATIONAL (revert an incorrect name/address edit, then appeal with signage and registration proof if suspended)."

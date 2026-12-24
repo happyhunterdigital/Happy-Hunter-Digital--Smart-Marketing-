@@ -24,6 +24,7 @@ import {
   digitsOnly,
   countPhrase,
   normalizeBusinessName,
+  businessNamesMatch,
 } from "./localAuditScore";
 
 const GOOGLE_UA =
@@ -129,6 +130,118 @@ const PLACES_FIELD_MASK = [
   "places.addressComponents",
   "places.location",
 ].join(",");
+
+const MAPS_WEB_TIMEOUT_MS = 9000;
+
+interface MapsWebPlace {
+  name: string;
+  placeId: string | null;
+  cid: string | null;
+  phone: string | null;
+  website: string | null;
+  category: string | null;
+  reviewCount: number | null;
+  mapsUrl: string | null;
+  lat: number | null;
+  lng: number | null;
+}
+
+function parseReviewCount(text: string | null | undefined): number | null {
+  if (!text) return null;
+  const m = String(text).match(/([\d,.]+)\s+review/i);
+  if (!m) return null;
+  const n = parseInt(m[1].replace(/[,.]/g, ""), 10);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function extractMapsEmbedPlace(payload: unknown): MapsWebPlace | null {
+  // Google Maps embed initEmbed payload (observed shape): the place details live
+  // at [21][3] as a nested array. We read defensively by known offsets and also
+  // scan for strings (placeId/phone/url) so minor layout shifts don't hard-fail.
+  const root = Array.isArray(payload) ? payload : null;
+  const place = (root?.[21] as any)?.[3];
+  if (!Array.isArray(place)) return null;
+
+  const idBlock = Array.isArray(place[0]) ? place[0] : null;
+  const name = typeof place[1] === "string" ? place[1].trim() : (typeof idBlock?.[1] === "string" ? idBlock[1].trim() : "");
+  if (!name) return null;
+
+  const coords = Array.isArray(idBlock?.[2]) ? idBlock[2] : null;
+  const lat = typeof coords?.[0] === "number" ? coords[0] : null;
+  const lng = typeof coords?.[1] === "number" ? coords[1] : null;
+  const cid = typeof idBlock?.[3] === "string" ? idBlock[3] : (typeof idBlock?.[0] === "string" ? idBlock[0] : null);
+
+  let placeId: string | null = typeof place[27] === "string" && place[27].startsWith("ChI") ? place[27] : null;
+  let phone: string | null = typeof place[7] === "string" ? place[7].trim() : null;
+  let website: string | null = Array.isArray(place[11]) && typeof place[11][0] === "string" ? place[11][0].trim() : null;
+  const category: string | null = typeof place[12] === "string" ? place[12].trim() : null;
+  const reviewCount = parseReviewCount(typeof place[4] === "string" ? place[4] : null);
+  const reviewUrl = typeof place[5] === "string" ? place[5] : null;
+
+  // Fallback scan for fields when offsets drift.
+  const scan = (node: unknown, depth: number) => {
+    if (depth > 6 || node == null) return;
+    if (typeof node === "string") {
+      if (!placeId) {
+        const m = node.match(/placeid=(ChI[A-Za-z0-9_-]+)/i) || node.match(/^(ChI[A-Za-z0-9_-]{10,})$/);
+        if (m) placeId = m[1];
+      }
+      if (!phone && /^\+?[\d\s()-]{7,}$/.test(node) && digitsOnly(node).length >= 7) phone = node.trim();
+      if (!website && /^https?:\/\/[^\s"]+/i.test(node) && !/google\.com\/(maps|search|local)/i.test(node)) {
+        website = node.trim();
+      }
+      return;
+    }
+    if (Array.isArray(node)) {
+      for (const v of node) scan(v, depth + 1);
+      return;
+    }
+    if (typeof node === "object") {
+      for (const v of Object.values(node as Record<string, unknown>)) scan(v, depth + 1);
+    }
+  };
+  if (!placeId || !phone || !website) scan(place, 0);
+  if (!placeId && reviewUrl) {
+    const m = reviewUrl.match(/placeid=(ChI[A-Za-z0-9_-]+)/i);
+    if (m) placeId = m[1];
+  }
+
+  const mapsUrl = placeId
+    ? `https://www.google.com/maps/place/?q=place_id:${placeId}`
+    : (typeof lat === "number" && typeof lng === "number"
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=`
+      : null);
+
+  return { name, placeId, cid, phone, website, category, reviewCount, mapsUrl, lat, lng };
+}
+
+async function searchPlacesWebFallback(requestedName: string, city: string): Promise<MapsWebPlace | null> {
+  const queries = [`${requestedName} ${city}`.trim(), requestedName.trim()].filter((q, i, a) => q && a.indexOf(q) === i);
+  for (const q of queries) {
+    try {
+      const url = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&output=embed&hl=en&gl=za`;
+      const res = await axios.get(url, {
+        timeout: MAPS_WEB_TIMEOUT_MS,
+        maxRedirects: 4,
+        responseType: "text",
+        headers: { "User-Agent": GOOGLE_UA, "Accept-Language": "en-ZA,en;q=0.9" },
+        validateStatus: (s) => s >= 200 && s < 300,
+      });
+      const html = typeof res.data === "string" ? res.data : "";
+      const m = html.match(/initEmbed\((\[[\s\S]*\])\);\s*\n/);
+      if (!m) continue;
+      let payload: unknown;
+      try { payload = JSON.parse(m[1]); } catch { continue; }
+      const candidate = extractMapsEmbedPlace(payload);
+      if (!candidate) continue;
+      if (!businessNamesMatch(requestedName, candidate.name)) continue;
+      return candidate;
+    } catch (err: any) {
+      console.warn("[searchPlacesWebFallback] failed:", q, err?.message || err);
+    }
+  }
+  return null;
+}
 
 export async function searchPlaces(query: string, apiKey: string): Promise<PlaceRecord[]> {
   if (!apiKey || !query.trim()) return [];
@@ -687,11 +800,34 @@ export interface CollectAuditInput {
 export interface CollectAuditOutput {
   evidence: AuditEvidence;
   diagnostics: {
-    placesSource: "city_query" | "name_query" | "none";
+    placesSource: "city_query" | "name_query" | "maps_web" | "none";
     placesError: boolean;
     websiteSource: WebsiteSignals["source"];
     psiMeasured: boolean;
     kgmidSource: string;
+  };
+}
+
+function mapsWebPlaceToGbpSignals(place: MapsWebPlace, city: string): GbpSignals {
+  return {
+    found: true,
+    status: null, // public Maps embed confirms existence but not operational status
+    name: place.name,
+    primaryCategory: place.category,
+    address: null,
+    phone: place.phone,
+    website: place.website,
+    rating: null,
+    reviewCount: place.reviewCount,
+    hasHours: false,
+    photosCount: 0,
+    hasDescription: false,
+    mapsUrl: place.mapsUrl,
+    placeId: place.placeId,
+    types: place.category ? [place.category] : [],
+    // A maps-web hit came from a "<name> <city>" query; treat as a city match
+    // when the user supplied a meaningful city. Address is not exposed by embed.
+    cityMatch: hasMeaningfulCity(city),
   };
 }
 
@@ -709,8 +845,19 @@ export async function collectAuditEvidence(input: CollectAuditInput): Promise<Co
     places = await searchPlaces(requestedName, pKey);
     if (places.length) placesSource = "name_query";
   }
-  const place = pickBestPlace(places, requestedName);
-  const gbp = placeToGbpSignals(place, city);
+  let place = pickBestPlace(places, requestedName);
+  let gbp = placeToGbpSignals(place, city);
+
+  // 1b. Fallback: some real listings (notably service-area businesses) are
+  // visible on Google Maps but not returned by Places Text Search (New). Use a
+  // public Maps embed lookup and only accept a confident name match.
+  if (!gbp.found) {
+    const webPlace = await searchPlacesWebFallback(requestedName, city);
+    if (webPlace) {
+      gbp = mapsWebPlaceToGbpSignals(webPlace, city);
+      placesSource = "maps_web";
+    }
+  }
 
   // 2. Website source: GBP linked site takes priority; explicit user URL is fallback.
   const userWebsiteRaw = String(input.websiteUrl || "").trim();
@@ -723,15 +870,17 @@ export async function collectAuditEvidence(input: CollectAuditInput): Promise<Co
     ? resolveKgmid(requestedName, city, pKey)
     : Promise.resolve({ kgmid: null, name: null, cid: null, source: "NO_GBP" });
 
+  const safeWebsiteUrl = websiteUrl && isSafeHttpUrl(websiteUrl) ? websiteUrl : null;
+
   const [website, cwv, kgmid] = await Promise.all([
     fetchWebsiteSignals(websiteUrl, websiteSource, {
       requestedName,
       city,
-      gbpPhone: gbp.phone,
-      gbpAddress: gbp.address,
+      gbpPhone: gbp.phone ?? null,
+      gbpAddress: gbp.address ?? null,
     }),
-    websiteUrl && isSafeHttpUrl(websiteUrl)
-      ? fetchCoreWebVitals(websiteUrl, psiKey)
+    safeWebsiteUrl
+      ? fetchCoreWebVitals(safeWebsiteUrl, psiKey)
       : Promise.resolve(null),
     kgmidPromise,
   ]);

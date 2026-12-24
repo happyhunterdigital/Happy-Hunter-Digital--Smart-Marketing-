@@ -9,6 +9,7 @@ import {
   phonesMatch,
   addressesMatch,
 } from '../../../functions/src/services/localAuditScore';
+import { extractMapsEmbedPlace } from '../../../functions/src/services/localAudit';
 
 const baseWebsite = {
   url: 'https://example.com',
@@ -143,6 +144,36 @@ describe('localAuditScore', () => {
     expect(phonesMatch('+27 60 101 6673', '060 101 6673')).toBe(true);
     expect(phonesMatch('+27 60 101 6673', '+27 11 555 1234')).toBe(false);
     expect(addressesMatch('12 Main Road, Johannesburg, 2001', '12 Main Rd, Johannesburg')).toBe(true);
+  });
+
+  it('extracts a real listing from a Google Maps embed payload (service-area listings missed by Places API)', () => {
+    // Shape observed from maps.google.com/maps?q=...&output=embed for a real SAB.
+    const payload = [
+      null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+      [null, null, null, [
+        "0xaaa84689078efd5b:0x35feb0c785c246a5",
+        "Happy Hunter Digital",
+        [-26.1159829, 27.426976],
+        "3890741499083769509",
+        "3 reviews",
+        "https://search.google.com/local/reviews?placeid=ChIJW_2OB4lGqKoRpUbChcew_jU&q=Happy+Hunter+Digital+Pretoria&hl=en&gl=ZA",
+        null,
+        "060 101 6673",
+        null, null, null,
+        ["https://www.happyhunterdigital.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp", "happyhunterdigital.com", null, null, ",token,"],
+        "Marketing agency",
+        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+        "ChIJW_2OB4lGqKoRpUbChcew_jU",
+      ]],
+    ];
+    const place = extractMapsEmbedPlace(payload);
+    expect(place).not.toBeNull();
+    expect(place?.name).toBe('Happy Hunter Digital');
+    expect(place?.placeId).toBe('ChIJW_2OB4lGqKoRpUbChcew_jU');
+    expect(place?.phone).toBe('060 101 6673');
+    expect(place?.website).toContain('happyhunterdigital.com');
+    expect(place?.category).toBe('Marketing agency');
+    expect(place?.reviewCount).toBe(3);
   });
 });
 
