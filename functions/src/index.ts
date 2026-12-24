@@ -5,12 +5,12 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import * as admin from "firebase-admin";
 import { getFirestore } from "firebase-admin/firestore";
 import axios from "axios";
-import * as cheerio from "cheerio";
 import * as crypto from "crypto";
 import { relayToCrm } from "./services/crmRelay";
 import { handleFlowMessage } from "./services/whatsappFlow";
-import { resolveKgmid } from "./services/kgmidService";
 import { getPostHogMetrics, getSentryMetrics, getGAMetrics } from "./endpoints/analyticsEndpoint";
+import { collectAuditEvidence } from "./services/localAudit";
+import { scoreLocalAudit } from "./services/localAuditScore";
 
 admin.initializeApp();
 const db = getFirestore();
@@ -80,48 +80,7 @@ const SAFETY_SETTINGS = [
 ];
 
 // Validate URLs for SSRF protection — blocks internal/metadata IPs.
-// Covers IPv4 private ranges precisely (10/8, 172.16/12, 192.168/16,
-// link-local 169.254/16), IPv6 private/loopback literals (fc00::/7,
-// fe80::/10, ::1), and IPv4-mapped IPv6 forms (::ffff:10.x etc.).
-function isPrivateIPv4(host: string): boolean {
-  if (host.startsWith('10.')) return true;
-  if (host.startsWith('192.168.')) return true;
-  if (host.startsWith('169.254.')) return true;
-  const m172 = /^172\.(\d{1,3})\./.exec(host);
-  if (m172) {
-    const second = parseInt(m172[1], 10);
-    if (second >= 16 && second <= 31) return true;
-  }
-  if (host === '0.0.0.0') return true;
-  return false;
-}
-
-function isPrivateIPv6(host: string): boolean {
-  const h = host.toLowerCase().replace(/^\[|\]$/g, '');
-  if (h === '::1' || h === '::') return true;
-  // IPv4-mapped IPv6, e.g. ::ffff:10.0.0.1 — check the embedded IPv4 part
-  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(h);
-  if (mapped) return isPrivateIPv4(mapped[1]) || mapped[1] === '127.0.0.1';
-  // Unique-local fc00::/7, link-local fe80::/10
-  if (/^(fc|fd)[0-9a-f]{0,2}:/.test(h)) return true;
-  if (/^fe[89ab][0-9a-f]?:/i.test(h)) return true;
-  return false;
-}
-
-function isValidFetchUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url);
-    if (!['http:', 'https:'].includes(parsed.protocol)) return false;
-    const host = parsed.hostname.toLowerCase();
-    if (host === 'localhost' || host === '127.0.0.1') return false;
-    if (isPrivateIPv4(host) || isPrivateIPv6(host)) return false;
-    if (host.endsWith('.local') || host.endsWith('.internal') || host === 'metadata.google.internal') return false;
-    // Hostnames must contain a dot (no bare intranet names); IPv6 literals
-    // that reach this point are non-private but still not valid fetch targets.
-    if (host.includes(':')) return false;
-    return /^[a-zA-Z0-9.-]+\.[a-z]{2,}$/.test(host);
-  } catch { return false; }
-}
+// (The audit pipeline uses its own copy in services/localAudit.ts.)
 
 // HTML-escape user input before injecting into email templates
 function htmlescape(str: string): string {
@@ -159,8 +118,15 @@ async function checkBillingRateLimit(
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 // ============================================================================
-// 1. SMART MARKETING AUDIT (DEEP SCHEMA SCRAPER + HIJACK DETECTION)
+// 1. SMART MARKETING AUDIT — LOCAL SEO / GBP HEALTH CHECK
 // ============================================================================
+// Evidence-first and deterministic: Google Places (New) + website scrape +
+// robots/llms.txt + PageSpeed + KGMID are collected with hard timeouts, then
+// scored locally by services/localAuditScore.ts against the seven Local SEO
+// pillars (Technical, On-Page, Off-Page/GBP, Content, Local Pack, Local AI,
+// Analytics). No LLM call sits on the critical path, so an AI provider billing
+// or quota error can never take the audit offline.
+//
 // SECURITY TRADEOFF (see hygiene review): enforceAppCheck stays OFF until the
 // reCAPTCHA v3 web integration is fixed (enabling it broke the dashboard).
 // Interim billing-spam mitigations: per-IP + per-email Firestore rate limits
@@ -172,19 +138,33 @@ export const performAudit = onCall({
   cors: true,
   maxInstances: 10,
   timeoutSeconds: 300,
-  secrets: ["GEMINI_API_KEY", "PLACES_API_KEY"]
+  secrets: ["PLACES_API_KEY"]
 }, async (request) => {
-  const { businessName, location, city, clientEmail, whatsapp } = request.data;
+  const {
+    businessName,
+    location,
+    city,
+    clientEmail,
+    whatsapp,
+    requesterName,
+    requesterDesignation,
+    websiteUrl,
+  } = request.data || {};
 
-  const G_KEY = process.env.GEMINI_API_KEY;
   const P_KEY = process.env.PLACES_API_KEY;
-  const safeBizName = String(businessName || "").trim().slice(0, 200);
-  const tableCity = String(city || location || "South Africa").trim().slice(0, 200);
+  const clean = (value: unknown, max: number) =>
+    String(value ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
+  const safeBizName = clean(businessName, 200);
+  const tableCity = clean(city || location || "South Africa", 200) || "South Africa";
   const safeEmail = String(clientEmail || "").trim().toLowerCase();
+  const safeWhatsapp = String(whatsapp || "").replace(/[^\d+]/g, "").slice(0, 24);
+  const safeRequester = clean(requesterName, 120);
+  const safeDesignation = clean(requesterDesignation, 120);
+  const safeUserWebsite = clean(websiteUrl, 300);
 
-  if (!safeBizName || !safeEmail) throw new HttpsError("invalid-argument", "Missing required fields.");
+  if (!safeBizName || !safeEmail) throw new HttpsError("invalid-argument", "Business name, city and email are required.");
   if (!EMAIL_REGEX.test(safeEmail) || safeEmail.length > 254) throw new HttpsError("invalid-argument", "Invalid email format.");
-  if (!G_KEY || !P_KEY) throw new HttpsError("failed-precondition", "AI Core Offline.");
+  if (!P_KEY) throw new HttpsError("failed-precondition", "Audit service is temporarily unavailable.");
 
   // Billing guard: 5 audits / IP / hour + 3 audits / email / day.
   const raw = request.rawRequest;
@@ -198,168 +178,126 @@ export const performAudit = onCall({
   ]);
   if (!ipOk || !emailOk) throw new HttpsError("resource-exhausted", "Audit limit reached. Try again later.");
 
+  const startedAt = Date.now();
   try {
-    const getPlaces = async (query: string) => {
-      const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Goog-Api-Key": P_KEY,
-          "X-Goog-FieldMask": "places.id,places.displayName,places.rating,places.userRatingCount,places.websiteUri,places.formattedAddress,places.internationalPhoneNumber",
-        },
-        body: JSON.stringify({ textQuery: query })
-      });
-      return res.json() as any;
-    };
-
-    const kgmidPromise = resolveKgmid(safeBizName, tableCity, P_KEY);
-    const kgmidResult = await kgmidPromise;
-
-    let pData = await getPlaces(`${safeBizName} in ${tableCity}`);
-    let biz = pData?.places?.[0] || null;
-
-    if (!biz) {
-      pData = await getPlaces(safeBizName);
-      biz = pData?.places?.[0] || null;
-    }
-
-    const websiteUrl = biz?.websiteUri || null;
-    
-    let detectedSchemas: string[] = [];
-    let hasSchema = false;
-
-    if (websiteUrl) {
-      if (!isValidFetchUrl(websiteUrl)) {
-        console.warn("SSRF blocked: invalid or internal URL", websiteUrl);
-      } else {
-        try {
-          const webRes = await axios.get(websiteUrl, {
-          timeout: 6000,
-          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" }
-        });
-        const $ = cheerio.load(webRes.data);
-
-        $('script[type="application/ld+json"]').each((_, element) => {
-          hasSchema = true;
-          try {
-            const jsonData = JSON.parse($(element).html() || "{}");
-
-            const extractType = (obj: any) => {
-              if (!obj) return;
-              if (Array.isArray(obj)) {
-                obj.forEach(extractType);
-              } else if (typeof obj === 'object') {
-                if (obj['@type']) detectedSchemas.push(obj['@type']);
-                if (obj['@graph']) extractType(obj['@graph']);
-              }
-            };
-
-            extractType(jsonData);
-          } catch(e) { }
-        });
-
-        detectedSchemas = [...new Set(detectedSchemas)];
-        if (detectedSchemas.length === 0 && hasSchema) detectedSchemas = ["Valid Schema (Unknown Type)"];
-
-      } catch (err) {
-        console.log("Web scrape failed or timed out for:", websiteUrl);
-      }
-      }
-    }
-
-    const schemaString = detectedSchemas.length > 0 ? `Detected JSON-LD Schemas: ${detectedSchemas.join(", ")}` : "No Schema Markup detected.";
-    const bizNameStr = biz?.displayName?.text || "NONE FOUND";
-
-    let context = "";
-    if (!biz) {
-      context = `GHOST ENTITY: No Google Maps data found for "${safeBizName}". No Website verified. ${schemaString}`;
-    } else {
-      context = `
- - User Searched For: "${safeBizName}"
- - Google Maps Returned: "${bizNameStr}"
- - Maps Rating: ${biz.rating || 0} (${biz.userRatingCount || 0} reviews)
- - Website Linked in Maps: ${websiteUrl || 'NONE LINKED'}
- - ${schemaString}
- - ${kgmidResult?.kgmid ? `KGMID (Knowledge Graph Machine ID): ${kgmidResult.kgmid}` : 'KGMID: not resolvable'}
- `;
-    }
-
-    const RUBRIC = `
- SCORING RUBRIC (0-100):
- - Baseline 30.
- - Verified Maps Entity (Names Match Exactly): +20 points.
- - Rating >= 4.0: +15 points.
- - Schema Markup Detected (true): +25 points (Crucial for AEO).
- - Ghost Entity OR No Schema: Deduct 30 points.
-
- CRITICAL TRAFFIC HIJACK INSTRUCTION:
- If the "User Searched For" name and the "Google Maps Returned" name are fundamentally different businesses, you MUST treat this as a TRAFFIC HIJACK.
- If hijacked, set their total score to 0. Do NOT praise the competitor's rating. In your summary, explicitly state that because their digital footprint is weak, Google algorithms are routing their high-intent customers directly to a competitor named "[Google Maps Returned name]". Agitate this pain point.
-
- INSTRUCTIONS FOR 'truths' ARRAY (Must be exactly 3 items):
- Truth 1: State if they are Verified, a Ghost, or if a Traffic Hijack occurred (name the competitor).
- Truth 2: Mention their Website status.
- Truth 3: Explicitly list the AI Schema Markup types found.
- `;
-
-    const aiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${AI_MODEL}:generateContent?key=${G_KEY}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts:[{ text: `You are Hunter AI. Audit: ${businessName}. Data Context: ${context}. ${RUBRIC} Format JSON: { "score": number, "summary": "string", "truths": ["string", "string", "string"] }` }] }],
-        safetySettings: SAFETY_SETTINGS,
-        generationConfig: { responseMimeType: "application/json" }
-      })
+    const psiKey = process.env.PAGESPEED_API_KEY || P_KEY;
+    const { evidence, diagnostics } = await collectAuditEvidence({
+      businessName: safeBizName,
+      city: tableCity,
+      websiteUrl: safeUserWebsite,
+      placesApiKey: P_KEY,
+      pagespeedApiKey: psiKey,
     });
 
-    if (!aiRes.ok) {
-      const errText = await aiRes.text();
-      console.error(`Gemini Audit API Error:`, errText);
-      throw new Error(`AI API Error: ${aiRes.status}`);
-    }
-
-    const aiData = await aiRes.json() as any;
-    if (!aiData.candidates || !aiData.candidates[0].content.parts[0].text) {
-        throw new Error("Invalid response structure from Gemini API");
-    }
-    
-    const analysis = JSON.parse(aiData.candidates[0].content.parts[0].text);
-    const isHijacked = (biz && analysis.score === 0);
+    const result = scoreLocalAudit(evidence);
+    const { gbp, website } = evidence;
 
     const telemetry = {
-      mapsStatus: !biz ? "GHOST (NOT FOUND)" : isHijacked ? "HIJACKED (COMPETITOR FOUND)" : "VERIFIED",
-      mapsName: biz?.displayName?.text || null,
-      rating: biz?.rating || null,
-      reviewCount: biz?.userRatingCount || null,
-      gbpOnly: !websiteUrl,
-      gbpUrl: biz ? `https://search.google.com/local/reviews?placeid=${biz.place_id || ''}` : '',
-      website: websiteUrl || "None Linked",
-      schema: hasSchema,
-      schemasDetected: detectedSchemas,
-      kgmid: kgmidResult?.kgmid ?? null,
-      kgmidName: kgmidResult?.name ?? null,
-      kgmidSource: kgmidResult?.source ?? null
+      mapsStatus:
+        result.match === "GHOST"
+          ? "GHOST (NOT FOUND)"
+          : result.match === "MISMATCH"
+            ? "HIJACKED (COMPETITOR FOUND)"
+            : "VERIFIED",
+      mapsName: gbp.name || null,
+      rating: gbp.rating ?? null,
+      reviewCount: gbp.reviewCount ?? null,
+      gbpOnly: !website.url,
+      gbpUrl:
+        gbp.mapsUrl ||
+        (gbp.placeId ? `https://search.google.com/local/reviews?placeid=${gbp.placeId}` : ""),
+      website: website.url || "None Linked",
+      schema: website.schemas.length > 0,
+      schemasDetected: website.schemas,
+      kgmid: evidence.kgmid?.kgmid ?? null,
+      kgmidName: evidence.kgmid?.name ?? null,
+      kgmidSource: evidence.kgmid?.source ?? null,
+      title: website.title || undefined,
+      description: website.metaDescription || undefined,
+      viewport: website.viewport || undefined,
+      city: tableCity,
+      localBusinessSchema: website.localBusinessSchema,
+      https: website.https,
     };
 
-    await db.collection("leads").add({ businessName: safeBizName, email: safeEmail, whatsapp: whatsapp || null, score: analysis.score, timestamp: admin.firestore.FieldValue.serverTimestamp() });
+    // Persist the lead — best effort so a Firestore hiccup never loses the report.
+    try {
+      await db.collection("leads").add({
+        businessName: safeBizName,
+        city: tableCity,
+        email: safeEmail,
+        whatsapp: safeWhatsapp || null,
+        requesterName: safeRequester || null,
+        requesterDesignation: safeDesignation || null,
+        website: website.url || "None Linked",
+        score: result.score,
+        match: result.match,
+        verdict: result.verdict,
+        source: "Free Online Business Health Check",
+        diagnostics,
+        durationMs: Date.now() - startedAt,
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+      });
+    } catch (leadErr: any) {
+      console.error("[performAudit] lead save failed:", leadErr?.message || leadErr);
+    }
 
-    const isGoodScore = analysis.score >= 70;
-    const emailHtml = `<div style="font-family: Arial, sans-serif; background-color: #050505; color: #fff; padding: 40px; text-align: center;">
- <h1 style="color: ${isGoodScore ? '#22c55e' : '#eab308'}; margin-bottom: 20px;">Digital Survival Score: ${Number(analysis.score)}/100</h1>
- <p style="font-size: 16px; line-height: 1.6; margin-bottom: 30px; text-align: left;">${htmlescape(analysis.summary)}</p>
- <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #333;">
- <h3 style="color: #eab308; margin-top: 0;">What's Next?</h3>
- <p style="color: #d1d5db; margin-bottom: 25px;">Stop losing revenue to invisible algorithms. Let's map out your custom Recovery Protocol.</p>
- <a href="https://calendly.com/motsumitl/30min" style="background-color: #eab308; color: #000; padding: 16px 32px; text-decoration: none; font-weight: bold; border-radius: 8px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;">Book a Free Discovery Call</a>
+    // Queue the on-brand report email for the Mail collection extension.
+    const fixRows = result.fixes
+      .slice(0, 8)
+      .map(
+        (f, i) =>
+          `<li style="margin-bottom:14px;"><strong style="color:#eab308;">${i + 1}. [${f.tier}] ${htmlescape(f.title)}</strong><br/><span style="color:#d1d5db;">${htmlescape(f.detail)}</span></li>`
+      )
+      .join("");
+    const pillarRows = result.pillars
+      .map(
+        (p) =>
+          `<tr><td style="padding:6px 10px;border-top:1px solid #333;color:#fff;">${htmlescape(p.label)}</td><td style="padding:6px 10px;border-top:1px solid #333;color:#eab308;text-align:right;">${p.score === null ? "Needs access" : `${p.score}/100`}</td></tr>`
+      )
+      .join("");
+    const isGoodScore = result.score >= 70;
+    const emailHtml = `<div style="font-family: Arial, sans-serif; background-color: #050505; color: #fff; padding: 40px; text-align: left;">
+ <div style="text-align:center;">
+  <h1 style="color: ${isGoodScore ? "#22c55e" : "#eab308"}; margin-bottom: 8px;">Online Business Health Score: ${result.score}/100</h1>
+  <p style="color:#d1d5db; font-size:15px; margin-top:0;">${htmlescape(safeBizName)}${tableCity ? ` — ${htmlescape(tableCity)}` : ""}</p>
  </div>
- </div>`;
+ <p style="font-size: 16px; line-height: 1.6; margin-bottom: 24px; color:#f4f4f5;"><strong>${htmlescape(result.verdict)}</strong></p>
+ <p style="font-size: 15px; line-height: 1.6; margin-bottom: 28px; color:#d1d5db;">${htmlescape(result.summary)}</p>
+ <h3 style="color: #eab308; margin-bottom: 8px;">Score by Local SEO pillar</h3>
+ <table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom:28px;">${pillarRows}</table>
+ <h3 style="color: #eab308; margin-bottom: 12px;">Your priority fixes</h3>
+ <ol style="padding-left:20px; font-size:14px; line-height:1.5; margin-bottom:30px;">${fixRows || "<li>No critical fixes found — keep review velocity up and re-check monthly.</li>"}</ol>
+ <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid #333; text-align:center;">
+  <h3 style="color: #eab308; margin-top: 0;">What's Next?</h3>
+  <p style="color: #d1d5db; margin-bottom: 25px;">Stop losing revenue to invisible algorithms. Let's map out your custom Recovery Protocol.</p>
+  <a href="https://calendly.com/motsumitl/30min" style="background-color: #eab308; color: #000; padding: 16px 32px; text-decoration: none; font-weight: bold; border-radius: 8px; display: inline-block; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;">Book a Free Discovery Call</a>
+ </div>
+</div>`;
 
-    await db.collection("mail").add({ to: [safeEmail], message: { subject: `[Intelligence Report] Status: ${htmlescape(safeBizName)}`, html: emailHtml } });
+    try {
+      await db.collection("mail").add({
+        to: [safeEmail],
+        message: {
+          subject: `[Health Check] ${safeBizName} scored ${result.score}/100`,
+          html: emailHtml,
+        },
+      });
+    } catch (mailErr: any) {
+      console.error("[performAudit] mail queue failed:", mailErr?.message || mailErr);
+    }
 
-    return { success: true, ...analysis, telemetry };
-
+    return {
+      success: true,
+      ...result,
+      telemetry,
+      diagnostics,
+      generatedAt: new Date().toISOString(),
+    };
   } catch (e: any) {
-    throw new HttpsError("internal", `Neural Handshake Interrupted. ${e.message}`);
+    console.error("[performAudit] failed:", e?.message || e, e?.stack || "");
+    if (e instanceof HttpsError) throw e;
+    throw new HttpsError("internal", "The audit could not be completed. Please try again.");
   }
 });
 

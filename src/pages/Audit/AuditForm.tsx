@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Code, Loader2, ChevronDown, Building2, Mail, Phone, Terminal } from 'lucide-react';
+import { Search, Code, Loader2, ChevronDown, Building2, Mail, Phone, Terminal, MapPin, Globe } from 'lucide-react';
 
 export const COUNTRY_CODES = [
   { code: '+27', country: 'ZA', name: 'South Africa', digits: 9, group: 'South Africa' },
@@ -67,7 +67,7 @@ export const AuditForm: React.FC<AuditFormProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.biz || !form.mail || phoneError) return;
+    if (!form.biz.trim() || !form.mail.trim() || !form.loc.trim() || phoneError) return;
     runHealthCheck();
   };
 
@@ -103,12 +103,55 @@ export const AuditForm: React.FC<AuditFormProps> = ({
               />
             </div>
 
-            {/* 2. EMAIL */}
+            {/* 2. CITY / LOCATION */}
             <div className={FIELD}>
-              <label className={LABEL}>
+              <label className={LABEL} htmlFor="audit-city">
+                <MapPin size={12} className="text-ash" /> City / Location
+              </label>
+              <input
+                id="audit-city"
+                className={INPUT}
+                placeholder="e.g. Johannesburg"
+                autoComplete="address-level2"
+                aria-describedby="audit-city-help"
+                onChange={e => setForm({...form, loc: e.target.value})}
+                value={form.loc}
+                maxLength={120}
+                required
+              />
+              <p id="audit-city-help" className="text-ash text-[10px] mt-1">
+                The city or town you want to be found in. We search Google Maps for your business here.
+              </p>
+            </div>
+
+            {/* 3. WEBSITE (OPTIONAL) */}
+            <div className={FIELD}>
+              <label className={LABEL} htmlFor="audit-website">
+                <Globe size={12} className="text-ash" /> Website <span className="text-zinc-600 normal-case font-normal">(optional)</span>
+              </label>
+              <input
+                id="audit-website"
+                className={INPUT}
+                placeholder="www.yourbusiness.com"
+                type="text"
+                inputMode="url"
+                autoComplete="url"
+                onChange={e => setForm({...form, web: e.target.value})}
+                value={form.web}
+                maxLength={300}
+              />
+              <p className="text-ash text-[10px] mt-1">
+                Leave blank and we&apos;ll use the website linked on your Google Business Profile.
+              </p>
+            </div>
+
+            {/* 4. EMAIL */}
+            <div className={FIELD}>
+              <label className={LABEL} htmlFor="audit-email">
                 <Mail size={12} className="text-ash" /> Email Address
               </label>
               <input
+                id="audit-email"
                 className={INPUT}
                 placeholder="you@company.com"
                 type="email"
@@ -119,7 +162,7 @@ export const AuditForm: React.FC<AuditFormProps> = ({
               />
             </div>
 
-            {/* 3. WHATSAPP NUMBER */}
+            {/* 5. WHATSAPP NUMBER */}
             <div className={`p-4 rounded-lg border transition-colors ${
               phoneError ? 'border-red-500' : (form.wa && !phoneError) ? 'border-emerald-500' : 'border-line bg-graphite focus-within:border-signal'
             }`}>
@@ -167,7 +210,7 @@ export const AuditForm: React.FC<AuditFormProps> = ({
             )}
           </div>
 
-          <button type="submit" disabled={!!phoneError || !form.biz || !form.mail || loading}
+          <button type="submit" disabled={!!phoneError || !form.biz.trim() || !form.mail.trim() || !form.loc.trim() || loading}
             className="w-full bg-signal p-5 rounded-lg font-black uppercase text-ink flex items-center justify-center gap-3 hover:bg-signal-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             {loading ? (
               <>

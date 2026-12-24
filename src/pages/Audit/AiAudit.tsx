@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AuditForm, COUNTRY_CODES } from './AuditForm';
 import { AuditResults } from './AuditResults';
+import type { AuditData } from './auditTypes';
 import { httpsCallable } from 'firebase/functions';
 import { functions } from '../../firebaseConfig';
 import { PageMeta } from '../../components/PageMeta';
@@ -8,30 +9,6 @@ import { PageMeta } from '../../components/PageMeta';
 // Completion of the Free Online Business Health Check triggers the playbook
 // lead capture — the free 2026 AI Marketing Playbook is sent to the lead.
 const submitPlaybookRequest = httpsCallable(functions, 'submitPlaybookRequest');
-
-interface AuditData {
-  success: boolean;
-  score: number;
-  summary: string;
-  truths: string[];
-  telemetry: {
-    mapsStatus: string;
-    mapsName?: string;
-    rating?: number;
-    reviewCount?: number;
-    gbpOnly: boolean;
-    gbpUrl: string;
-    website: string;
-    schema: boolean;
-    schemasDetected: string[];
-    kgmid?: string | null;
-    kgmidName?: string | null;
-    kgmidSource?: string | null;
-    title?: string;
-    description?: string;
-    viewport?: string;
-  };
-}
 
 export const AiAudit: React.FC = () => {
   const [step, setStep] = useState(1);
@@ -66,6 +43,11 @@ export const AiAudit: React.FC = () => {
   const runHealthCheck = async () => {
     if (phoneError) return;
 
+    if (!form.biz.trim() || !form.loc.trim() || !form.mail.trim()) {
+      setError('Please enter your business name, city/location and email address.');
+      return;
+    }
+
     const fullWhatsapp = form.wa ? form.countryCode + form.wa.replace(/^0+/, '') : '';
 
     const currentCount = parseInt(localStorage.getItem('hhd_audit_count') || '0', 10);
@@ -86,17 +68,17 @@ export const AiAudit: React.FC = () => {
     try {
       const performAudit = httpsCallable(functions, 'performAudit');
       const timeout = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('deadline-exceeded')), 120000)
+        setTimeout(() => reject(new Error('deadline-exceeded')), 150000)
       );
       const response = await Promise.race([
         performAudit({
-          businessName: form.biz,
-          city: form.loc,
-          websiteUrl: form.web || "",
-          clientEmail: form.mail,
+          businessName: form.biz.trim(),
+          city: form.loc.trim(),
+          websiteUrl: form.web.trim(),
+          clientEmail: form.mail.trim(),
           whatsapp: fullWhatsapp,
-          requesterName: form.name,
-          requesterDesignation: form.designation
+          requesterName: form.name.trim(),
+          requesterDesignation: form.designation.trim()
         }),
         timeout,
       ]);
@@ -134,7 +116,7 @@ export const AiAudit: React.FC = () => {
           setError('Please check your inputs and try again.');
         }
       }
-      else if (msg.includes('failed-precondition')) setError('Something went wrong on our end. Please try again, or WhatsApp us and we will email your report within 24 hours.');
+      else if (msg.includes('failed-precondition')) setError('The audit service is temporarily unavailable. Please try again shortly, or WhatsApp us on +27 60 101 6673 and we will email your report within 24 hours.');
       else if (msg.includes('deadline-exceeded')) setError('The check is taking longer than usual. Please try again, or WhatsApp us on +27 60 101 6673 and we will email your report within 24 hours.');
       else setError('Something went wrong. Please try again, or WhatsApp us on +27 60 101 6673 and we will email your report within 24 hours.');
       setStep(1);
