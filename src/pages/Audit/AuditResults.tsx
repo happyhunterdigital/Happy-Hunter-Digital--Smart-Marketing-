@@ -210,8 +210,11 @@ export const AuditResults: React.FC<AuditResultsProps> = ({ result, onReset }) =
             {result.telemetry.mapsName && (
               <p className="text-ash text-xs mt-1">Found: {result.telemetry.mapsName}</p>
             )}
-            {result.telemetry.rating ? (
-              <p className="text-ash text-xs mt-1">Rating: {result.telemetry.rating} ({result.telemetry.reviewCount} reviews)</p>
+            {(result.telemetry.rating != null || result.telemetry.reviewCount != null) ? (
+              <p className="text-ash text-xs mt-1">
+                {result.telemetry.rating != null ? `Rating: ${result.telemetry.rating}` : 'Rating: not returned'}
+                {result.telemetry.reviewCount != null ? ` (${result.telemetry.reviewCount} review${result.telemetry.reviewCount === 1 ? '' : 's'})` : ''}
+              </p>
             ) : null}
           </div>
 

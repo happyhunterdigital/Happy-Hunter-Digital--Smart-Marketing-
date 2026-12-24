@@ -140,6 +140,7 @@ interface MapsWebPlace {
   phone: string | null;
   website: string | null;
   category: string | null;
+  rating: number | null;
   reviewCount: number | null;
   mapsUrl: string | null;
   lat: number | null;
@@ -175,6 +176,7 @@ export function extractMapsEmbedPlace(payload: unknown): MapsWebPlace | null {
   let phone: string | null = typeof place[7] === "string" ? place[7].trim() : null;
   let website: string | null = Array.isArray(place[11]) && typeof place[11][0] === "string" ? place[11][0].trim() : null;
   const category: string | null = typeof place[12] === "string" ? place[12].trim() : null;
+  const rating = typeof place[3] === "number" && place[3] >= 1 && place[3] <= 5 ? place[3] : null;
   const reviewCount = parseReviewCount(typeof place[4] === "string" ? place[4] : null);
   const reviewUrl = typeof place[5] === "string" ? place[5] : null;
 
@@ -212,7 +214,7 @@ export function extractMapsEmbedPlace(payload: unknown): MapsWebPlace | null {
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=`
       : null);
 
-  return { name, placeId, cid, phone, website, category, reviewCount, mapsUrl, lat, lng };
+  return { name, placeId, cid, phone, website, category, rating, reviewCount, mapsUrl, lat, lng };
 }
 
 async function searchPlacesWebFallback(requestedName: string, city: string): Promise<MapsWebPlace | null> {
@@ -817,7 +819,7 @@ function mapsWebPlaceToGbpSignals(place: MapsWebPlace, city: string): GbpSignals
     address: null,
     phone: place.phone,
     website: place.website,
-    rating: null,
+    rating: place.rating,
     reviewCount: place.reviewCount,
     hasHours: false,
     photosCount: 0,

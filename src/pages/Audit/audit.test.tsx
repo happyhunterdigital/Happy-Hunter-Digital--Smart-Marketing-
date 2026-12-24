@@ -148,24 +148,25 @@ describe('localAuditScore', () => {
 
   it('extracts a real listing from a Google Maps embed payload (service-area listings missed by Places API)', () => {
     // Shape observed from maps.google.com/maps?q=...&output=embed for a real SAB.
-    const payload = [
-      null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-      [null, null, null, [
-        "0xaaa84689078efd5b:0x35feb0c785c246a5",
-        "Happy Hunter Digital",
-        [-26.1159829, 27.426976],
-        "3890741499083769509",
-        "3 reviews",
-        "https://search.google.com/local/reviews?placeid=ChIJW_2OB4lGqKoRpUbChcew_jU&q=Happy+Hunter+Digital+Pretoria&hl=en&gl=ZA",
-        null,
-        "060 101 6673",
-        null, null, null,
-        ["https://www.happyhunterdigital.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp", "happyhunterdigital.com", null, null, ",token,"],
-        "Marketing agency",
-        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-        "ChIJW_2OB4lGqKoRpUbChcew_jU",
-      ]],
+    // place = payload[21][3]
+    const placeBlock = [
+      ["0xaaa84689078efd5b:0x35feb0c785c246a5", "Happy Hunter Digital", [-26.1159829, 27.426976], "3890741499083769509"], // [0] id block
+      "Happy Hunter Digital", // [1] name
+      null,                   // [2]
+      5,                      // [3] rating
+      "3 reviews",            // [4]
+      "https://search.google.com/local/reviews?placeid=ChIJW_2OB4lGqKoRpUbChcew_jU&q=Happy+Hunter+Digital+Pretoria&hl=en&gl=ZA", // [5]
+      null,                   // [6]
+      "060 101 6673",         // [7] phone
+      null, null, null,
+      ["https://www.happyhunterdigital.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp", "happyhunterdigital.com"], // [11] website
+      "Marketing agency",     // [12] category
+      null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+      "ChIJW_2OB4lGqKoRpUbChcew_jU", // [27] placeId
     ];
+    const payload: unknown[] = [];
+    payload[21] = [null, null, null, placeBlock];
+
     const place = extractMapsEmbedPlace(payload);
     expect(place).not.toBeNull();
     expect(place?.name).toBe('Happy Hunter Digital');
@@ -173,6 +174,7 @@ describe('localAuditScore', () => {
     expect(place?.phone).toBe('060 101 6673');
     expect(place?.website).toContain('happyhunterdigital.com');
     expect(place?.category).toBe('Marketing agency');
+    expect(place?.rating).toBe(5);
     expect(place?.reviewCount).toBe(3);
   });
 });
